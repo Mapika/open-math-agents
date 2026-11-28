@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\F}{\mathbb F}
+\title{Three choices per coordinate suffice for any fixed number of moments}
+\author{}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+For prime $p$, Michael Ren asks whether, given $d$ forbidden values at every abscissa in $\F_p$, there is always a polynomial of degree at most $d$ avoiding them, and whether this degree bound is best possible for each pair $(p,d)$. We answer the second question negatively by applying Nguyen and Vu's characterization of incomplete sequences.
+
+\paragraph{Theorem.} Fix an integer $k\ge 2$. For every sufficiently large prime $p$ (depending only on $k$), put $v_t=(1,t,\ldots,t^{k-1})\in V=\F_p^k$. For any sets $B_t\subseteq\F_p$ of size at least three, we have
+\[
+ \sum_{t\in\F_p} B_t v_t=V,
+ \qquad B_t v_t=\{b v_t:b\in B_t\},
+\]
+where the sum takes exactly one value from each set.
+
+\paragraph{Proof.} Choose two distinct $b_t,c_t\in B_t$. Translate each $B_t$ by $-b_t$ and set $x_t=(c_t-b_t)v_t$. These translations shift the moment sum by a fixed vector and preserve the assertion that it equals $V$. The translated sets contain zero and $x_t$ after multiplication by $v_t$. The determinant of any $k$ distinct $x_t$ is the product of their nonzero scaling factors and a Vandermonde determinant. Thus any $k$ are linearly independent.
+
+Apply Theorem 1.2 of Nguyen and Vu to the sequence $A=(x_t)_{t\in\F_p}$ in dimension $k$ with $\alpha=1/4$ and $\beta=1$. Write $m^*A$ for sums of exactly $m$ distinct sequence entries. If some $m^*A$ equals $V$, all these sums are available by the two selected choices in each row, and we are done. Otherwise the theorem provides a subspace $H\le V$ and a partition $A=A_0\sqcup A_1\sqcup\cdots\sqcup A_l$. Here $|A_0|\le p/4$, the restricted sums $m^*A_0$ contain a translate of $H$ for some $m$, and each of $A_1,\ldots,A_l$ contains at least $\epsilon p-1$ entries in a translate of $H$. The number $\epsilon>0$ depends only on $k$ and the fixed parameters. The partition has $l\ge1$, since $|A_0|<p$. Take $p$ sufficiently large that $\epsilon p-1\ge k$. If $\dim H\le k-2$, the linear span of any translate of $H$ has dimension at most $k-1$. Such a span cannot contain $k$ entries of $A_1$, by the determinant calculation. Consequently $H$ has codimension at most one.
+
+If $H=V$, the sums available from $A_0$ already fill $V$. Otherwise project onto the one-dimensional quotient $V/H$. At most $k-1$ of the vectors $v_t$ belong to $H$, again by the Vandermonde determinant. Each row outside $A_0$ for which $v_t\notin H$ therefore projects to a set of at least three choices in this quotient. The number $n$ of such rows is at least $3p/4-(k-1)$. For $p\ge4k$ one has $1+2n\ge p$. Repeated application of the Cauchy--Davenport theorem fills $V/H$ with sums of one choice from each of these $n$ rows. Use zero on the other remaining rows. Each quotient value so obtained can be added to the full translate of $H$ available on the disjoint rows in $A_0$. The complete moment sum thus equals $V$.\hfill$\square$
+
+\paragraph{Polynomial avoidance.} Take the zero moment target and let $f(X)=\sum_{i=0}^{p-1}a_i X^i$ be the unique interpolating polynomial of degree at most $p-1$ with the selected values. For each $0\le j<k$ and $p>k+1$, the sum $\sum_t t^j f(t)$ equals $-a_{p-1-j}$. Indeed, among the exponents $0\le i+j\le p+k-2<2(p-1)$ only $p-1$ has nonzero power sum, equal to $-1$; the constant power sum is $p=0$ in the field. Therefore $\deg f\le p-1-k$. In particular for $k=3$, three allowed values per row, or equivalently $d=p-3$ forbidden values, always admit an avoiding polynomial of degree at most $p-4$ for sufficiently large primes $p$. This refutes the proposed universal optimality. The threshold from the structural theorem is asymptotic; this argument does not determine the smallest exceptional prime or the optimal degree at each prime.
+
+\paragraph{Sources.} Michael Ren, \href{https://mathoverflow.net/questions/498708}{Interpolating a degree $d$ polynomial over $\F_p$ to avoid sets of size $d$}, MathOverflow, 2025. Hoi H. Nguyen and Van H. Vu, \href{https://doi.org/10.1016/j.jcta.2011.06.012}{A characterization of incomplete sequences in vector spaces}, Journal of Combinatorial Theory, Series A 119 (2012), 33--41, Theorem 1.2. The covering of the final prime-order quotient is the classical Cauchy--Davenport theorem.
+\end{document}
