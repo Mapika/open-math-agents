@@ -1,0 +1,21 @@
+# Odd optimal trading schedules need at least two more pairs than boxes
+
+**Theorem.** If $n\ge5$ is odd and all $n^2$ token–box incidences occur in $\binom n2$ trades, then at least $n+2$ distinct unordered pairs of boxes are traded. At least $n+2$ distinct unordered pairs of tokens are exchanged as well. In particular, a cycle with one arbitrary added chord cannot support an optimal schedule. For even $n\ge4$, the original alternating-matching construction uses just $n$ distinct box pairs. [JetfiRex's original question and even construction](https://mathoverflow.net/questions/510979)
+
+At equality every arrival following a trade is a new incidence. The list of boxes visited by each token, omitting times when it stays in the same box, is therefore a Hamiltonian path in the graph $G$ formed by the traded box pairs. One such path starts at each of the $n$ vertices. Removing any vertex leaves a connected graph, since removing the initial vertex from its path gives a spanning path in the remaining graph. In particular $G$ is 2-connected and has minimum degree at least two.
+
+## An odd cycle with one additional chord
+
+Fix a cyclic orientation, and assign each token a signed sum of its steps along cycle edges, with clockwise steps worth $+1$, counterclockwise steps worth $-1$, and chord steps worth zero. Each exchange contributes zero to the sum over all tokens.
+
+A token that never uses the chord traverses $n-1$ successive cycle steps in one direction, and its sum is $\pm(n-1)$. Let $u,v$ be the chord endpoints, with clockwise arc lengths $a$ from $u$ to $v$ and $b$ from $v$ to $u$. Both arc interiors are nonempty. A token using the chord uses it exactly once, since its path is simple. Suppose it crosses from $u$ to $v$. The portion before the chord has to cover the entire interior of one arc, and the portion after it has to cover the entire interior of the other. Indeed neither portion can pass between the interiors via an endpoint already reserved by the chord. Consequently the token travels from the neighbor of $v$ toward $u$ on the first arc and from $v$ to the neighbor of $u$ on the other. In either order it takes $a-1$ counterclockwise and $b-1$ clockwise steps. Its signed sum is $b-a$. Tokens crossing from $v$ to $u$ contribute $a-b$. Every chord trade pairs one crossing in each direction. Their signed sums cancel and an even number of tokens have used the chord. The remaining odd number of tokens contribute $\pm(n-1)$ apiece and cannot sum to zero. This contradicts the exchange balance. The same balance on a bare cycle gives the contradiction directly.
+
+## Classification of the remaining sparse supports
+
+If $G$ had at most $n+1$ edges, the minimum degree condition would leave just two possibilities for its edge count: $n$ or $n+1$. In the former case it would be a cycle. In the latter case the excess of the degrees over two sums to two. A single vertex of degree four with all others of degree two is impossible: after deleting it, four vertices have degree one and all remaining degrees are at most two, contradicting connectedness. Thus there are two vertices of degree three, $u,v$, and all others have degree two. Following the incident edges through vertices of degree two decomposes the graph into three internally disjoint $u$–$v$ paths. Any chain returning to the same branch vertex would disconnect its interior from the other branch vertex on deleting that vertex. A direct edge $uv$, if present, counts as one of the paths.
+
+If all three paths have interiors, $G-u$ consists of three nonempty arms meeting at $v$, so it has no spanning path. This contradicts the Hamiltonian path starting at $u$. If one path has no interior, the other two form a cycle and $uv$ is a chord, the case excluded above. This proves the box-pair assertion.
+
+Interchange the roles of boxes and tokens by inverting the configuration bijection at each time. A trade exchanges two boxes in one description and the two corresponding tokens in the inverse description. The same incidences occur with coordinates exchanged. The preceding theorem for the inverse schedule gives the token-pair assertion.
+
+[Exact finite checks of the signed path invariant and all optimal five-box schedules](trading_box_support.py)
