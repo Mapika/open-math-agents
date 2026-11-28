@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\newcommand{\F}{\mathbb F}
+\newcommand{\coeff}{\operatorname{coeff}}
+\title{Selecting a polynomial from lists over a prime field}
+\author{}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\noindent For a prime $p$ and $0\le d<p$, Michael Ren asked whether every choice of $p-d$ allowed values at each abscissa of $\F_p$ admits a polynomial selection of degree at most $d$. He also asked whether the uniform degree bound is sharp. We prove the existence assertion, including a prescribed allowed value at any one abscissa. Our argument evaluates a coefficient of the moment polynomial proposed in Ren's question. The optimality of the bound is a separate question.
+
+\paragraph{Theorem.} Let $0\le k<p$ and $a\in\F_p$. For each $t\in\F_p\setminus\{a\}$ let $B_t\subseteq\F_p$ have at least $k+1$ elements. For any prescribed $b,u_0,\ldots,u_{k-1}\in\F_p$ there exist $y_t\in B_t$ for $t\ne a$, with $y_a=b$, such that
+\[
+ \sum_{t\in\F_p}t^j y_t=u_j \qquad (0\le j<k).
+\]
+
+\paragraph{The coefficient.} Translating the abscissas by $-a$ changes the first $k$ moments by an invertible triangular linear transformation. Set $a=0$, subtract the fixed coordinate from the targets, and write $L_j=\sum_{t\ne0}t^j X_t$. For $k=0$ there are no equations. For $k\ge1$ the indicator of the target moments is $\prod_{j=0}^{k-1}(1-(L_j-c_j)^{p-1})$. Its top-degree part is $(-1)^k\prod_j L_j^{p-1}$. By the multinomial theorem, the coefficient of $\prod_{t\ne0}X_t^k$ in the latter product without the sign is
+\[
+  \frac{((p-1)!)^{k}}{(k!)^{p-1}}\,
+  [Z_0^{p-1}\cdots Z_{k-1}^{p-1}]
+  H(Z),\qquad
+  H=\prod_{t\ne0}\left(\sum_{j=0}^{k-1} Z_j t^j\right)^k .
+\]
+Indeed, transpose the matrix of nonnegative exponents in the multinomial expansion: its row sums are $p-1$ and its column sums are $k$. All factorials in the prefactor are units.
+
+For a homogeneous polynomial of degree $k(p-1)$ in $k$ variables over $\F_p$, summing its values over $\F_p^k$ extracts the displayed balanced coefficient times $(-1)^k$. The power sums vanish for exponent zero and for positive exponents not divisible by $p-1$. Thus each surviving exponent must equal $p-1$. Set $\chi(g)=\prod_{t\ne0}g(t)^k$. Multiplying $g$ by a nonzero scalar leaves $\chi$ unchanged, and the zero polynomial contributes zero. Therefore
+\[
+   \sum_{z\in\F_p^k}H(z)=(p-1)\sum_{\substack{g\text{ monic}\\\deg g<k}}\chi(g).
+\]
+It suffices to show that the monic sum on the right is nonzero in $\F_p$.
+
+\paragraph{Evaluation over finite extensions.} In $\F_p[[T]]$ form the series
+\[
+ D(T)=\sum_{g\text{ monic}}\chi(g)T^{\deg g}
+     =\prod_{h\text{ monic irreducible}}(1-\chi(h)T^{\deg h})^{-1}.
+\]
+The equality follows from unique factorization, including the constant term $g=1$. The coefficient of $T^r$ in $TD'(T)/D(T)$, for $r\ge1$, is
+\[
+ A_r=\sum_{x\in\F_{p^r}}(x^{p-1}-1)^{kN_r},\qquad N_r=(p^r-1)/(p-1).
+\]
+To verify this, group the field elements by their monic minimal polynomial $h$, of degree $e\mid r$. If $x$ is one of its roots, $\prod_{t\ne0}h(t)$ is the norm of $x^{p-1}-1$ from $\F_{p^e}$ to $\F_p$, by $\prod_{t\ne0}(x-t)=x^{p-1}-1$. The potential sign $(-1)^{e(p-1)}$ is one in the field. The norm from $\F_{p^r}$ raises this norm to the power $r/e$. Thus the $e$ conjugates contribute $e\chi(h)^{r/e}$, the term obtained by differentiating the Euler factor.
+
+Expanding and using power sums in $\F_{p^r}$ gives
+\[
+ A_r=-\sum_{a=1}^{k}\binom{kN_r}{aN_r}(-1)^{(k-a)N_r}
+     =-\sum_{a=1}^k\lambda_a^r,\qquad
+ \lambda_a=(-1)^{k-a}\binom{k}{a}.
+\]
+Indeed, the exponent of $x$ in a summand is $(p-1)i$, so the positive exponents that survive have $i=aN_r$; the constant contributes $p^r=0$. The base-$p$ digits of $kN_r$ are $r$ copies of $k$, and similarly for $aN_r$. Lucas's congruence yields the claimed power of the binomial coefficient. For odd $p$, $N_r$ has the parity of $r$; in characteristic two the sign is immaterial.
+
+Let $Q(T)=\prod_{a=1}^k(1-\lambda_aT)$. Its logarithmic derivative $TQ'(T)/Q(T)$ has the same coefficients $A_r$. Hence $D$ and $Q$ agree through degree $k$: they have constant coefficient one, and the coefficient recursion from the logarithmic derivative divides only by $1,\ldots,k$, all nonzero in $\F_p$. No equality of the full series in characteristic $p$ is needed. Because $\lambda_k=1$, $Q(1)=0$, and consequently
+\[
+ \sum_{\substack{g\text{ monic}\\\deg g<k}}\chi(g)
+  =Q(1)-[T^k]Q(T)=(-1)^{k+1}\prod_{a=1}^k\lambda_a\ne0.
+\]
+The nonvanishing follows from $k<p$. Alon's combinatorial Nullstellensatz applies to the indicator, since the total degree is $k(p-1)$ and the nonzero monomial uses exponent $k$ at all $p-1$ unfixed coordinates. On the indicated product of lists the indicator therefore takes a nonzero value, proving the theorem.
+
+\paragraph{Application to Ren's question.} Put $k=p-1-d$ and set all moment targets to zero. Prescribe any allowed value at the remaining coordinate. The selected values interpolate uniquely to a polynomial of degree at most $p-1$. Each monomial of degree $\le d$ satisfies the $k$ zero moment constraints since $i+j\le p-2$ when $i\le d$ and $0\le j<k$. The $k$ constraint rows are linearly independent: a relation would give a polynomial of degree $<k$ vanishing at every field element. The nullspace therefore has dimension $p-k=d+1$, and it equals the evaluation space of polynomials of degree at most $d$. This proves the asserted existence for all parameters.
+
+\paragraph{References.} Michael Ren, \href{https://mathoverflow.net/questions/498708}{Interpolating a degree $d$ polynomial over $\mathbb F_p$ to avoid sets of size $d$}, MathOverflow, 2025. Noga Alon, \href{https://doi.org/10.1017/S0963548398003411}{Combinatorial Nullstellensatz}, Combinatorics, Probability and Computing 8 (1999), 7--29.
+\end{document}
