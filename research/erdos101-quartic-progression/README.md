@@ -12,7 +12,7 @@ The lower bound holds at every sufficiently large size. The polynomial may depen
 
 An affine change of horizontal scale and origin takes the abscissas to 0 through N−1. Divide the vertical coordinates by the new leading coefficient and subtract an affine function of x. The resulting polynomial is x⁴−s x³+t x² for real s,t. A vertical line contains at most one point. If a nonvertical line meets the graph at four different abscissas a,b,c,d, its slope and intercept affect only the two lowest coefficients. Thus the abscissas have sum s and second elementary symmetric sum t. Conversely those two conditions on a distinct quadruple give a unique such line by subtracting the monic product of the four linear factors. If there is a line, s,t are integers.
 
-For an ordering of the quadruple put
+The classical fixed-sum transformation and its inverse appear in equations (4)–(6) of [Goldmakher and Pollack, Refinements of Lagrange’s four-square theorem](https://pollack.uga.edu/4squares-arxiv.pdf), who trace the forward implication to Cauchy. Here we impose the distinct-root and interval conditions needed to count geometric lines. For an ordering of the quadruple put
 
 $$
  U=a+b-c-d,\quad V=a-b+c-d,\quad W=a-b-c+d.
