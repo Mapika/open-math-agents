@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\cb}[1]{\binom{2#1}{#1}}
+\newcommand{\Prob}{\mathbb P_X}
+\title{Small-prime failures in a shifted window of central binomial divisibility}
+\author{}\date{28 November 2026}
+\begin{document}\maketitle
+Let $S$ be a fixed nonempty finite set of distinct nonnegative integers. Choose $n$ uniformly from $1,\ldots,X$, for integral $X$. A prime $p$ fails at $n>\max S$ if
+\[
+ v_p\cb n < \sum_{s\in S}v_p(n-s).
+\]
+Write $F_d(n,X)$ for the number of failing primes $p\le X^{1/d}$, taking $F_d=0$ at the excluded endpoints, and put $D_S(X,d)=\Prob(F_d>0)$.
+
+\paragraph{Theorem.} For every integer $d\ge4$ the limiting mean number of failing primes is
+\[
+ M_S(d)=\lim_{X\to\infty}\mathbb E_X F_d=|S|\sum_{j=d}^\infty 2^{1-j}\log(1+1/j).
+\]
+For both the lower and upper limits in $X$ of $D_S(X,d)$ the answer is
+\[
+ M_S(d)+O_S(2^{-d}/d^2)
+ = |S|\,\frac{2^{2-d}}d\bigl(1+O_S(1/d)\bigr)\qquad(d\to\infty).
+\]
+In particular the leading constant for the eighteen-factor downward window in Erdős 396 is $72$ when the scale is $2^{-d}/d$. The statement takes $X\to\infty$ before $d\to\infty$.
+
+\paragraph{Removing powers and fixed primes.} For every fixed $p$ the failure probability tends to zero. Indeed the upper density of some $p^h\mid n-s$ is at most $|S|p^{-h}$. Otherwise failure requires fewer than $h|S|$ carries in $n+n$ in base $p$, by Kummer's theorem. Each digit at least $\lceil p/2\rceil$ forces a carry. On complete residue classes modulo $p^b$ these $b$ digits are independent and each has a fixed positive probability of forcing a carry. For fixed $h$, let $X$, then $b$, tend to infinity, then let $h\to\infty$.
+
+Fix $K>2\max S+3$. For $p>K$ the residues $s$ are distinct modulo $p$. Count instead the events $A_{p,s}$ that $p\mid n-s$ and $n+n$ has no carry in base $p$, imposing $n>\max S$. At most one $s$ can occur for a given $p$. The only discrepancies for $p>K$ require $p^2\mid n-s$. The expected number of these discrepancies is at most
+\[
+ |S|\sum_{m>K}1/m^2 + O_S(X^{1/d-1}).
+\]
+Together with the fixed-prime observation, this bounds the limiting error in the mean and in the union probability by $O_S(1/K)$. We send $K\to\infty$ after taking limits in $X$ for each fixed $d$.
+
+\paragraph{One-prime count.} Put $j=\lfloor\log X/\log p\rfloor$ and $r_p=(p+1)/(2p)$. The bottom digit of $n$ is fixed to $s<p/2$; each further digit has $(p+1)/2$ carry-free choices. In the shell $j\le\log X/\log p<j+1$ there are $((p+1)/2)^{j-1}$ admissible residues modulo $p^j$. Since $p^j\le X$,
+\[
+ \Prob(A_{p,s})\le 2r_p^{j-1}/p.
+\]
+On a fixed interior strip $j+\eta\le\log X/\log p\le j+1-\eta$, with $0<\eta<1/2$, the top digit is automatically less than $p/2$ for large $X$. The number of complete $p^j$-blocks tends to infinity uniformly there. Thus the probability is $(1+o(1))2^{1-j}/p$, uniformly on the strip, before excluding the first $\max S$ endpoints; their total contribution is $o(1)$ after summing over primes. Mertens' prime reciprocal sum gives total shell mass tending to $\log(1+1/j)$ and strip mass tending to $\log((j+1-\eta)/(j+\eta))$. Sending $\eta\downarrow0$ proves the stated single-shell limit. Uniformly in $X,j$, shell mass is $O(1)$ by the same Mertens estimate (with bounded small endpoints handled separately). Since $r_p\le 2/3$, the shell bounds are summable, giving the mean formula.
+
+\paragraph{Two-prime overlaps.} In shells $j,k$ at distinct primes $p,q>K$, restrict to the lowest $a=\lfloor j/2\rfloor$, $b=\lfloor k/2\rfloor$ digits, respectively. Their joint period $p^a q^b$ is at most $X$. The Chinese remainder theorem counts the admissible residue classes exactly for these restricted digit conditions, whence
+\[
+ \Prob(A_{p,s}\cap A_{q,t})\le \frac{2}{pq}r_p^{a-1}r_q^{b-1}.
+\]
+This holds also when $s=t$. For fixed $K$ the limsup of the sum over all unordered pairs of events is consequently
+\[
+ \ll |S|^2\left(\sum_{j\ge d}2^{-\lfloor j/2\rfloor}\log(1+1/j)\right)^2
+ \ll_S 2^{-d}/d^2.
+\]
+Indeed each fixed shell has $p\to\infty$, and its reciprocal sum weighted by $r_p^{\lfloor j/2\rfloor-1}$ has a summable majorant $O((2/3)^{\lfloor j/2\rfloor-1})$. Distinct events at the same prime are disjoint. The two Bonferroni inequalities and then $K\to\infty$ give the claimed bounds. Finally $\log(1+1/(d+h))=1/d+O((h+1)/d^2)$, summably weighted by $2^{-h}$, which yields the asymptotic constant.
+
+\paragraph{Prior work.} \href{https://ford126.web.illinois.edu/wwwpapers/binomial.pdf}{Ford and Konyagin}, Proposition 1, bound small-prime failures exponentially for a single unshifted factor and its fixed powers. Their analysis of the full density uses the digit shells underlying the one-prime count. \href{https://math.dartmouth.edu/~carlp/amm2015.pdf}{Pomerance} treats divisibility for fixed shifts. In the LeftToSolve collaboration \href{https://github.com/lefttosolve2/open-math-agents/pull/41708}{physbuzz} formulated a moving-cutoff bound for the eighteen-factor demand; two \href{https://github.com/lefttosolve2/open-math-agents/pull/44525}{submissions} \href{https://github.com/lefttosolve2/open-math-agents/pull/45569}{address it}. Here the two-prime estimate gives the leading constant for any fixed shift set. Primes above the power cutoff are outside this theorem.
+\end{document}
