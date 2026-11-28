@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\title{An explicit prime threshold for three-moment selection}
+\author{}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\paragraph{Theorem.}
+If $p\ge 2^{80}$ is prime and $B_t\subseteq\F_p$ has at least three elements for each $t\in\F_p$, then
+\[
+ \sum_{t\in\F_p} B_t(1,t,t^2)=\F_p^3.
+\]
+In particular every such family admits a polynomial selection of degree at most $p-4$.
+
+\paragraph{Expansion.}
+Write $b_Y(a)=|(Y+a)\setminus Y|$. Suppose $U$ is a finite-dimensional vector space over $\F_p$, $A$ is a nonempty finite sequence in $U$, and $1\le W\le p$ is an integer. Assume every affine hyperplane meets $A$, counting positions, in at most $|A|/(4W)$ elements. For every nonempty $Y\subseteq U$ of size at most $|U|/2$ some $a\in A$ satisfies
+\[
+ b_Y(a)\ge (W/(8p))|Y|.
+\]
+To prove this set $L=\lceil p/W\rceil$, and denote by $\mu$ the law of $ja$ for independent uniform choices of a position of $A$ and $j\in\{0,\dots,L-1\}$. For each nontrivial character $\chi$ write $\chi(a)=e_p(\ell(a))$ where $\ell$ is a nonzero linear functional and $e_p(u)=\exp(2\pi i u/p)$. Each fiber of $\ell$ has mass at most $1/(4W)$. The sum $D(u)=L^{-1}\sum_{j<L}e_p(ju)$ satisfies $\sum_u|D(u)|^2=p/L$ by orthogonality and $L\le p$. Cauchy--Schwarz gives
+\[
+ |\E_{a,j}\chi(ja)|^2\le \E_a|D(\ell(a))|^2\le p/(4WL)\le 1/4.
+\]
+For $f=1_Y$, normalized counting measure, $\rho=|Y|/|U|$ and Fourier coefficients $\widehat f(\chi)=\E_x f(x)\overline{\chi(x)}$, orthogonality gives
+\[
+ \E_{z\sim\mu,x} f(x)f(x-z)
+ \le \rho^2+\tfrac12\!\sum_{\chi\ne1}|\widehat f(\chi)|^2
+ =\rho^2+\tfrac12(\rho-\rho^2).
+\]
+It follows that $\E_z b_Y(z)\ge |Y|(1-\rho)/2\ge |Y|/4$. The triangle inequality for translation boundaries gives $b_Y(ja)\le j b_Y(a)$ for $j\ge0$. Hence some $a$ has $b_Y(a)\ge |Y|/(4L)\ge W|Y|/(8p)$.
+
+\paragraph{Counting the steps.}
+Put $n=\lceil\log_2p\rceil$. Under the theorem's threshold $n\ge80$ and $p\ge2^{n-1}\ge2^{40}n^3$. The latter inequality holds at $n=80$ and persists since $(n+1)^3\le2n^3$ for $n\ge4$.
+For any admissible $W$, let $D(W)=\lceil8p/W\rceil\le16p/W$. If a set of partial sums grows by a factor of at least $1+W/(8p)$ at every step on which its size is at most half the ambient group, it doubles after $D(W)$ such steps by Bernoulli's inequality. In dimension $r$, starting from a singleton, it must pass half the group within $rn D(W)$ steps, since $2^{rn}\ge p^r$.
+
+\paragraph{Three-dimensional growth.}
+Write $v_t=(1,t,t^2)$. Translate each list independently to include $0$ and select another element to give a nonzero vector $x_t\in B'_t v_t$ in its direction; write $B'_t$ for the translated lists. It suffices to fill the group with these lists since the original sumset is a translate. Every three distinct $x_t$ are linearly independent by the Vandermonde determinant. In particular no affine line of the three-dimensional space contains three of them: the span of an affine line has dimension at most two.
+
+Take $W=512n$. Grow a set of binary partial sums $Y$ starting at $\{0\}$. If the unused sequence satisfies the affine hyperplane cap of the expansion lemma, take an unused $x_t$ supplied by the lemma and replace $Y$ by $Y\cup(Y+x_t)$. If that cap fails, retain the resulting rich affine plane and pass immediately to the next paragraph, discarding all row commitments. After obtaining a set of more than $p^3/2$ elements, start a second such growth from a singleton on the unused rows. Each phase uses at most $3nD(W)\le3p/32$ rows before succeeding or finding the rich plane. If both phases succeed, their sum is the whole group by the pigeonhole principle; all unused rows can take zero. If a cap fails, the remaining sequence still has more than $p/2$ elements, so the rich plane contains more than $p/(8W)$ positions.
+
+\paragraph{Growth on a rich plane.}
+Denote the direction subspace of this affine plane by $H$. Choose exactly $s=\lfloor p/(8W)\rfloor$ positions on it. Our bounds give $s\ge p/(16W)=p/(2^{13}n)$, $s^2\ge2^{14}np$ and $s\ge64$. Set $W_2=\lfloor s/32\rfloor\ge s/64$. Grow two partial sumsets inside translates of $H$, using disjoint positions from these $s$ rows. In each step fix one unused anchor $x_*$, and take as available directions $A'=(x_i-x_*)_{i\text{ unused},\,i\ne *}\subset H$. Every affine line of $H$ meets $A'$ in at most two positions by the preceding affine-line bound. As long as at most $s/2$ positions have been consumed, $|A'|\ge s/2-1\ge s/4\ge8W_2$, which verifies the cap for the two-dimensional expansion lemma. For a partially filled translate $h+Y$ with $Y\subseteq H$, select $i$ by that lemma. The attainable sums from these two additional positions contain
+\[
+ h+x_*+\bigl(Y\cup(Y+x_i-x_*)\bigr)
+\]
+since either member of the pair may be used, assigning the other row zero. Each step consumes exactly two positions. The two phases together take at most
+\[
+ 2\cdot2\cdot2nD(W_2)\le8192np/s\le s/2
+\]
+positions. Thus sufficient unused positions always remain until the two phases have each filled more than half of a translate of $H$. The sum of these partial sumsets contains a full translate of $H$, by the pigeonhole principle inside $H$.
+
+\paragraph{The last quotient.}
+At most two of the original directions $v_t$ lie in $H$, by Vandermonde. At least $p-s/2-2$ unused rows therefore project to three or more distinct values in the one-dimensional quotient. Since $s\le p/8$ and $p\ge2^{80}$, there are at least $(p-1)/2$ such rows. Cauchy--Davenport implies their sum fills the quotient. Use zero for other remaining rows. Adding the full translate on the previously selected positions fills the entire space. For the zero moment vector, interpolation to degree at most $p-1$ yields an $f$ whose top three coefficients vanish by $\sum_t t^jf(t)=-[X^{p-1-j}]f$ for $j=0,1,2$. Hence $\deg f\le p-4$.
+
+\paragraph{Provenance.}
+Michael Ren posed the \href{https://mathoverflow.net/questions/498708}{avoidance question} and gave the moment characterization. The expansion lemma is a version of \href{https://web.math.princeton.edu/~nalon/PDFS/centroid.pdf}{Alon and Dubiner, Proposition 2.4}; the calculation above derives the bound from character orthogonality. The rich-hyperplane strategy and fixed-size sums on a translate have a precedent in \href{https://doi.org/10.1016/j.jcta.2011.06.012}{Nguyen and Vu, Theorem 1.2 and Lemma 3.2}. The three-dimensional argument above uses pair swaps and the absence of collinear triples to obtain an explicit elementary threshold.
+\end{document}
