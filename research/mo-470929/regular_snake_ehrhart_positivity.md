@@ -54,3 +54,7 @@ By the definition of the signed Stirling numbers of the first kind, $d!{x+d-i\ch
 Ferroni, Morales and Panova verified nonnegativity of the weak order polynomial of the complement zigzag through 200 elements. The forest theorem proves this for every size. The defining relations compare indices differing by two or three in increasing order. Every larger difference is a sum of twos and threes, while consecutive indices are incomparable. Thus the incomparability graph is a path. [Ferroni, Morales and Panova, Remark 7.3](https://arxiv.org/abs/2503.16403)
 
 [Exact coefficient check](regular_snake_ehrhart_positivity.py)
+
+## Prior work and scope
+
+Brandon Li and Rayan A. Rahmani disproved the unrestricted width-two conjecture. Their 43-element poset has weak linear coefficient $-2098/3179576907$. Li and Rahmani’s earlier theorem for width-two posets with pseudoforest incomparability graphs implies the forest positivity theorem used here and, with the regular-snake identification below, its positivity consequence. [Li and Rahmani, paper and verification code](https://github.com/brandonlign/width-two/tree/d0dce5cb6e2caa4a7475045b9472321db230f641)
