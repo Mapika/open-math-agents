@@ -34,3 +34,7 @@ $$
 We have s ≥ 1 since the existing four-cycle has edges away from the attachment vertex. For d ≥ 2 all terms are nonnegative. If d=1, the only edge in H is itself a pendant edge before this step. Suppose it conflicts with h cells of L. They all meet its other endpoint and thus conflict pairwise. Consequently $C=s-h$ and the bracket is at least $\binom h2$. Substitution bounds the increase below by $(h-1)^2$. This proves $F\ge0$ after every attachment. Reversing successive leaf removals constructs every component from its four-cycle with the original chain orders restricted throughout.
 
 Every induced subposet inherits width at most two and the pseudoforest property. The order-ideal convolution for weak order polynomials therefore lifts the linear coefficient bound to every coefficient, by extracting $s t^{j-1}$ from $\Omega_P(s+t)=\sum_I\Omega_I(s)\Omega_{P\setminus I}(t)$ and inducting on size. For a nonempty P, translating $t$ to $t+1$ turns the positive leading term into strictly positive contributions in every degree. The empty poset contributes the constant one.
+
+## Prior work and scope
+
+Brandon Li and Rayan A. Rahmani disproved the unrestricted width-two conjecture. Their 43-element poset has weak linear coefficient $-2098/3179576907$. Li and Rahmani proved the pseudoforest incomparability-graph theorem before this manuscript appeared. [Li and Rahmani, paper and verification code](https://github.com/brandonlign/width-two/tree/d0dce5cb6e2caa4a7475045b9472321db230f641)

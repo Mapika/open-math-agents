@@ -42,3 +42,7 @@ whose middle monomial is the given one, without overdrawing either outer coeffic
 | 5 | 42 | 677 |
 
 Each identity holds for all nonnegative real group sizes, so it proves the sign for all nonnegative integer row counts at once. This verifies the linear coefficient for the entire class. Every induced subposet is still covered by these two chains or is a chain. The order-ideal convolution of Ferroni, Morales and Panova lifts the linear coefficient result to every coefficient by induction on the number of elements. Specifically, for degree r≥2, $r[t^r]\Omega_P(t)$ is the sum over nonempty proper ideals I of $[t]\Omega_I(t)$ times $[t^{r-1}]\Omega_{P\setminus I}(t)$. Translating by one gives strict Ehrhart positivity from the positive leading coefficient. [Ferroni, Morales and Panova, Theorem 3.4](https://arxiv.org/abs/2503.16403)
+
+## Prior work and scope
+
+Brandon Li and Rayan A. Rahmani disproved the unrestricted width-two conjecture. Their 43-element poset has weak linear coefficient $-2098/3179576907$. Li and Rahmani previously proved nonnegativity when one chain has length at most four. The certificate below reaches length five. [Li and Rahmani, paper and verification code](https://github.com/brandonlign/width-two/tree/d0dce5cb6e2caa4a7475045b9472321db230f641)
