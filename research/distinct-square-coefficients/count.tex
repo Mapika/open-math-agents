@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dist}[1]{\left\|#1\right\|}
+\title{Counting distinct coefficients of the square subset-sum polynomial}
+\author{Mapika research workspace}
+\date{29 November 2026}
+\begin{document}\maketitle
+Let $P_n(x)=\prod_{k=1}^n(1+x^{k^2})=\sum_{m=0}^{D}c_mx^m$,
+where $D=n(n+1)(2n+1)/6$. Write $a(n)$ for the number of distinct
+values in $(c_0,\ldots,c_D)$, including zero if it occurs. In 2024
+V. Kote\v{s}ovec conjectured that $a(n)\sim n^3/6$ in OEIS
+\href{https://oeis.org/A369786}{A369786}.
+The conjecture follows from an older theorem. Balazard's
+Th\'eor\`eme C \cite[pp.~16--17]{balazard}, attributed there to Odlyzko
+and Richmond \cite{or}, states the strict inequality
+$c_{j-1}<c_j$ for $A\le j\le D/2$, where $A$ does not depend on $n$.
+Balazard explicitly includes polynomial sequences satisfying the
+Roth--Szekeres hypotheses \cite[p.~18]{balazard}; the squares qualify
+since $f(x)=x^2$ takes the value $1$. The abstract of \cite{or}
+describes weak almost unimodality. We use the strict left-half
+inequality printed in \cite{balazard}.
+
+In fact there is a fixed nonnegative integer $C$ such that
+\[
+ a(n)=\lfloor D/2\rfloor+1-C
+ \qquad\text{for all sufficiently large }n .
+\]
+To see this, let $u_j$ be the eventual coefficient at $x^j$.
+It stabilizes as soon as $(n+1)^2>j$. For each fixed integer
+$j\ge A$, choosing $n$ sufficiently large gives $u_j>u_{j-1}$
+by Th\'eor\`eme C. Enlarge $A$ to a positive integer and choose
+$M\ge A$ with $u_M>\max_{0\le j<A}u_j$; this is possible since the
+strictly increasing tail consists of integers. For large $n$ the
+coefficients through $M$ have stabilized and $D/2>M$. Each subsequent
+coefficient through $\lfloor D/2\rfloor$ is strictly larger than all
+its predecessors. Reflection $c_j=c_{D-j}$ then gives the formula with
+$C=M+1-|\{u_0,\ldots,u_M\}|$. In particular $D\sim n^3/3$ gives
+Kote\v{s}ovec's conjecture.
+
+A direct saddle-point argument proves strict increase on an interior
+interval and gives the same asymptotic.
+\begin{theorem}
+For fixed $0<\delta<1/4$ and all sufficiently large $n$,
+$c_m>c_{m-1}$ for every integer $\delta D\le m\le(1/2-\delta)D$.
+Consequently $a(n)\sim n^3/6$.
+\end{theorem}
+\begin{proof}
+Choose $s$ so that independent Bernoulli variables $B_k$, of respective
+means $p_k=1/(1+\exp(s k^2/n^2))$, give the sum $Y=\sum k^2B_k$
+mean $m$. Uniformly in the indicated range, $0<c_\delta\le s\le C_\delta$.
+Indeed $\mathbb EY/D$ is continuous and strictly decreasing from $1/2$
+to $0$ as $s$ increases from zero to infinity, and for each fixed $s$
+its limit is $3\int_0^1 u^2/(1+e^{su^2})\,du$. Fixed bounding
+values of $s$ follow by continuity and dominated convergence. In
+particular $p_k(1-p_k)$ is bounded below, and the variance
+$V=\sum k^4p_k(1-p_k)$ satisfies $V\asymp_\delta n^5$.
+
+We give the Fourier estimates, writing $\dist{x}$ for distance to the
+nearest integer. The characteristic function
+$\psi(t)=\mathbb E e^{2\pi it(Y-m)}$ satisfies
+\[
+ |\psi(t)|\le \exp\left(-c_\delta\sum_{k\le n}\dist{tk^2}^2\right).
+\]
+This follows by squaring each Bernoulli factor, using
+$1-4p_k(1-p_k)\sin^2(\pi tk^2)$ for its squared modulus.
+For $|t|\le 2/n^2$, the sum of squares of distances is
+$\gg n^5 t^2$ by restriction to $k\le n/4$. For
+$2/n^2\le |t|\le1/2$ it is $\gg n$, as follows.
+By symmetry take $t\ge0$. Put $u=\min(t,1/2-t)$. If
+$u\ge 2/n^2$, take $h=\max(1,\lfloor(8u)^{-1/2}\rfloor)$.
+Then $h\le n/4$ and $1/32\le uh^2\le1/4$.
+Consequently $\dist{2th^2}=\dist{2uh^2}\ge1/16$.
+In each triple $k,k+h,k+2h$ the second difference of $tj^2$ is $2th^2$,
+so one of the three distances is at least $1/64$. There are at least
+$n/2$ triples and each index occurs at most three times. In the remaining
+case $t$ is within $2/n^2$ of $1/2$; every odd $k\le n/4$ gives
+$\dist{tk^2}\ge3/8$.
+
+For $t=v/\sqrt V$ with bounded $v$, expansion of the logarithms of the
+centered factors gives
+\[
+ \log\psi(t)=-2\pi^2 Vt^2+O\left(|t|^3\sum_{k\le n}k^6\right)
+             =-2\pi^2v^2+O_\delta(|v|^3n^{-1/2}).
+\]
+Here each individual phase tends uniformly to zero, so the Taylor
+remainder for a centered Bernoulli variable is uniform. The preceding
+bounds dominate the inner rescaled integral by a Gaussian and give an
+exponentially small outer integral. Fourier inversion thus yields,
+uniformly for the chosen $m$,
+\[
+ q_m:=\Pr(Y=m)=\frac{1+o(1)}{\sqrt{2\pi V}}.
+\]
+In the same tilted distribution write $q_{m-1}=\Pr(Y=m-1)$.
+Subtracting the two Fourier integrals introduces the factor
+$1-e^{2\pi it}$, of modulus at most $2\pi |t|$. The same Gaussian
+bound gives $|q_m-q_{m-1}|=O_\delta(n^{-5})$.
+
+Finally set $r=e^{-s/n^2}$. Since $q_j=c_j r^j/P_n(r)$, we obtain
+\[
+ \frac{r^m}{P_n(r)}(c_m-c_{m-1})
+ =q_m-rq_{m-1}=(1-r)q_m+r(q_m-q_{m-1}).
+\]
+The positive first term is $\gg_\delta n^{-9/2}$; the second is
+$O_\delta(n^{-5})$. This proves strict increase. By complementing
+subsets, $c_j=c_{D-j}$, so $a(n)\le\lfloor D/2\rfloor+1$.
+The increasing segment gives $a(n)\ge(1/2-2\delta)D-O(1)$.
+Let $n\to\infty$ and then $\delta\downarrow0$, and use $D\sim n^3/3$.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{or} A. M. Odlyzko and L. B. Richmond,
+\emph{On the unimodality of some partition polynomials}, European J.
+Combin. 3 (1982), 69--84.
+\href{https://doi.org/10.1016/S0195-6698(82)80010-3}{doi:10.1016/S0195-6698(82)80010-3}.
+\bibitem{balazard} M. Balazard, \emph{Quelques exemples de suites unimodales
+en th\'eorie des nombres}, S\'eminaire de th\'eorie des nombres de Bordeaux,
+s\'er.~2, 2 (1990), 13--30, Th\'eor\`eme C and the discussion on p.~18.
+\href{https://jtnb.centre-mersenne.org/item/10.5802/jtnb.17.pdf}{Journal scan}.
+\end{thebibliography}
+\end{document}
