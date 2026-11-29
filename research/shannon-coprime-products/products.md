@@ -19,3 +19,7 @@ Finally, if two coprime positive integers have product $p^k$, at least one endpo
 ## The first multiple of a prime power
 
 For each prime power $h=p^k$, the first term divisible by $h$ is exactly $h$. Before the first such term, neither endpoint of any completed edge is divisible by $h$. Since the endpoints are coprime, $h$ divides none of their products either. At the step that first chooses a multiple of $h$, the current term is coprime to that multiple and hence to $h$. The product of the current term with $h$ is new. The greedy choice is therefore at most $h$ and, being a positive multiple of $h$, equals $h$. The case $k=0$ is the seed 1. [Lean proof](FirstPower.lean)
+
+## The missing value 2054
+
+Shannon found that 2054 was the smallest term missing after a million steps. With the original one-based indexing, its first occurrence is at **1,029,381**. After ten million terms, the smallest missing value is **6790**. Two implementations independently reproduced both results. The [verification program](walk.cpp) tests every entry of the published OEIS b-file before recording these values. Compile it as C++17 and pass the downloaded [OEIS b-file](https://oeis.org/A354803/b354803.txt) as the sole argument. [Exact output](walk.out)
