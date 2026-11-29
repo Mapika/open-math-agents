@@ -1,5 +1,7 @@
 # Kotěšovec’s asymptotic for A215570
 
+The [ProveIt manuscript](https://github.com/VladimirReshetnikov/ProveIt/commit/c58206ca101d4744a015a0f0104646109357d943) previously derived Kotěšovec’s leading term and higher corrections. This note independently derives the leading constant from the coefficient formula.
+
 Let a(n) be the cardinal of the original labeled-position words, as defined by Alois P. Heinz. Using the equal-content excursion formula, put
 \[
  U(z,w)=\frac{(1+z)^3(1+w)(w+z)}{(1-z)^2}.
