@@ -9,3 +9,13 @@ Let `a` be Scott Shannon's A354803 walk, with one-based indexing, and set $b(n)=
 Ordowski and Sloane described the connection between new primes and visits to 1 in the earlier unrestricted product walk. Ordowski also recorded for the unrestricted walk that each earlier edge label is less than the square of any later label. Since its labels are distinct, that bounds the position of label $t$ there by $t^2$. Sloane tabulated prime vertex and edge positions for that walk. [A348438](https://oeis.org/A348438) · [A348439](https://oeis.org/A348439)
 
 Sigrist gave related observations for an LCM walk. They supply the precedent for the first-prime argument. Counting distinct successor edges gives the finite coverage bound above. The companion permutation and the underlying Lean definitions are in the [preceding proof](products.md). [A088177](https://oeis.org/A088177) · [A088178](https://oeis.org/A088178) · [A317024](https://oeis.org/A317024)
+
+## A sharper bound from the multiplication table
+
+Let $M(x)$ be the number of distinct entries in the ordinary $x$-by-$x$ multiplication table with factors from 1 through $x$. At the first prime occurrence, all earlier edges with both endpoints below $p$ lie in this table for $x=p-1$. Thus the prime term and its edge occur by index $M(p-1)+2$. Applying the same successor count to $m$ primes in $(m,P]$ places all products through $m$ in the first $M(P-1)+3$ edges. This finite bound is the Lean theorem *table_deadline_nth_prime* for $P=p_{2m}$.
+
+Kevin Ford established the order of $M(x)$. Combining his multiplication-table theorem with $p_{2m} \sim 2m\log(2m)$ bounds the first edge index by which all products through $m$ have appeared by
+
+$$O\!\left(\frac{m^2(\log m)^{2-\delta}}{(\log\log m)^{3/2}}\right),\qquad \delta=1-\frac{1+\log\log 2}{\log 2}.$$
+
+This asymptotic upper bound for the coprime walk is a written corollary of Ford's Corollary 3 and the prime number theorem. The Lean proof establishes the finite bound directly. [Ford, *The distribution of integers with a divisor in a given interval*, Corollary 3](https://annals.math.princeton.edu/wp-content/uploads/annals-v168-n2-p01.pdf)

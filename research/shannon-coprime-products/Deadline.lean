@@ -7,10 +7,28 @@ visits to 1. Here counts of distinct edge labels give finite waiting times.
 namespace CoprimeWalk
 open OMA.S_oeis_a354803 Finset
 
+/-- The set of distinct entries in the x-by-x multiplication table. -/
+def table (x : ℕ) : Finset ℕ :=
+  ((Icc 1 x) ×ˢ (Icc 1 x)).image (fun ij => ij.1 * ij.2)
+
+theorem mem_table {x u v : ℕ} (hu : u ∈ Icc 1 x) (hv : v ∈ Icc 1 x) :
+    u*v ∈ table x :=
+  mem_image.mpr ⟨(u,v),mem_product.mpr ⟨hu,hv⟩,rfl⟩
+
+theorem table_mono {x y : ℕ} (hle : x ≤ y) : table x ⊆ table y := by
+  intro z hz
+  obtain ⟨⟨u,v⟩,h,rfl⟩ := mem_image.mp hz
+  obtain ⟨hu,hv⟩ := mem_product.mp h
+  exact mem_table ((Icc_subset_Icc_right hle) hu) ((Icc_subset_Icc_right hle) hv)
+
+theorem table_card_le_sq (x : ℕ) : (table x).card ≤ x^2 := by
+  have h := card_image_le (s := (Icc 1 x) ×ˢ (Icc 1 x)) (f := fun ij => ij.1 * ij.2)
+  simpa [table,card_product,Nat.card_Icc,pow_two] using h
+
 /-- Within the given prefix, every prime has appeared both as a vertex
 and as an edge label. Indices in this lemma start at zero. -/
-theorem prime_deadline {p : ℕ} (hp : p.Prime) :
-    (∃ k ≤ (p-1)^2+1, v k = p) ∧ (∃ i ≤ (p-1)^2+1, edge i = p) := by
+theorem prime_table_deadline {p : ℕ} (hp : p.Prime) :
+    (∃ k ≤ (table (p-1)).card+1, v k = p) ∧ (∃ i ≤ (table (p-1)).card+1, edge i = p) := by
   classical
   let hit := prime_hits p hp
   let k := Nat.find hit
@@ -28,19 +46,19 @@ theorem prime_deadline {p : ℕ} (hp : p.Prime) :
       | succ j => exact next_le (prime_allowed hp (fun t ht => before t (by omega)))
     have ne : v i ≠ p := fun eq => before i hi (eq ▸ dvd_refl p)
     omega
-  have bound : k ≤ (p-1)^2+1 := by
+  have bound : k ≤ (table (p-1)).card+1 := by
     by_contra! delay
-    let B := (p-1)^2
-    have sub : (range (B+1)).image edge ⊆ Ioc 0 B := by
+    let B := (table (p-1)).card
+    have sub : (range (B+1)).image edge ⊆ table (p-1) := by
       intro y hy
       obtain ⟨j,hj,rfl⟩ := mem_image.mp hy
       have lt := mem_range.mp hj
       have hj' : j+1 < k := by dsimp [B] at lt; omega
-      exact mem_Ioc.mpr ⟨Nat.mul_pos (vpos _) (vpos _),
-        by simpa [edge,B,pow_two] using Nat.mul_le_mul (small (j+1) hj') (small j (by omega))⟩
+      exact mem_table (mem_Icc.mpr ⟨vpos _,small (j+1) hj'⟩)
+        (mem_Icc.mpr ⟨vpos _,small j (by omega)⟩)
     have h := card_le_card sub
-    rw [card_image_of_injective _ edge_injective,card_range,Nat.card_Ioc] at h
-    omega
+    rw [card_image_of_injective _ edge_injective,card_range] at h
+    exact (Nat.not_succ_le_self B) h
   obtain ⟨j,hj⟩ : ∃ j, k=j+1 := ⟨k-1,by omega⟩
   have hv : v (j+1) = p := by
     apply Nat.le_antisymm (next_le (prime_allowed hp (fun i hi => before i (by omega))))
@@ -61,26 +79,31 @@ theorem prime_deadline {p : ℕ} (hp : p.Prime) :
       · exact before i (by omega) hb
   have h1' : v (j+1+1) = 1 := Nat.le_antisymm (next_le ha) (vpos _)
   exact ⟨j+1,by omega,by simp [edge,h1',hv]⟩
+theorem prime_deadline {p : ℕ} (hp : p.Prime) :
+    (∃ k ≤ (p-1)^2+1, v k = p) ∧ (∃ i ≤ (p-1)^2+1, edge i = p) := by
+  obtain ⟨⟨k,hk,he⟩,⟨i,hi,hi'⟩⟩ := prime_table_deadline hp
+  have bound := table_card_le_sq (p-1)
+  exact ⟨⟨k,by omega,he⟩,⟨i,by omega,hi'⟩⟩
 end CoprimeWalk
 
 namespace CoprimeWalk
 open OMA.S_oeis_a354803 Finset
 
 /-- A supply of primes above m gives a simultaneous deadline for ALL products through m. -/
-theorem uniform_product_deadline (m P : ℕ)
+theorem uniform_table_deadline (m P : ℕ)
     (s : Finset ℕ) (many : m ≤ s.card)
     (primes : ∀ p ∈ s, p.Prime ∧ m < p ∧ p ≤ P) :
-    ∀ t, 0 < t → t ≤ m → ∃ n, 1 ≤ n ∧ n ≤ (P-1)^2+3 ∧ a n * a (n+1) = t := by
+    ∀ t, 0 < t → t ≤ m → ∃ n, 1 ≤ n ∧ n ≤ (table (P-1)).card+3 ∧ a n * a (n+1) = t := by
   classical
   intro t ht htm
-  suffices h : ∃ j ≤ (P-1)^2+2, edge j = t by
+  suffices h : ∃ j ≤ (table (P-1)).card+2, edge j = t by
     obtain ⟨j,hj,he⟩ := h
     exact ⟨j+1,by omega,by omega,by simpa [edge,v_eq_a,mul_comm] using he⟩
   by_contra! absent
-  let ix (p : ℕ) := if hp : p.Prime then (prime_deadline hp).2.choose else 0
-  have hi {p} (hp : p.Prime) : ix p ≤ (p-1)^2+1 ∧ edge (ix p)=p := by
-    simpa only [ix,dif_pos hp] using (prime_deadline hp).2.choose_spec
-  have small {n : ℕ} (hn : n ≤ (P-1)^2+2) (hone : v n=1) : edge n < t := by
+  let ix (p : ℕ) := if hp : p.Prime then (prime_table_deadline hp).2.choose else 0
+  have hi {p} (hp : p.Prime) : ix p ≤ (table (p-1)).card+1 ∧ edge (ix p)=p := by
+    simpa only [ix,dif_pos hp] using (prime_table_deadline hp).2.choose_spec
+  have small {n : ℕ} (hn : n ≤ (table (P-1)).card+2) (hone : v n=1) : edge n < t := by
     have ha : allowed n t := by
       refine ⟨ht,hone ▸ Nat.coprime_one_right _,?_⟩
       rw [hone,mul_one]
@@ -93,11 +116,11 @@ theorem uniform_product_deadline (m P : ℕ)
     intro p hps
     obtain ⟨hp,hmp,hpP⟩ := primes p hps
     obtain ⟨bound,he⟩ := hi hp
-    have hpow : (p-1)^2 ≤ (P-1)^2 := Nat.pow_le_pow_left (by omega) _
+    have hpow : (table (p-1)).card ≤ (table (P-1)).card := card_le_card (table_mono (by omega))
     obtain h | h := ShannonProducts.coprime_prime_power_ends (k:=1) hp (spec (ix p)).2.1
       (by simpa [edge] using he)
     · exact mem_Ioo.mpr ⟨Nat.mul_pos (vpos _) (vpos _),small (by omega) h.1⟩
-    · have b := small (by omega : ix p ≤ (P-1)^2+2) h.2
+    · have b := small (by omega : ix p ≤ (table (P-1)).card+2) h.2
       omega
   have inj : Set.InjOn (fun p => edge (ix p+1)) (↑s : Set ℕ) := by
     intro p hp q hq he
@@ -106,6 +129,15 @@ theorem uniform_product_deadline (m P : ℕ)
   have h := card_le_card_of_injOn (fun p => edge (ix p+1)) maps inj
   rw [Nat.card_Ioo] at h
   omega
+
+theorem uniform_product_deadline (m P : ℕ)
+    (s : Finset ℕ) (many : m ≤ s.card)
+    (primes : ∀ p ∈ s, p.Prime ∧ m < p ∧ p ≤ P) :
+    ∀ t, 0 < t → t ≤ m → ∃ n, 1 ≤ n ∧ n ≤ (P-1)^2+3 ∧ a n * a (n+1) = t := by
+  intro t ht htm
+  obtain ⟨n,hn,hb,he⟩ := uniform_table_deadline m P s many primes t ht htm
+  have b := table_card_le_sq (P-1)
+  exact ⟨n,hn,by omega,he⟩
 
 theorem source_prime_deadline {p : ℕ} (hp : p.Prime) :
     ∃ n, 1 ≤ n ∧ n ≤ (p-1)^2+2 ∧ a n=p := by
@@ -119,9 +151,9 @@ namespace CoprimeWalk
 open OMA.S_oeis_a354803 Finset
 
 /-- With primes numbered starting at 1, P is the (2m)-th prime. -/
-theorem product_deadline_nth_prime (m : ℕ) :
+theorem table_deadline_nth_prime (m : ℕ) :
     ∀ t, 0 < t → t ≤ m →
-      ∃ n, 1 ≤ n ∧ n ≤ (Nat.nth Nat.Prime (2*m-1)-1)^2+3 ∧ a n * a (n+1)=t := by
+      ∃ n, 1 ≤ n ∧ n ≤ (table (Nat.nth Nat.Prime (2*m-1)-1)).card+3 ∧ a n * a (n+1)=t := by
   classical
   let f (i : ℕ) := Nat.nth Nat.Prime (m+i)
   have mono := Nat.nth_strictMono Nat.infinite_setOfPred_prime
@@ -129,12 +161,20 @@ theorem product_deadline_nth_prime (m : ℕ) :
     intro i j he
     have eq := mono.injective he
     omega
-  apply uniform_product_deadline m _ ((range m).image f)
+  apply uniform_table_deadline m _ ((range m).image f)
   · simp [card_image_of_injective _ inj]
   · intro p hp
     obtain ⟨i,hi,rfl⟩ := mem_image.mp hp
     have h := mem_range.mp hi
     exact ⟨Nat.prime_nth_prime _,by have := Nat.add_two_le_nth_prime (m+i); dsimp [f]; omega,
       mono.monotone (by omega)⟩
+#print axioms table_deadline_nth_prime
+theorem product_deadline_nth_prime (m : ℕ) :
+    ∀ t, 0 < t → t ≤ m →
+      ∃ n, 1 ≤ n ∧ n ≤ (Nat.nth Nat.Prime (2*m-1)-1)^2+3 ∧ a n * a (n+1)=t := by
+  intro t ht htm
+  obtain ⟨n,hn,hb,he⟩ := table_deadline_nth_prime m t ht htm
+  have b := table_card_le_sq (Nat.nth Nat.Prime (2*m-1)-1)
+  exact ⟨n,hn,by omega,he⟩
 #print axioms product_deadline_nth_prime
 end CoprimeWalk
