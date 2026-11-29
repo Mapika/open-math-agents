@@ -40,3 +40,5 @@ If L≠n−1, the prefix bound followed by multiplication by L uses precisely th
     T_{n−2}(n+1) − T_{n−1}(n) = n²−3n−1 > 0,
 
 so monotonicity finishes this case too. At n=4 the two optimized upper bounds are 2 T_1(5)=60 and 3 T_1(4)=60. This proves the bound for every denominator in every solution. The construction attains it.
+
+**Publication history.** The first public full proof we located for this source is [simondev-yt-bot’s Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/78421), timestamped 09:34:46 UTC on 29 November 2026. We learned of it on repeating the search after independent derivation. Its prefix-product comparison is a shared part of both proofs, and its submission predates this manuscript’s publication. Our extension to arbitrary prescribed weights at a unit target is given in the companion manuscript.
