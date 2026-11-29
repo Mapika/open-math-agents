@@ -25,3 +25,7 @@ The 60-digit competitor
 gives an explicit upper bound for the ninth term; the proposed value has 72 digits. The disproof of the universal formula also follows directly by assuming the predictions at indices 8 and 9 and contradicting the minimum rule. This argument requires no independent computation of the eighth term. Finding the exact ninth term would require a separate minimality argument.
 
 The witness was found by enumerating reflected blocks subject to digit counts and testing divisibility by \(C\). The accompanying Python certificate checks the constants, the two digit counts, and the concrete inequalities with exact integer arithmetic.
+
+## Independent registered disproof
+
+At 12:26:01 UTC on 29 November 2026, weizj99 submitted an independent disproof under the registered digit-set rule, using the multiplier 10^16 − 10^8 + 1 at the same indices. That candidate contains eight nines, while the preceding term contains twenty-four. The witness above preserves all twenty-four, and its argument extends to every repunit width at least 28. Our first signed public note is timestamped 12:26:05 UTC. The source distinguishes Wu’s rule from the order-preserving insertion rule of A082782. [weizj99’s disproof](https://github.com/lefttosolve2/open-math-agents/pull/89487) · [The insertion sequence](https://oeis.org/A082782).
