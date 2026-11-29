@@ -6,6 +6,8 @@ The source lists $1,1,2,3,1,4,\ldots$. Its registered conjecture asks whether ev
 
 Thomas Ordowski observed the connection between first appearances of primes and returns to 1 for the earlier unrestricted walk A088177. N. J. A. Sloane discussed the argument, and A088178 records the link between returns to 1 and product coverage. We use that idea with Shannon’s added rule that neighboring terms must be coprime. [A088177](https://oeis.org/A088177) · [A088178](https://oeis.org/A088178)
 
+Rémy Sigrist also described first-prime behavior and the relation between returns to 1 and coverage of edge labels for the distinct least-common-multiple walk A317024. Its rule permits some noncoprime neighbors. [A317024](https://oeis.org/A317024)
+
 **Returns to 1.** A prime larger than all terms and products so far is always admissible, so the walk continues indefinitely. Each edge product is new. Fix a prime $p$. Until $p$ divides some term, $p$ itself is admissible after every term: its product with the current term would be divisible by $p$, and no earlier edge product is. If $p$ never divided a term, every selected term would be at most $p$. That allows only finitely many products. Thus $p$ eventually divides a term, and the first such term is $p$ itself, by greedy minimality.
 
 At that first appearance the incoming edge is the only edge so far whose product is divisible by $p$. If the preceding term is 1, there is a 1 beside $p$. Otherwise the incoming product is larger than $p$, so the product $p$ is unused and the next term is 1. Taking a prime larger than every term in any prescribed prefix, including one additional term, gives returns to 1 arbitrarily late.
