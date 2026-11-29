@@ -1,6 +1,6 @@
 # The exponential growth rate of signed difference sets of permutations
 
-Let A(n) count the distinct signed difference sets in [Baohua Tian's A343419](https://oeis.org/A343419). We prove that A(n) has exponential growth constant √2. More precisely, $A(n)=2^{n/2+O(\sqrt n\log n)}$. The [three-defect argument](thresholds.md) sharpens the error in the exponent to $O((\log n)^2)$. A separate elementary bound, valid for every n≥2, is
+Let A(n) count the distinct signed difference sets in [Baohua Tian's A343419](https://oeis.org/A343419). The [sharp order estimate](sharp_order.md) proves $A(n)=\Theta(2^{n/2})$. In particular its exponential growth constant is √2. Below is an initial argument for the growth constant using numerical semigroups and shattering. The [three-defect argument](thresholds.md) describes the extra constraint on signs used in the sharp estimate. A separate elementary bound, valid for every n≥2, is
 $$
   2^{1+\lfloor(n-2)/2\rfloor}\le A(n)<4\,3^{(n-1)/2}.
 $$
