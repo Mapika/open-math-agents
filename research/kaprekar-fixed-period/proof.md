@@ -4,7 +4,7 @@ Fix the radix $b\ge2$ and period $k\ge1$. For each width $n\ge1$, let $c_{b,k}(n
 $$
  c_{10,3}(n)\sim \frac{n^5}{103680}.
 $$
-In particular every constituent of its eventual quasipolynomial has degree exactly five. Kauers and Koutschan conjectured a particular degree-five quasipolynomial of period 18, from Joseph Myers’s counts through width 70. Wu conjectured its explicit generating function. The leading coefficient above agrees with their conjectures. [Kauers–Koutschan, §6.8](https://cs.uwaterloo.ca/journals/JIS/VOL26/Koutschan/kout4.pdf) · [A164735](https://oeis.org/A164735) · [Registered statement](https://github.com/lefttosolve2/open-math-agents/pull/54523)
+In particular every constituent of its eventual quasipolynomial has degree exactly five. Kauers and Koutschan conjectured a particular degree-five quasipolynomial of period 18, from Joseph Myers’s counts through width 70. In 2023, Kauers and Koutschan explicitly constructed and counted two cycle-word families $X$ and $Y$ producing their proposed quasipolynomial for every $n\ge3$. Their question was whether these families exhaust all cycles. Chai Wah Wu conjectured the explicit generating function in 2024. The leading coefficient above agrees with their conjectures. [Kauers–Koutschan, §6.8](https://cs.uwaterloo.ca/journals/JIS/VOL26/Koutschan/kout4.pdf) · [A164735](https://oeis.org/A164735) · [Registered statement](https://github.com/lefttosolve2/open-math-agents/pull/54523)
 
 ## A finite piecewise-affine transformation
 
@@ -27,7 +27,7 @@ The pair counts in (1) group into $\lceil b/2\rceil$ complementary digit classes
 
 ## The decimal main term
 
-Kay and Downes-Ward’s Theorem 9 and Example 10 describe the following family. Put $h_i=h_{9-i}=a_i$ for $1\le i\le4$, $h_0=a_0\ge1$ and $h_9=a_0+z$, with $0\le z<\min_{1\le i\le4}a_i$. The map fixes $a_0,a_3,z$ and cycles the entries indexed $1,2,4$. All outputs have full width, since the outermost pair is $(0,9)$. The period is exactly three unless $a_1=a_2=a_4$. The contribution of this family to the cycle generating function is
+A subfamily of Kauers and Koutschan’s earlier $X$ construction is described by Kay and Downes-Ward’s Theorem 9 and Example 10. Put $h_i=h_{9-i}=a_i$ for $1\le i\le4$, $h_0=a_0\ge1$ and $h_9=a_0+z$, with $0\le z<\min_{1\le i\le4}a_i$. The map fixes $a_0,a_3,z$ and cycles the entries indexed $1,2,4$. All outputs have full width, since the outermost pair is $(0,9)$. The period is exactly three unless $a_1=a_2=a_4$. The contribution of this family to the cycle generating function is
 $$
  K(x)=\frac{x^{10}}{3(1-x^9)}
     \left(\frac1{(1-x^2)^5}-\frac1{(1-x^2)^2(1-x^6)}\right).
