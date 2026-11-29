@@ -1,6 +1,6 @@
 # The least starting value for decimal-prefix partial sums is 60
 
-Eric Angelini and Jean-Marc Falcoz asked whether a sequence of distinct positive integers in which every partial sum begins with its last term can continue forever from a starting value below 61. Their example from 60 stops at a sum of 545 after taking 5. A different continuation from 60 is infinite. In fact, 60 is the smallest possible start. [Original entry A316918](https://oeis.org/A316918)
+Eric Angelini and Jean-Marc Falcoz asked whether a sequence of distinct positive integers in which every partial sum begins with its last term can continue forever from a starting value below 61. Their example from 60 stops after taking 5. Its listed terms sum to 546, one more than the printed total. A different continuation from 60 is infinite. In fact, 60 is the smallest possible start. [Original entry A316918](https://oeis.org/A316918)
 
 Use the following 26 terms.
 
