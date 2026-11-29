@@ -19,3 +19,5 @@ python3 schur.py 5 6 7
 ```
 
 The [single-file Lean coefficient criteria](coefficient-criterion.md) connect each original registration to one closed finite computation.
+
+The [completed modular Lean disproofs and reproducible source archives](formal-replay.md) give the closed kernel results available for this family.
