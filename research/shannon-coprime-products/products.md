@@ -15,3 +15,7 @@ At that first appearance the incoming edge is the only edge so far whose product
 **Exhaustion of the products.** Suppose a positive integer $m$ never occurred as a product. At every return to 1, $m$ would be admissible and the next choice would be at most $m$. Each such edge has a distinct product in $\{1,\ldots,m\}$. Infinitely many returns give a contradiction. This proves the product permutation.
 
 Finally, if two coprime positive integers have product $p^k$, at least one endpoint is 1, since otherwise both would be divisible by $p$. The other endpoint is $p^k$. This proves the prime-power case of term coverage, including 1.
+
+## The first multiple of a prime power
+
+For each prime power $h=p^k$, the first term divisible by $h$ is exactly $h$. Before the first such term, neither endpoint of any completed edge is divisible by $h$. Since the endpoints are coprime, $h$ divides none of their products either. At the step that first chooses a multiple of $h$, the current term is coprime to that multiple and hence to $h$. The product of the current term with $h$ is new. The greedy choice is therefore at most $h$ and, being a positive multiple of $h$, equals $h$. The case $k=0$ is the seed 1. [Lean proof](FirstPower.lean)
