@@ -12,18 +12,18 @@ Encode a subset by the sum of 2^i over its elements, and sort the 20 states lexi
     v₂ = (181,105,76,29,76,76,29,76,29,0,29,29,58,29,29,29,0,29,29,29)
     v₃ = (3567,2075,1492,583,1492,1492,583,1492,583,0,583,583,1166,583,583,583,0,583,583,583).
 
-The attached 23-line independent-runnable Python certificate computes all 400 entries from the definition and checks v₃=19v₂+16v₁ coordinatewise. Multiplication on the right by M propagates this identity to every later row count. In particular a(0)=8, a(1)=181, a(2)=3567, and a(n)=19a(n−1)+16a(n−2) for n≥2.
+The attached standalone Python certificate computes all 400 entries from the definition and checks v₃=19v₂+16v₁ coordinatewise. Multiplication on the right by M propagates this identity to every later row count. In particular a(0)=8, a(1)=181, a(2)=3567, and a(n)=19a(n−1)+16a(n−2) for n≥2.
 
 With the OEIS offset 1 this gives
 
 $$
-\sum_{n\ge1}a(n)x^n=\frac{181x+128x^2}{1-19x-16x^2},
+\sum_{n\ge1} a(n)x^n=\frac{181x+128x^2}{1-19x-16x^2},
 $$
 
-since 3567−19·181=128. Set $r_\pm=(19\pm5\sqrt{17})/2$. Both satisfy $r^2=19r+16$. The sequence
+since $3567-19\cdot181=128$. Set $r_\pm=(19\pm5\sqrt{17})/2$. Both satisfy $r^2=19r+16$. The sequence
 
 $$
-b_n=\frac{(-21+4\sqrt{17})r_-^n+(21+4\sqrt{17})r_+^n}{\sqrt{17}}
+b_n=\frac{(-21+4\sqrt{17}) r_-^n+(21+4\sqrt{17})r_+^n}{\sqrt{17}}
 $$
 
-has $b_0=8$, $b_1=181$ and satisfies the same recurrence. Induction gives $b_n=a(n)$ for all $n\ge0$, proving Barker’s radical expression.
+has $b_0=8$, $b_1=181$ and satisfies the same recurrence. Induction gives $b_n=a(n)$ for all $n\ge0$, proving Barker's radical expression. ∎
