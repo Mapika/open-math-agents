@@ -1,0 +1,15 @@
+# When six edges lead from the rim into the core
+
+Let the rim of a nanocone patch consist of the bounded faces that share an edge with the exterior face. Call the remaining bounded faces its core. The interface is the set of physical edges with one incident face in the rim and the other in the core.
+
+**Theorem.** If every core face is a hexagon and the interface has exactly six edges, the core consists of a single hexagon. The conclusion holds for every patch in the registered dart model and every boundary word. In particular it applies to every positive-side A197988 class fixed by a three-cycle, since each of its three pentagons meets the rim. The six edges may be counted before deciding how many components the core has or whether its interface is a simple walk.
+
+For the proof, write $S$ for the core, $V,E,F$ for the numbers of vertices, edges and faces of its selected subcomplex, and $B$ for the selected darts whose reverse is unselected. Each physical interface edge has exactly one dart in $B$. Thus $|B|=6$ and $S$ is nonempty.
+
+First $V-E+F\ge1$. Indeed, the space of mod-two cycles of the core edge graph has dimension at least $E-V+1$, by the constant vertex potential. Extend any such cycle by zero to the whole patch. The [sphere cut theorem](PlanarCut.lean) represents it as the difference of a mod-two face potential across the edges. Every rim face shares an edge with the exterior and that edge is outside the core, so its potential is the exterior value. Subtracting this common value leaves a potential supported on the $F$ selected faces. Its differences still give the original cycle. This proves the dimension inequality even for a disconnected core. [CoreRank.lean](CoreRank.lean)
+
+Let $b_1,b_2$ count vertices incident to exactly one or two selected corners. Each contributes one exposed dart, so $b_1+b_2=6$. The [curvature identity](Curvature.lean), applied to the selected hexagons, gives $b_1-b_2=6(V-E+F)$. Hence $b_2=0$. Following an exposed dart by the next dart of its face must keep it exposed. Otherwise that vertex would have two selected corners beside the unselected reverse of the original dart. The face through any exposed dart therefore lies entirely in $B$ and its six darts exhaust $B$. Their reverses all touch the rim. The rim together with this hexagon and the exterior now contains both sides of every incident edge. Connectivity of the original dart system forces it to contain every face. [CorePerimeter.lean](CorePerimeter.lean) · [CoreSix.lean](CoreSix.lean)
+
+The symmetric three-pentagon geometry and expected family counts are described in the earlier [nanocone study](exact.md). This result establishes the six-edge case directly for its registered finite map definitions. Classifying larger interfaces and assembling complete fixed classes remain separate questions.
+
+The [manifest](six-edges.sha256) lists all source dependencies in compilation order. Run [six-edges-replay.sh](six-edges-replay.sh) in the pinned mathlib environment to rebuild them and check their kernels.
