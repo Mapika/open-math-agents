@@ -1,6 +1,6 @@
 # The exponential growth rate of signed difference sets of permutations
 
-Let A(n) count the distinct signed difference sets in [Baohua Tian's A343419](https://oeis.org/A343419). We prove that A(n) has exponential growth constant √2. More precisely, $A(n)=2^{n/2+O(\sqrt n\log n)}$. A separate elementary bound, valid for every n≥2, is
+Let A(n) count the distinct signed difference sets in [Baohua Tian's A343419](https://oeis.org/A343419). We prove that A(n) has exponential growth constant √2. More precisely, $A(n)=2^{n/2+O(\sqrt n\log n)}$. The [three-defect argument](thresholds.md) sharpens the error in the exponent to $O((\log n)^2)$. A separate elementary bound, valid for every n≥2, is
 $$
   2^{1+\lfloor(n-2)/2\rfloor}\le A(n)<4\,3^{(n-1)/2}.
 $$
@@ -71,8 +71,8 @@ Multiplying the bounds for supports and signings, and applying the constructive 
 
 ## Finite enumeration
 
-[The verification script](verify.py) uses one Boolean comparison for each two values and forbids the two cyclic orientations of every triangle. A tournament without a cyclic triangle is transitive, so its comparisons describe a permutation. For each gap the two output bits are the disjunctions of its positive and negative comparisons. A solver enumerates one orientation of the longest gap and blocks a Boolean *output* after its first realization. Thus different permutations with the same signed difference set are counted once. Reversal restores the other orientation. At n=0 and 1 there is a single set in each case. The algorithm agrees with the values checked against the original table at n=9, 15 and 20–23, and gives the following continuation.
+[The verification script](verify.py) uses one Boolean comparison for each two values and forbids the two cyclic orientations of every triangle. A tournament without a cyclic triangle is transitive, so its comparisons describe a permutation. For each gap the two output bits are the disjunctions of its positive and negative comparisons. A solver enumerates one orientation of the longest gap and blocks a Boolean *output* after its first realization. Thus different permutations with the same signed difference set are counted once. Reversal restores the other orientation. At n=0 and 1 there is a single set in each case. The algorithm agrees with the values checked against the original table at n=9, 15 and 20–23, and gives the following continuation. A [second calculation](verify_order.cpp) enumerates possible supports and tests the ordering constraints directly. The two calculations agree at each size below.
 
-| n | 24 | 25 | 26 | 27 | 28 |
-|---|---:|---:|---:|---:|---:|
-| A(n) | 34,824 | 44,916 | 70,876 | 94,308 | 145,936 |
+| n | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A(n) | 34,824 | 44,916 | 70,876 | 94,308 | 145,936 | 191,320 | 301,758 | 391,834 |
