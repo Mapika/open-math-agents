@@ -11,8 +11,11 @@ The finite reindexing below proves the order-four instance of de Bruijn's
 Pfaffian summation formula. Binomial convolution reduces each entry to one
 short interval. The second-order expansion, a Wallis limit, and uniform
 finite-difference bounds prove the full local hypothesis of the parent.
-The final theorem derives the registered asymptotic from the exact enumerative
-identity H1 as its sole premise. The original registration is OEIS A365468.
+The final theorem derives the registered asymptotic from the published
+Dougherty-Bliss–Kauers finite path-determinant formula alone.
+The finite algebra and shuffle signs are proved directly. General Cauchy–Binet
+and Jacobi formalizations also appear in the Grinberg Algebraic Combinatorics
+project (https://faabian.github.io/algebraic-combinatorics/). The original registration is OEIS A365468.
 See https://arxiv.org/abs/2309.00487 and the accompanying fixed-r proof.
 -/
 namespace Hardinian
@@ -1224,4 +1227,667 @@ theorem Hardinian.limit_of_enumeration (h : OMA.R_oeis_a365468_R1.H1) :
     type_of% @OMA.S_oeis_a365468.main :=
   OMA.R_oeis_a365468_R1.main h ⟨Hardinian.Four.pointwise, Hardinian.Four.uniform⟩
 
-#print axioms Hardinian.limit_of_enumeration
+
+namespace Hardinian.Enumeration
+open Finset
+abbrev Rows (N : ℕ) := {k : Fin 4 → Fin (N+1) // StrictMono k}
+abbrev Allowed (N : ℕ) := {g : Gaps // deficits g 0 ≤ N}
+
+def indices (N : ℕ) (g : Allowed N) : Rows N := by
+  let k (i : Fin 4) : Fin (N+1) := ⟨N-deficits g.val i, by omega⟩
+  refine ⟨k,Fin.strictMono_iff_lt_succ.mpr ?_⟩
+  obtain ⟨⟨x,y,z,w⟩,hg⟩ := g
+  intro i
+  dsimp [deficits] at hg
+  fin_cases i <;> change N - _ < N - _ <;> dsimp [deficits] <;> omega
+
+def gaps (N : ℕ) (k : Rows N) : Allowed N := by
+  let t := k.val
+  have h0 : (t 0).val < (t 1).val := k.property (by decide : (0:Fin 4)<1)
+  have h1 : (t 1).val < (t 2).val := k.property (by decide : (1:Fin 4)<2)
+  have h2 : (t 2).val < (t 3).val := k.property (by decide : (2:Fin 4)<3)
+  have hn := (t 3).isLt
+  refine ⟨(N-(t 3).val,(t 3).val-(t 2).val-1,(t 2).val-(t 1).val-1,(t 1).val-(t 0).val-1),?_⟩
+  dsimp [deficits]
+  omega
+
+def rowsEquiv (N : ℕ) : Allowed N ≃ Rows N where
+  toFun := indices N
+  invFun := gaps N
+  left_inv := by
+    rintro ⟨⟨x,y,z,w⟩,hg⟩
+    apply Subtype.ext
+    dsimp [deficits] at hg
+    dsimp [gaps,indices,deficits]
+    apply Prod.ext <;> dsimp
+    · omega
+    apply Prod.ext <;> dsimp
+    · omega
+    apply Prod.ext <;> dsimp <;> omega
+  right_inv := by
+    intro k
+    have a : (k.val 0).val < (k.val 1).val := k.property (by decide : (0:Fin 4)<1)
+    have b : (k.val 1).val < (k.val 2).val := k.property (by decide : (1:Fin 4)<2)
+    have c : (k.val 2).val < (k.val 3).val := k.property (by decide : (2:Fin 4)<3)
+    have h := (k.val 3).isLt
+    apply Subtype.ext
+    funext i
+    apply Fin.ext
+    fin_cases i <;> dsimp [gaps,indices,deficits] <;> omega
+
+noncomputable def rawMinor (N : ℕ) (k : Rows N) : ℝ :=
+  ∑ i ∈ (univ : Finset (Fin 4 → Fin (N+1))).filter StrictMono,
+    (Matrix.of fun a b : Fin 4 => (((k.val a).val.choose (i b).val):ℝ)).det
+
+theorem unscale (N : ℕ) (g : Allowed N) :
+    rawMinor N (indices N g) = (2:ℝ)^(∑ a, ((indices N g).val a).val) * minorMass N g := by
+  unfold rawMinor minorMass
+  rw [if_pos g.property, mul_sum]
+  apply sum_congr rfl
+  intro i _
+  let k := (indices N g).val
+  let A := Matrix.of fun a b : Fin 4 => binomialMass (k a).val (i b).val
+  have H := Matrix.det_mul_column (fun a => (2:ℝ)^(k a).val) A
+  rw [prod_pow_eq_pow_sum] at H
+  change _ = (2:ℝ)^(∑ a, (k a).val) * A.det
+  rw [← H]
+  congr 1
+  ext a b
+  dsimp [A,k,Matrix.of_apply,binomialMass,indices]
+  field_simp
+
+end Hardinian.Enumeration
+
+namespace Hardinian.Enumeration
+open Finset
+
+private def deficitSum (g : Gaps) := 4*g.1+3*g.2.1+2*g.2.2.1+g.2.2.2+6
+
+private theorem weight_eq (g : Gaps) : gapWeight g = (4^(deficitSum g):ℝ)⁻¹ := by
+  obtain ⟨x,y,z,w⟩ := g
+  dsimp [gapWeight, deficitSum]
+  rw [show (1/256:ℝ) = (4⁻¹:ℝ)^4 by norm_num,
+      show (1/64:ℝ) = (4⁻¹:ℝ)^3 by norm_num,
+      show (1/16:ℝ) = (4⁻¹:ℝ)^2 by norm_num, one_div]
+  simp only [←pow_mul]
+  rw [←pow_add, ←pow_add, ←pow_add, ←pow_add, inv_pow]
+  congr 2
+  omega
+
+private theorem sum_exp (N : ℕ) (g : Allowed N) :
+    (∑ i, ((indices N g).val i).val) + deficitSum g.val = 4*N := by
+  obtain ⟨⟨x,y,z,w⟩,hg⟩ := g
+  dsimp [deficits] at hg
+  rw [Fin.sum_univ_four]
+  dsimp [indices,deficits,deficitSum]
+  omega
+
+private theorem reweight (N : ℕ) (g : Allowed N) :
+    rawMinor N (indices N g)^2 = (256:ℝ)^N * (gapWeight g.val * minorMass N g.val^2) := by
+  let s := ∑ i, ((indices N g).val i).val
+  have hh : (4:ℝ)^s * 4^deficitSum g.val = 256^N := by
+    rw [←pow_add, sum_exp, pow_mul]; norm_num
+  rw [unscale, mul_pow, weight_eq, ← hh]
+  change ((2:ℝ)^s)^2 * _ = _
+  rw [←pow_mul, Nat.mul_comm s 2, pow_mul]
+  norm_num
+  field_simp
+
+noncomputable def rawCount (N : ℕ) : ℝ := ∑ k : Rows N, rawMinor N k^2
+
+/-- The unweighted finite square-sum matches the infinite normalized four-gap formula exactly. -/
+theorem finite_formula (N : ℕ) : rawCount N =
+    (256:ℝ)^N * ∑' g : Gaps, gapWeight g * minorMass N g^2 := by
+  classical
+  let F (g : Gaps) := gapWeight g * minorMass N g^2
+  have hs : Function.support F ⊆ {g | deficits g 0 ≤ N} := by
+    intro g hg
+    by_contra h
+    exact hg (by simp [F,minorMass,show ¬ deficits g 0 ≤ N from h])
+  calc
+    rawCount N = ∑' k : Rows N, rawMinor N k^2 := (tsum_fintype _).symm
+    _ = ∑' g : Allowed N, rawMinor N ((rowsEquiv N) g)^2 := ((rowsEquiv N).tsum_eq _).symm
+    _ = ∑' g : Allowed N, (256:ℝ)^N * F g.val := tsum_congr (reweight N)
+    _ = (256:ℝ)^N * ∑' g : Allowed N, F g.val := tsum_mul_left
+    _ = _ := congrArg (fun z : ℝ => (256:ℝ)^N*z) (tsum_subtype_eq_of_support_subset hs)
+
+theorem H1_of_raw (h : ∀ n : ℕ, 6 ≤ n → (OMA.S_oeis_a365468.a n:ℝ) = rawCount (n-2)) :
+    OMA.R_oeis_a365468_R1.H1 := by
+  intro n hn
+  rw [h n hn, finite_formula]
+  congr 1
+  rw [eq_div_iff (by positivity)]
+  rw [show (4:ℝ)^8 = 256^2 by norm_num, ←pow_add, Nat.sub_add_cancel (by omega)]
+
+end Hardinian.Enumeration
+
+
+namespace Hardinian.Enumeration
+open Finset Matrix
+
+private noncomputable def sortedEquiv (N : ℕ) :
+    Rows N × Equiv.Perm (Fin 4) ≃ {x : Fin 4 → Fin (N+1) // Function.Injective x} where
+  toFun t := ⟨t.1.val ∘ t.2, t.1.property.injective.comp t.2.injective⟩
+  invFun x := (⟨x.val ∘ Tuple.sort x.val, (Tuple.monotone_sort x.val).strictMono_of_injective
+      (x.property.comp (Tuple.sort x.val).injective)⟩, (Tuple.sort x.val).symm)
+  left_inv := by
+    rintro ⟨k,σ⟩
+    have he : σ.symm = Tuple.sort (k.val ∘ σ) := by
+      apply Tuple.eq_sort_iff.mpr
+      refine ⟨?_,?_⟩
+      · simpa [Function.comp_def] using k.property.monotone
+      · intro i j hij h
+        simp at h
+        exact (hij.ne (k.property.injective h)).elim
+    simp only [← he, Equiv.symm_symm, Prod.mk.injEq, and_true]
+    ext i
+    simp
+  right_inv := by
+    intro x
+    apply Subtype.ext
+    funext i
+    simp
+
+private theorem expand_rows {N : ℕ} (A : Matrix (Fin 4) (Fin (N+1)) ℝ)
+    (B : Matrix (Fin (N+1)) (Fin 4) ℝ) :
+    (A*B).det = ∑ k : Fin 4 → Fin (N+1), (∏ i, A i (k i))*(B.submatrix k id).det := by
+  let D := (Matrix.detRowAlternating : (Fin 4 → ℝ) [⋀^Fin 4]→ₗ[ℝ] ℝ).toMultilinearMap
+  have h : A*B = fun i => ∑ j, A i j • B j := by
+    ext i j
+    simp [Matrix.mul_apply, Finset.sum_apply]
+  rw [h]
+  change D (fun i => ∑ j, A i j • B j) = _
+  rw [D.map_sum]
+  apply sum_congr rfl
+  intro k _
+  exact D.map_smul_univ _ _
+
+theorem cauchy_four {N : ℕ} (A : Matrix (Fin 4) (Fin (N+1)) ℝ)
+    (B : Matrix (Fin (N+1)) (Fin 4) ℝ) :
+    (A*B).det = ∑ k : Rows N, (A.submatrix id k.val).det * (B.submatrix k.val id).det := by
+  classical
+  let T (x : Fin 4 → Fin (N+1)) := (∏ i, A i (x i))*(B.submatrix x id).det
+  have hz (x : Fin 4 → Fin (N+1)) (hx : ¬ Function.Injective x) : T x = 0 := by
+    obtain ⟨i,j,he,hn⟩ : ∃ i j, x i=x j ∧ i ≠ j := by simpa [Function.Injective] using hx
+    simp only [T, Matrix.det_zero_of_row_eq hn (show (B.submatrix x id) i=(B.submatrix x id) j by
+      funext l; simp [he]), mul_zero]
+  rw [expand_rows]
+  change ∑ x, T x = _
+  rw [← Finset.sum_filter_of_ne (p:=Function.Injective) (fun x _ h => not_imp_comm.mp (hz x) h)]
+  rw [Finset.sum_subtype _ (fun x => by simp : ∀ x, x ∈ filter Function.Injective univ ↔ Function.Injective x)]
+  rw [← (sortedEquiv N).sum_comp (fun x => T x.val), Fintype.sum_prod_type]
+  apply sum_congr rfl
+  intro k _
+  rw [← det_transpose (A.submatrix id k.val), det_apply', sum_mul]
+  apply sum_congr rfl
+  intro σ _
+  let M := B.submatrix k.val id
+  change (∏ i, A i (k.val (σ i))) * (M.submatrix σ id).det = _
+  rw [det_permute]
+  dsimp [M,Matrix.transpose_apply,Matrix.submatrix_apply]
+  ring
+end Hardinian.Enumeration
+
+namespace Hardinian.Enumeration
+open Matrix Finset
+def pascal (N : ℕ) : Matrix (Fin (N+1)) (Fin (N+1)) ℝ :=
+  Matrix.of fun i j => ((i.val.choose j.val):ℝ)
+
+noncomputable def gramSum (N : ℕ) : ℝ := ∑ i : Rows N, ∑ j : Rows N,
+  (((pascal N).transpose * pascal N).submatrix i.val j.val).det
+
+theorem gramSum_eq_raw (N : ℕ) : gramSum N = rawCount N := by
+  classical
+  let P := pascal N
+  let V (k i : Rows N) := (P.submatrix k.val i.val).det
+  have pair (i j : Rows N) : ((P.transpose * P).submatrix i.val j.val).det =
+      ∑ k : Rows N, V k i * V k j := by
+    let A := P.transpose.submatrix i.val id
+    let B := P.submatrix id j.val
+    have he : (P.transpose*P).submatrix i.val j.val = A*B := by
+      ext a b; simp [mul_apply,A,B]
+    rw [he,cauchy_four]
+    apply sum_congr rfl
+    intro k _
+    change (P.submatrix k.val i.val).transpose.det * _ = _
+    rw [det_transpose]
+    rfl
+  have raw (k : Rows N) : rawMinor N k = ∑ i : Rows N, V k i := by
+    unfold rawMinor
+    rw [Finset.sum_subtype _ (fun x => by simp : ∀ x, x ∈ filter StrictMono univ ↔ StrictMono x)]
+    rfl
+  unfold gramSum rawCount
+  change (∑ i : Rows N, ∑ j : Rows N, ((P.transpose*P).submatrix i.val j.val).det) = _
+  simp_rw [pair,raw]
+  conv_lhs => rhs; intro i; rw [sum_comm]
+  rw [sum_comm]
+  apply sum_congr rfl
+  intro k _
+  rw [sq, sum_mul]
+  apply sum_congr rfl
+  intro i _
+  rw [mul_sum]
+
+theorem H1_of_gram (h : ∀ n : ℕ, 6 ≤ n →
+    (OMA.S_oeis_a365468.a n:ℝ) = gramSum (n-2)) : OMA.R_oeis_a365468_R1.H1 := by
+  apply H1_of_raw
+  intro n hn
+  rw [h n hn, gramSum_eq_raw]
+
+end Hardinian.Enumeration
+
+namespace Hardinian.Enumeration
+open Matrix
+
+/-- Complementary minors in split coordinates, including a singular complementary block. -/
+theorem complementary_block {m r : Type*} [DecidableEq m] [DecidableEq r] [Fintype m] [Fintype r]
+    (A B : Matrix (r ⊕ m) (r ⊕ m) ℝ) (h : A*B=1) :
+    A.toBlocks₂₂.det * B.det = B.toBlocks₁₁.det := by
+  let T := Matrix.fromBlocks (1 : Matrix r r ℝ) (0 : Matrix r m ℝ) A.toBlocks₂₁ A.toBlocks₂₂
+  have ht : T*B = Matrix.fromBlocks B.toBlocks₁₁ B.toBlocks₁₂ (0 : Matrix m r ℝ) 1 := by
+    have h21 := congrArg Matrix.toBlocks₂₁ h
+    have h22 := congrArg Matrix.toBlocks₂₂ h
+    rw [← fromBlocks_toBlocks A, ← fromBlocks_toBlocks B, fromBlocks_multiply] at h21 h22
+    simp only [toBlocks_fromBlocks₂₁,toBlocks_fromBlocks₂₂] at h21 h22
+    change Matrix.fromBlocks _ _ _ _ * B = _
+    rw [← fromBlocks_toBlocks B, fromBlocks_multiply]
+    simp [h21,h22]
+    constructor <;> ext i j <;> simp [toBlocks₂₁,toBlocks₂₂,one_apply]
+  have H := congrArg Matrix.det ht
+  simpa only [Matrix.det_mul,T,Matrix.det_fromBlocks_zero₁₂,Matrix.det_fromBlocks_zero₂₁,
+    Matrix.det_one,one_mul,mul_one] using H
+end Hardinian.Enumeration
+
+
+namespace Hardinian.Enumeration
+open Equiv Equiv.Perm
+
+private def liftPerm {n : ℕ} (s : Perm (Fin n)) : Perm (Fin (n+1)) :=
+  decomposeFin.symm (0,s)
+
+private def pull {n : ℕ} (i : Fin (n+1)) (s : Perm (Fin n)) : Perm (Fin (n+1)) :=
+  i.cycleRange.symm * liftPerm s
+
+private theorem pull_sign {n} (i : Fin (n+1)) (s : Perm (Fin n)) :
+    sign (pull i s) = (-1)^i.val * sign s := by
+  simp [pull,liftPerm,Fin.sign_cycleRange]
+private theorem pull_zero {n} (i : Fin (n+1)) (s : Perm (Fin n)) : pull i s 0 = i := by
+  simp [pull,liftPerm]
+private theorem pull_succ {n} (i : Fin (n+1)) (s : Perm (Fin n)) (j : Fin n) :
+    pull i s j.succ = i.succAbove (s j) := by
+  simp [pull,liftPerm,Fin.cycleRange_symm_succ]
+
+abbrev Choice (m : ℕ) := {k : Fin 4 → Fin (m+4) // StrictMono k}
+
+private def atRank {m} (k : Choice m) (i : Fin 4) : Fin (m+i.val+1) := by
+  have a : (k.val 0).val < (k.val 1).val := k.property (by decide : (0:Fin 4)<1)
+  have b : (k.val 1).val < (k.val 2).val := k.property (by decide : (1:Fin 4)<2)
+  have c : (k.val 2).val < (k.val 3).val := k.property (by decide : (2:Fin 4)<3)
+  have d := (k.val 3).isLt
+  refine ⟨(k.val i).val,?_⟩
+  fin_cases i <;> dsimp <;> omega
+
+def shuffle {m} (k : Choice m) : Perm (Fin (m+4)) :=
+  pull (atRank k 3) (pull (atRank k 2) (pull (atRank k 1) (pull (atRank k 0) 1)))
+
+theorem shuffle_sign {m} (k : Choice m) : sign (shuffle k) = (-1)^(∑ i, (k.val i).val) := by
+  rw [Fin.sum_univ_four]
+  simp only [shuffle,pull_sign,atRank,map_one,mul_one,pow_add]
+  ac_rfl
+
+private theorem pull_before {n} (i : Fin (n+1)) (j : Fin n) (h : j.val < i.val) :
+    (i.succAbove j).val = j.val := by rw [Fin.succAbove_of_castSucc_lt _ _ h]; rfl
+
+def initial {m} (i : Fin 4) : Fin (m+4) := ⟨i.val,by omega⟩
+def finalPart {m} (i : Fin m) : Fin (m+4) := ⟨i.val+4,by omega⟩
+
+theorem shuffle_initial {m} (k : Choice m) (i : Fin 4) :
+    shuffle k (initial i) = k.val i.rev := by
+  have a : (k.val 0).val < (k.val 1).val := k.property (by decide : (0:Fin 4)<1)
+  have b : (k.val 1).val < (k.val 2).val := k.property (by decide : (1:Fin 4)<2)
+  have c : (k.val 2).val < (k.val 3).val := k.property (by decide : (2:Fin 4)<3)
+  have h0 : initial (m:=m) 0 = 0 := rfl
+  have h1 : initial (m:=m) 1 = (0 : Fin (m+3)).succ := rfl
+  have h2 : initial (m:=m) 2 = (0 : Fin (m+2)).succ.succ := rfl
+  have h3 : initial (m:=m) 3 = (0 : Fin (m+1)).succ.succ.succ := rfl
+  fin_cases i
+  · change shuffle k (initial 0) = k.val 3
+    rw [h0,shuffle,pull_zero]; rfl
+  · change shuffle k (initial 1) = k.val 2
+    apply Fin.ext
+    simp only [h1,shuffle,pull_succ,pull_zero]
+    exact pull_before (atRank k 3) (atRank k 2) c
+  · change shuffle k (initial 2) = k.val 1
+    apply Fin.ext
+    simp only [h2,shuffle,pull_succ,pull_zero]
+    have h12 := pull_before (atRank k 2) (atRank k 1) b
+    rw [pull_before (atRank k 3) _ (by rw [h12]; exact b.trans c), h12]
+    rfl
+  · change shuffle k (initial 3) = k.val 0
+    apply Fin.ext
+    simp only [h3,shuffle,pull_succ,pull_zero]
+    have h01 := pull_before (atRank k 1) (atRank k 0) a
+    have h012 := pull_before (atRank k 2) ((atRank k 1).succAbove (atRank k 0)) (by rw [h01]; exact a.trans b)
+    rw [pull_before (atRank k 3) _ (by rw [h012,h01]; exact (a.trans b).trans c), h012,h01]
+    rfl
+
+theorem shuffle_final_mono {m} (k : Choice m) : StrictMono (fun i => shuffle k (finalPart i)) := by
+  have he (i : Fin m) : finalPart i = i.succ.succ.succ.succ := rfl
+  simp only [he,shuffle,pull_succ,one_apply]
+  exact (Fin.strictMono_succAbove _).comp ((Fin.strictMono_succAbove _).comp
+    ((Fin.strictMono_succAbove _).comp (Fin.strictMono_succAbove _)))
+
+end Hardinian.Enumeration
+
+namespace Hardinian.Enumeration
+open Matrix Finset
+
+def signedPascal (N : ℕ) : Matrix (Fin (N+1)) (Fin (N+1)) ℝ :=
+  Matrix.of fun i j => (-1)^(i.val-j.val) * ((i.val.choose j.val):ℝ)
+
+theorem pascal_inverse (N : ℕ) : pascal N * signedPascal N = 1 := by
+  ext i j
+  let u := i.val
+  let v := j.val
+  let f (s : ℕ) : ℤ := (u.choose s:ℤ) * ((-1)^(s-v) * (s.choose v:ℤ))
+  have hb (s : ℕ) (hs : s ∉ Ico v (u+1)) : f s = 0 := by
+    simp only [mem_Ico,not_and_or,not_le,not_lt] at hs
+    rcases hs with h|h
+    · simp [f,Nat.choose_eq_zero_of_lt h]
+    · simp [f,Nat.choose_eq_zero_of_lt (show u<s by omega)]
+  have h := sum_subset (s₁:=Ico v (u+1)) (s₂:=range (N+1)) (f:=f)
+    (by intro s h; simp only [mem_Ico] at h; simp only [mem_range]; exact lt_of_lt_of_le h.2 (by dsimp [u]; omega))
+    (fun s _ hs => hb s hs)
+  have eval : (∑ s ∈ range (N+1), f s) = if u=v then 1 else 0 := by
+    rw [← h,sum_Ico_eq_sum_range]
+    by_cases le : v ≤ u
+    · rw [show u+1-v=u-v+1 by omega]
+      have term (s : ℕ) : f (v+s) = (u.choose v : ℤ) * ((-1)^s * ((u-v).choose s:ℤ)) := by
+        have x := Nat.choose_mul (n:=u) (k:=v+s) (show v≤v+s by omega)
+        simp only [Nat.add_sub_cancel_left] at x
+        have y : (u.choose (v+s):ℤ) * ((v+s).choose v:ℤ) =
+            (u.choose v:ℤ)*((u-v).choose s:ℤ) := by exact_mod_cast x
+        dsimp [f]
+        rw [Nat.add_sub_cancel_left]
+        linear_combination (-1:ℤ)^s * y
+      simp_rw [term]
+      rw [←mul_sum, Int.alternating_sum_range_choose]
+      by_cases e : u=v
+      · simp [e]
+      · simp [e, show u-v≠0 by omega]
+    · simp [show u+1-v=0 by omega, show u ≠ v by omega]
+  rw [mul_apply]
+  change (∑ l : Fin (N+1), (u.choose l.val:ℝ)*((-1:ℝ)^(l.val-v)*(l.val.choose v:ℝ))) = _
+  rw [Fin.sum_univ_eq_sum_range (fun s => (u.choose s:ℝ)*((-1:ℝ)^(s-v)*(s.choose v:ℝ)))]
+  rw [one_apply]
+  have hi : (i=j) ↔ u=v := Fin.ext_iff
+  simp only [hi]
+  dsimp [f] at eval
+  exact_mod_cast eval
+
+theorem det_pascal (N : ℕ) : (pascal N).det = 1 := by
+  rw [Matrix.det_of_isLowerTriangular]
+  · simp [pascal]
+  · intro i j hij
+    change i.val < j.val at hij
+    simp [pascal,Nat.choose_eq_zero_of_lt hij]
+
+theorem symmetric_pascal (N : ℕ) (i j : Fin (N+1)) :
+    (pascal N * (pascal N).transpose) i j = ((i.val+j.val).choose i.val:ℝ) := by
+  have t := Nat.add_choose_eq j.val i.val i.val
+  rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk] at t
+  have H : (∑ s ∈ range (N+1), i.val.choose s * j.val.choose s) = (i.val+j.val).choose i.val := by
+    rw [Nat.add_comm i.val j.val,t]
+    rw [←sum_subset (s₁:=range (i.val+1)) (s₂:=range (N+1)) (range_mono (by omega))
+      (f:= fun s => i.val.choose s*j.val.choose s)
+      (fun s _ hs => by simp only [mem_range,not_lt] at hs; simp [Nat.choose_eq_zero_of_lt (show i.val<s by omega)])]
+    apply sum_congr rfl
+    intro s hs
+    simp only [mem_range] at hs
+    rw [Nat.choose_symm (show s ≤ i.val by omega),Nat.mul_comm]
+  rw [mul_apply]
+  change (∑ k : Fin (N+1), (i.val.choose k.val:ℝ)*(j.val.choose k.val:ℝ)) = _
+  rw [Fin.sum_univ_eq_sum_range (fun s => (i.val.choose s:ℝ)*(j.val.choose s:ℝ))]
+  exact_mod_cast H
+
+end Hardinian.Enumeration
+
+namespace Hardinian.Enumeration
+open Equiv Matrix
+
+def baseSplit (m : ℕ) : (Fin 4 ⊕ Fin m) ≃ Fin (m+4) :=
+  finSumFinEquiv.trans (finCongr (by omega))
+
+def layout {m} (k : Choice m) := (baseSplit m).trans (shuffle k)
+def keep {m} (k : Choice m) (j : Fin m) := shuffle k (finalPart j)
+
+theorem left_slot {m} (k : Choice m) (i : Fin 4) : layout k (.inl i) = k.val i.rev := by
+  exact shuffle_initial k i
+
+theorem right_slot {m} (k : Choice m) (i : Fin m) : layout k (.inr i) = keep k i := by
+  change shuffle k _ = shuffle k _
+  congr 1
+  apply Fin.ext
+  change 4+i.val=i.val+4
+  omega
+
+theorem keep_range {m} (k : Choice m) : Set.range (keep k) = (Set.range k.val)ᶜ := by
+  ext a
+  constructor
+  · rintro ⟨i,rfl⟩ ⟨j,hj⟩
+    have h : layout k (.inl j.rev) = layout k (.inr i) := by simpa [left_slot,right_slot] using hj
+    exact Sum.inl_ne_inr ((layout k).injective h)
+  · intro ha
+    obtain ⟨q,hq⟩ := (layout k).surjective a
+    cases q with
+    | inl i => exact False.elim (ha ⟨i.rev, (left_slot k i).symm.trans hq⟩)
+    | inr j => exact ⟨j, (right_slot k j).symm.trans hq⟩
+
+private theorem det_layout {m} (A : Matrix (Fin (m+4)) (Fin (m+4)) ℝ) (i j : Choice m) :
+    (A.submatrix (layout j) (layout i)).det =
+      (-1)^(∑ a, (i.val a).val) * (-1)^(∑ a, (j.val a).val) * A.det := by
+  change (((A.submatrix (shuffle j) (shuffle i)).submatrix (baseSplit m) (baseSplit m))).det = _
+  rw [det_submatrix_equiv_self]
+  change (((A.submatrix (shuffle j) id).submatrix id (shuffle i))).det = _
+  rw [det_permute',det_permute,shuffle_sign,shuffle_sign]
+  push_cast
+  ring
+
+/-- Signed Jacobi identity for four deleted rows and columns. The maps keep i,keep j
+list their literal complements in increasing order. -/
+theorem complement_four {m} (A B : Matrix (Fin (m+4)) (Fin (m+4)) ℝ) (h : A*B=1)
+    (hdet : B.det=1) (i j : Choice m) :
+    (A.submatrix (keep i) (keep j)).det *
+        ((-1)^(∑ a, (i.val a).val) * (-1)^(∑ a, (j.val a).val)) =
+      (B.submatrix j.val i.val).det := by
+  let S := A.submatrix (layout i) (layout j)
+  let T := B.submatrix (layout j) (layout i)
+  have hp : S*T=1 := by
+    rw [show S*T=(A*B).submatrix (layout i) (layout i) from
+      submatrix_mul_equiv A B (layout i) (layout j) (layout i),h,submatrix_one_equiv]
+  have hB := complementary_block S T hp
+  have h22 : S.toBlocks₂₂ = A.submatrix (keep i) (keep j) := by
+    ext a b; change A (layout i (.inr a)) (layout j (.inr b)) = _; rw [right_slot,right_slot]; rfl
+  have h11 : T.toBlocks₁₁ = (B.submatrix j.val i.val).submatrix Fin.revPerm Fin.revPerm := by
+    ext a b; change B (layout j (.inl a)) (layout i (.inl b)) = _; rw [left_slot,left_slot]; rfl
+  rw [h22,h11,det_submatrix_equiv_self,show T.det = _ from det_layout B i j,hdet,mul_one] at hB
+  exact hB
+end Hardinian.Enumeration
+
+namespace Hardinian.Enumeration
+open Matrix Finset
+
+def checker (N : ℕ) := diagonal (fun i : Fin (N+1) => (-1:ℝ)^i.val)
+
+private theorem unit_sq (s : ℕ) : (-1:ℝ)^s * (-1)^s = 1 := by rw [←mul_pow]; norm_num
+
+theorem signed_eq (N : ℕ) : signedPascal N = checker N * pascal N * checker N := by
+  ext i j
+  simp only [checker,mul_diagonal,diagonal_mul,signedPascal,pascal,of_apply]
+  by_cases h : j.val ≤ i.val
+  · have he : (-1:ℝ)^i.val = (-1)^(i.val-j.val) * (-1)^j.val := by rw [←pow_add,Nat.sub_add_cancel h]
+    rw [he]
+    linear_combination -( (-1:ℝ)^(i.val-j.val) * (i.val.choose j.val:ℝ)) * unit_sq j.val
+  · simp [Nat.choose_eq_zero_of_lt (Nat.lt_of_not_ge h)]
+
+theorem signed_right (N : ℕ) : signedPascal N * pascal N = 1 :=
+  mul_eq_one_comm.mp (pascal_inverse N)
+
+theorem inverse_gram (N : ℕ) :
+    (pascal N * (pascal N).transpose) *
+    ((signedPascal N).transpose * signedPascal N) = 1 := by
+  let P := pascal N
+  let Q := signedPascal N
+  change (P*P.transpose)*(Q.transpose*Q)=1
+  calc
+    _ = P * ((Q*P).transpose * Q) := by rw [transpose_mul]; noncomm_ring
+    _ = _ := by rw [show Q*P=1 from signed_right N,transpose_one,one_mul,pascal_inverse]
+
+theorem det_inverse_gram (N : ℕ) : ((signedPascal N).transpose * signedPascal N).det = 1 := by
+  have he := congrArg Matrix.det (pascal_inverse N)
+  simp only [det_mul, det_pascal,one_mul,det_one] at he
+  rw [det_mul,det_transpose,he,one_mul]
+
+theorem checker_gram (N : ℕ) : (signedPascal N).transpose * signedPascal N =
+    checker N * ((pascal N).transpose * pascal N) * checker N := by
+  let J := checker N
+  let P := pascal N
+  have js : J.transpose=J := by simp [J,checker]
+  have jj : J*J=1 := by
+    dsimp [J,checker]
+    rw [diagonal_mul_diagonal]
+    simp only [unit_sq]
+    exact diagonal_one
+  rw [signed_eq]
+  change (J*P*J).transpose*(J*P*J)=J*(P.transpose*P)*J
+  simp only [transpose_mul, js]
+  calc
+    _ = J*(P.transpose*((J*J)*P))*J := by noncomm_ring
+    _ = _ := by rw [jj,one_mul]
+
+theorem det_checker {N} (G : Matrix (Fin (N+1)) (Fin (N+1)) ℝ)
+    (i j : Fin 4 → Fin (N+1)) :
+    ((checker N * G * checker N).submatrix j i).det =
+        ((-1:ℝ)^(∑ a, (i a).val) * (-1)^(∑ a, (j a).val)) * (G.submatrix j i).det := by
+  let V := G.submatrix j i
+  let T := Matrix.of (fun a b => (-1:ℝ)^(i b).val * V a b)
+  have he : (checker N * G * checker N).submatrix j i =
+    Matrix.of fun a b => (-1:ℝ)^(j a).val*T a b := by
+    ext a b
+    dsimp [V,T,checker,submatrix_apply]
+    rw [mul_diagonal,diagonal_mul]
+    ring
+  rw [he,det_mul_column,show T.det = _ from det_mul_row _ V]
+  simp only [prod_pow_eq_pow_sum]
+  ring
+end Hardinian.Enumeration
+
+namespace Hardinian.Enumeration
+open Matrix
+
+def pathMatrix (m : ℕ) : Matrix (Fin (m+4)) (Fin (m+4)) ℝ :=
+  Matrix.of fun i j => ((i.val+j.val).choose i.val : ℝ)
+
+theorem complementary_pascal_minor {m} (i j : Choice m) :
+    ((pathMatrix m).submatrix (keep i) (keep j)).det =
+      (((pascal (m+3)).transpose * pascal (m+3)).submatrix j.val i.val).det := by
+  let N := m+3
+  let P := pascal N
+  let Q := signedPascal N
+  have eq : pathMatrix m = P*P.transpose := by ext a b; exact (symmetric_pascal N a b).symm
+  have hj := complement_four (P*P.transpose) (Q.transpose*Q) (inverse_gram N) (det_inverse_gram N) i j
+  rw [show Q.transpose*Q= _ from checker_gram N, det_checker] at hj
+  let s := (-1:ℝ)^(∑ a, (i.val a).val) * (-1)^(∑ a, (j.val a).val)
+  have hsign : s ≠ 0 := by dsimp [s]; positivity
+  rw [eq]
+  apply mul_right_cancel₀ hsign
+  change _ * s = s * _ at hj
+  rw [mul_comm s _] at hj
+  exact hj
+
+/-- Dougherty-Bliss–Kauers' sum over four deleted rows and four deleted columns of
+the Pascal path matrix. Each complement is enumerated in its original increasing order. -/
+noncomputable def complementCount (m : ℕ) : ℝ :=
+  ∑ i : Choice m, ∑ j : Choice m, ((pathMatrix m).submatrix (keep i) (keep j)).det
+
+theorem complement_to_gram (m : ℕ) : complementCount m = gramSum (m+3) := by
+  unfold complementCount gramSum
+  simp_rw [complementary_pascal_minor]
+  rw [Finset.sum_comm]
+
+theorem H1_of_complements (h : ∀ m : ℕ, 1 ≤ m →
+    (OMA.S_oeis_a365468.a (m+5):ℝ) = complementCount m) : OMA.R_oeis_a365468_R1.H1 := by
+  apply H1_of_gram
+  intro n hn
+  obtain ⟨m,rfl⟩ : ∃ m, n=m+5 := ⟨n-5,by omega⟩
+  rw [h m (by omega),complement_to_gram]
+  rfl
+
+end Hardinian.Enumeration
+
+namespace Hardinian.Enumeration
+open Finset
+abbrev Paths (m : ℕ) := {k : Fin m → Fin (m+4) // StrictMono k}
+
+private noncomputable def allKeeps (m : ℕ) : Choice m ≃ Paths m := by
+  classical
+  let f (k : Choice m) : Paths m := ⟨keep k,shuffle_final_mono k⟩
+  apply Equiv.ofBijective f
+  constructor
+  · intro i j hij
+    apply Subtype.ext
+    apply (i.property.range_inj j.property).mp
+    have hr : Set.range (keep i) = Set.range (keep j) := congrArg (fun b : Paths m => Set.range b.val) hij
+    simpa [keep_range] using hr
+  · intro k
+    let s := (univ.image k.val)ᶜ
+    have hc : s.card = 4 := by
+      simp [s,Finset.card_compl,card_image_of_injective _ k.property.injective]
+    let e := s.orderEmbOfFin hc
+    let i : Choice m := ⟨e,e.strictMono⟩
+    refine ⟨i,Subtype.ext ?_⟩
+    apply ((shuffle_final_mono i).range_inj k.property).mp
+    change Set.range (keep i) = Set.range k.val
+    rw [keep_range]
+    change (Set.range (s.orderEmbOfFin hc))ᶜ = Set.range k.val
+    rw [Finset.range_orderEmbOfFin]
+    simp [s]
+
+/-- The published finite path determinant from Hardinian Arrays, Section 3. -/
+noncomputable def pathSum (m : ℕ) : ℝ := ∑ r : Paths m, ∑ c : Paths m,
+  (Matrix.of fun i j : Fin m =>
+    (((r.val i).val + (c.val j).val).choose (r.val i).val : ℝ)).det
+
+theorem pathSum_eq_complementCount (m : ℕ) : pathSum m = complementCount m := by
+  unfold pathSum complementCount
+  rw [← (allKeeps m).sum_comp (fun r : Paths m => ∑ c : Paths m,
+      (Matrix.of fun i j : Fin m =>
+        (((r.val i).val+(c.val j).val).choose (r.val i).val:ℝ)).det)]
+  apply sum_congr rfl
+  intro r _
+  rw [← (allKeeps m).sum_comp (fun c : Paths m => (Matrix.of fun i j : Fin m =>
+    (((((allKeeps m) r).val i).val+(c.val j).val).choose (((allKeeps m) r).val i).val:ℝ)).det)]
+  rfl
+
+theorem H1_of_pathSum (h : ∀ m : ℕ, 1 ≤ m → (OMA.S_oeis_a365468.a (m+5):ℝ) = pathSum m) :
+    OMA.R_oeis_a365468_R1.H1 := by
+  apply H1_of_complements
+  intro m hm
+  rw [h m hm,pathSum_eq_complementCount]
+
+end Hardinian.Enumeration
+
+/-- From the published finite determinant which sums over all possible increasing
+start and end sets, this is the registered A365468 asymptotic. The board size is
+m+5, the matching has m paths, and each boundary offers m+4 endpoint positions. -/
+theorem Hardinian.limit_of_path_formula
+    (h : ∀ m : ℕ, 1 ≤ m →
+      (OMA.S_oeis_a365468.a (m+5):ℝ) =
+        ∑ r : {r : Fin m → Fin (m+4) // StrictMono r},
+        ∑ c : {c : Fin m → Fin (m+4) // StrictMono c},
+          (Matrix.of fun i j : Fin m =>
+            (((r.val i).val + (c.val j).val).choose (r.val i).val : ℝ)).det) :
+    type_of% @OMA.S_oeis_a365468.main :=
+  Hardinian.limit_of_enumeration (Hardinian.Enumeration.H1_of_pathSum h)
+
+#print axioms Hardinian.limit_of_path_formula
