@@ -2,6 +2,10 @@
 
 Felix Huber’s sequence counts sorted triples of positive integers with sum $n$ and cube product. Charles Greathouse conjectured that every $n>176$ has such a triple. It suffices to settle the conjecture for primes $p>176$ congruent to 5 or 11 modulo 24. Unconditionally, the number of positive integers $n\le X$ without such a triple is $O(X/(\log X)^{3/4})$. [Source and finite data](https://oeis.org/A375580)
 
+## Prior work on the prime question
+
+The prime case was posed publicly in June 2012 by bindhervel, who attributed it to Prof. Gandhi’s notebook. David Speyer identified the Eisenstein family in the original discussion. In August 2014 Will Jagy gave both positive quadratic-form constructions below and explicitly identified 5 and 11 modulo 24 as the remaining prime classes. He also studied additional forms within those classes. The contributions here are a Lean formalization, a finite certificate and scaling argument for the all-integer statement, and a written quantitative deduction about the number of exceptions. The two prime-family constructions are due to the earlier discussion. [Original question](https://math.stackexchange.com/questions/158595) · [Speyer’s forms](https://math.stackexchange.com/a/904251) · [Jagy’s positive representations](https://math.stackexchange.com/a/904637)
+
 ## Constructing partitions of primes
 
 A representation $p=u^2+uv+v^2$ with positive $u,v$ gives the triple $(u^2,uv,v^2)$, whose product is $(uv)^3$. Every prime $p\equiv1\pmod3$ has this representation by the classical Eisenstein norm theorem. For the positive convention, start with integral coordinates, and rotate by a unit into the closed 60-degree sector spanned by $1$ and $e^{i\pi/3}$. A point on either boundary has square norm and cannot represent a prime. The accompanying Lean file proves the norm theorem directly by a pigeonhole argument. [Trifković, *Algebraic Theory of Quadratic Numbers*, §1.4](https://pi.math.cornell.edu/~hatcher/TN/Algebraic%20Theory%20of%20Quadratic%20Numbers%2C%20Trifkovic%2C%202013.pdf)
