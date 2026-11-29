@@ -11,7 +11,7 @@ $$
 $$
 At $k=2$ this gives $185{,}348$ tilings. Binet's formula also gives an exact growth rate,
 $$\lim_{k\to\infty}\frac{b_{k+1}}{b_k}=9+4\sqrt5.$$
-Indeed $F_{6k+1}$ and $F_{6k}$ have positive coefficients, and their common rate is $((1+\sqrt5)/2)^6$. All other terms grow more slowly. The [Lean Fibonacci theorem](ZeroFibonacci.lean) establishes the displayed counting identity.
+Indeed $F_{6k+1}$ and $F_{6k}$ have positive coefficients, and their common rate is $((1+\sqrt5)/2)^6$. All other terms grow more slowly. The [Lean Fibonacci theorem](ZeroFibonacci.lean) establishes the displayed counting identity. The [growth-ratio theorem](ZeroGrowth.lean) proves the limit from that identity in Lean.
 
 The ordinary generating function is
 $$
@@ -22,7 +22,7 @@ $$
 
 To prove it, the tiling argument cuts the frame into three corner regions and three straight strips. The strip recurrence gives an order-sixteen recurrence for $b_k$ starting at $k=7$. The proof checks all 23 initial counts through inner side 66. At sides 0, 3 and 6, it counts exact covers on the physical board. At the other twenty sides, it evaluates the directed walks between corner states. Multiplying the proposed rational series by the recurrence polynomial leaves a finite coefficient check. The extra factor has constant coefficient one and can be cancelled. The Fibonacci formula satisfies that same recurrence and agrees at the required initial values. The finite exceptions at $k=0,1$ matter in both computations.
 
-The [source archive](zero-residue.tar.xz) contains 328 Lean source files, the canonical statement, the dependency manifest, and a reconstruction script. Its SHA-256 is `1080d7404683240ddbc598059105bdb560352de4daa2188b1c7c08bab56be2f6`. With a built Mathlib checkout at revision `0df444a360eaa60ab8c11dca51a86af692955474` and Lean 4.33.1, run the following from that checkout after unpacking the archive.
+The [source archive](zero-residue.tar.xz) contains 329 Lean source files, the canonical statement, the dependency manifest, and a reconstruction script. Its SHA-256 is `8e0283abaade12c4aaea4f23fa6dc0be9b3a10fc035a4473df1b0fec703ed07c`. With a built Mathlib checkout at revision `0df444a360eaa60ab8c11dca51a86af692955474` and Lean 4.33.1, run the following from that checkout after unpacking the archive.
 
 ```sh
 lake env python3 /path/to/sphinx-zero/verify.py --jobs 4
