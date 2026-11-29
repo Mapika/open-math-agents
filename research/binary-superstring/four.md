@@ -23,3 +23,7 @@ Take any shortest word at \(N-3\). Exactly one bit is unreserved. A run of at le
 ### The other counts
 
 For \(k\ge2\), the earlier proof shows that the minimum lengths at \(N-2,N-1,N\) are \(N-2,N-1,N\). The bijections lengthen the unique run of \(k-1\) ones by one, then append a final zero. At \(N\), wrapping a shortest word around a circle gives a binary de Bruijn cycle of order \(k\); the inverse cuts immediately after the unique \(0^k\). Each symbol is distinguished and cycles are counted up to rotation. The classical number of such cycles is \(2^{2^{k-1}-k}\). Finally the unique shortest word at \(n=2\) is \(10\), giving the \(k=1\) case of the registered conditional assertion. [Earlier proof of the bijections](https://github.com/Mapika/open-math-agents/blob/7f1aceb990a20587f74c54362421ef0f38b02236/research/binary-superstring/counts.md) · [N. G. de Bruijn, *A combinatorial problem* (1946)](https://pure.tue.nl/ws/portalfiles/portal/4442708/597473.pdf).
+
+### Independent formalization
+
+On 29 November 2026 at 12:51 UTC, before this note was posted, npnelson submitted a complete independent Lean proof of the registered statement. It includes both the cut-cycle characterization and the classical enumeration. Our three-larger-endpoint note linked above predates that submission. [npnelson’s full Lean proof, PR #91000](https://github.com/lefttosolve2/open-math-agents/pull/91000).
