@@ -1,0 +1,52 @@
+{
+  "32-0": {
+    "cnf_sha256": "10fd3c87adb1df3db6ab92760d65ddec4ae683bbddaac9c0cbf82da904703b1c",
+    "lrat_sha256": "01b0b2f27efe727a887cf8ee1f0953e994f5a946bedf324a2792d8f8dd4dc010",
+    "lrat_bytes": 18077059
+  },
+  "32-1": {
+    "cnf_sha256": "0f76a1c5314c573583c9da33e95c816609c198a098933d7c871c3c223a019a0b",
+    "lrat_sha256": "9774dee7a4dff1c1d61a39bdec8cdc0c1adc3c2e21fee11d9667cce8ed06ce23",
+    "lrat_bytes": 13927320
+  },
+  "33-0": {
+    "cnf_sha256": "fa96a32345c4a11eccd1d5926f1e6ecf79fa44331210aa3df9649720fb3ac631",
+    "lrat_sha256": "ed7f2166aca103a3039338f4f1615b1801c5acb7118fa7b793fbea31fe574d48",
+    "lrat_bytes": 22252224
+  },
+  "33-1": {
+    "cnf_sha256": "68a9f8c8ec4e0979ae141de2d2adcb81e7175274bdbc577d6b0219ae25ae6d73",
+    "lrat_sha256": "482e6d5089a43cf25b318041cdfeeae42fdc8740cd336fdeeffea4cee4aa9051",
+    "lrat_bytes": 7499130
+  },
+  "34-0": {
+    "cnf_sha256": "b3f67885e31bdf6e7c615964a3185cf4331869d5f13d8b3e99342292f631e957",
+    "lrat_sha256": "e798c734937943099be7cc046bf2c126df0772616e8ef0c75e29c47e11c13428",
+    "lrat_bytes": 207657849
+  },
+  "34-1": {
+    "cnf_sha256": "0f8f5d8d88611e587534d2b749a448faa2e65b7605fa666434a92e8de56659b5",
+    "lrat_sha256": "a8433c7800240865422c6bdc01c621cbbe935fb0e667ddcf6b217b946a2c276c",
+    "lrat_bytes": 129843756
+  },
+  "35-0": {
+    "cnf_sha256": "414181081617cdf704101fece406288fcab7dc01caad51834a7cd23b90d55070",
+    "lrat_sha256": "b237ca8ba0f28e265511d704c768aa7384b331054572a50fae2cace31ebb929f",
+    "lrat_bytes": 39926448
+  },
+  "35-1": {
+    "cnf_sha256": "f25efb5115a87b1a791390fe3f81f82faccf57a12262f62b96e2d9b1deeab999",
+    "lrat_sha256": "3f33a99438994f2263b80817cc1024cb02c170c852e1a149f184dbd605e2b1cf",
+    "lrat_bytes": 32889643
+  },
+  "36-0": {
+    "cnf_sha256": "33dc207506977d2efd3d78ae88ccde83904571e0490e4e311d8f0dc3496af69e",
+    "lrat_sha256": "5aa84bf9e8481bc6deacf4ddf23c7d4451d900946e8184a9671b40067242dbb1",
+    "lrat_bytes": 359264530
+  },
+  "36-1": {
+    "cnf_sha256": "e1acd98278fe2b789a5135f1a3eb0bfee1114b52d873c142c3fc22a9fcc42a22",
+    "lrat_sha256": "b1d0c04ccad5013a0c7d05a577ada1758385f6109d875675b337f05940f1850f",
+    "lrat_bytes": 157038748
+  }
+}
