@@ -1,6 +1,18 @@
-# Finite square bounds for V-pentominoes after side 31
+# Exact V-pentomino packing numbers for sides 32 through 36
 
-For V-pentominoes on an unrestricted square board of side 32, 34 and 36, the exact maxima are respectively 202, 228 and 256. The upper bounds on sides 33 and 35 are respectively 215 and 242. Earlier values through 31 and Rahid Zaman’s conjecture for the subsequent terms are reported in [A214294](https://oeis.org/A214294). The [placements](packings.json) and [direct checker](witness.py) establish the three matching lower bounds. Each placement is the top-left bounding-box coordinate followed by two bits selecting the corner of its V.
+These are the maximum numbers of nonoverlapping V-pentominoes on unrestricted square boards.
+
+| Side | Maximum | Zaman’s proposed value |
+|---:|---:|---:|
+| 32 | 202 | 202 |
+| 33 | **214** | 215 |
+| 34 | 228 | 228 |
+| 35 | 242 | 242 |
+| 36 | 256 | 256 |
+
+Earlier values through 31 and Rahid Zaman’s conjecture for the subsequent terms are reported in [A214294](https://oeis.org/A214294). The [placements](packings.json) and [direct checker](witness.py) give matching constructions at 32, 34, 35 and 36. Each placement lists the top-left bounding-box coordinate and two bits selecting the corner of its V. At side 35 the 242 pieces cover 1,210 distinct cells and leave 15 holes. The [Lean proof](ThirtyFive.lean) checks this witness against the registered packing definition.
+
+The calculation below excludes 203, 216, 229, 243 and 257 tiles respectively. Side 33 requires one further exclusion. The [illustrated counterexample and seven-case proof](../counterexample/counterexample.md) give a 214-tile packing and rule out 215. This establishes the exact value at every side in the table.
 
 ## Reduction of the upper bound
 
