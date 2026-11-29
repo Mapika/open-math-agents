@@ -1,0 +1,2 @@
+additional primes checked 9703895 minimum irregular-index product (4881054832, 305065927, 32)
+prime threshold 350000000 even Bernoulli indices checked through 26 prefix 4881054831
