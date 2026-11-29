@@ -2,14 +2,20 @@
 #include <array>
 #include <bit>
 #include <cstdint>
+#include <stdexcept>
 #include <cstdio>
 #include <algorithm>
 using namespace std;
 struct Solver{
  int n,k,all,kMask; uint64_t count=0;
- array<int,16> rows{},right{};
- array<vector<int>,16> slots{};
- Solver(int n_):n(n_),k(n_-3),all((1<<n)-1),kMask((1<<k)-1){
+ vector<int> rows;
+ vector<vector<int>> slots;
+ static int checked_size(int n) {
+  if(n<6 || n>17) throw invalid_argument("supported boards have side 6 through 17");
+  return n;
+ }
+ explicit Solver(int side):n(checked_size(side)),k(n-3),all((1<<n)-1),kMask((1<<k)-1),
+     rows(n,0),slots(k+1){
    for(int m=0;m<=kMask;++m)slots[popcount((unsigned)m)].push_back(m);
  }
  bool ok(int i) const {
