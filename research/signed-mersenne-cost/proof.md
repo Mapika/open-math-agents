@@ -26,4 +26,4 @@ Consequently $|a(N)-4^N/3|\ge R_{r-2}+1-1/3$. Since $N/4^r\to1/6$ and $R_{r-2}/4
 
 **Existence of every positive level.** Copies of $1$ represent every nonnegative integer. For a fixed budget $k$, reduce all summands modulo $2^L$. The two choices of sign at each exponent $1,\ldots,L-1$ and the two residues at all exponents at least $L$ give at most $2L$ residues. With zero as padding, sums of at most $k$ terms occupy at most $(2L+1)^k$ residue classes. For large $L$ this is less than $2^L$. Some nonnegative integer has cost greater than $k$. The cost begins at zero and changes by at most one between adjacent integers, so it attains every positive level.
 
-The accompanying Lean disproof uses the simpler indices $N=r+2T_r$ with one initial summand $4^r-1$ and the elementary coverage $|u|<2^{r-2}$. These estimates suffice for the exact registered bounded-error assertion.
+The accompanying Lean proof establishes that for each real $c<1/8$, infinitely many positive indices $n$ satisfy $cn\le |a(n)-4^n/3|$. It obtains the registered disproof by taking $c=1/16$. In the formal construction the same indices are written $N=r+2T_{r-1}$, since $b_r-T_r=2T_{r-1}$.
