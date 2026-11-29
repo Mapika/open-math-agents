@@ -23,3 +23,5 @@ For each prime power $h=p^k$, the first term divisible by $h$ is exactly $h$. Be
 ## The missing value 2054
 
 Shannon found that 2054 was the smallest term missing after a million steps. With the original one-based indexing, its first occurrence is at **1,029,381**. After ten million terms, the smallest missing value is **6790**. Two implementations independently reproduced both results. The [verification program](walk.cpp) tests every entry of the published OEIS b-file before recording these values. Compile it as C++17 and pass the downloaded [OEIS b-file](https://oeis.org/A354803/b354803.txt) as the sole argument. [Exact output](walk.out)
+
+A finite waiting-time bound for the entire initial interval of edge labels is proved in [How long can an adjacent product be missing?](deadlines.md).
