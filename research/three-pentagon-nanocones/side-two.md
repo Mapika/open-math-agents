@@ -1,0 +1,9 @@
+# The two fillings behind the side-two shell
+
+Consider an A197988 patch of side two in an actual marked class fixed by a nonidentity three-cycle. Its rim has six faces, three pentagons and three hexagons. The previously formalized shell histogram leaves two possibilities.
+
+If there is an empty inner side, its two neighboring faces use both directions of an inner edge. Rotating the edge gives three distinct unoriented edges. Their six darts exhaust the inner sides. The shell therefore contains the opposite dart of every dart on these sides. All other rim edges meet the exterior or belong to a radial spoke, whose two orientations are already covered. The exterior and six rim faces are closed under the flip and face permutations, and hence the vertex turn. Connectedness forces those seven faces to exhaust the map.
+
+Otherwise all six inner sides have length one. Let G be the six reversed inner darts. Consecutive sectors meet at the tip of a radial spoke, at a cubic vertex. The local turn there shows that the face successor of the reversed next dart is the reversed preceding dart. Thus the six darts in G form a union of entire face orbits. Each dart of G has both its endpoints off the exterior, while every pentagon shares an edge with the exterior. Each orbit in G must therefore have size six. It follows that G is one actual hexagonal face. Its six reverse darts lie in the rim. Adding G to the exterior and the rim faces gives a flip- and face-closed set. Connectedness again proves exhaustion.
+
+For every rotation-fixed side-two patch this identifies the exact set of non-rim faces from its shell data. The result uses no assumed simplicity of an inner boundary and no geometric embedding outside the registered rotation system. It gives a source-level proof of these small fillings from the geometric counting argument. It does not count marked classes of arbitrary side length.
