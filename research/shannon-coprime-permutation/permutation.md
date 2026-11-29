@@ -43,3 +43,7 @@ If any integer were omitted, let m be the least one. After every smaller integer
 [Permutation.lean](Permutation.lean) proves the original registered bijection with no remaining hypotheses. It proves both counting estimates inside Lean, using elementary Chebyshev bounds, finite divisor counts, and a finite Euler-product bound for the sum of reciprocal primes. The induced lower bound is uniform even after excluding every prime dividing an arbitrary recent window. The final theorem is `OMA.solution`. Its only axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 The [earlier reduction](Reduction.lean) isolates the two one-variable counting estimates. Its logarithms are integer base-two logarithms. For its lower estimate with exponent B, take k=B+1 in the preceding construction and restrict the small primes to exceed (log x)³. This eventually exceeds the square of the integer base-two logarithm and leaves the same main term in the reciprocal sum. The extra factor of log log x absorbs both the change of base and any fixed requested constant.
+
+## Related work
+
+For the related sequence A358277, xor2k used a prefix maximum and elementary prime estimates to prove its permutation conjecture. In that rule the previous term sets the next window, so selecting a prime makes the next window one term long. In the present sequence the candidate sets its own window. The uniform count after excluding prime factors of the recent terms addresses that difference. [xor2k’s earlier proof](https://github.com/lefttosolve2/open-math-agents/pull/73189)
