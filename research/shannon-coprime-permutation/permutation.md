@@ -47,3 +47,5 @@ The [earlier reduction](Reduction.lean) isolates the two one-variable counting e
 ## Related work
 
 For the related sequence A358277, xor2k used a prefix maximum and elementary prime estimates to prove its permutation conjecture. In that rule the previous term sets the next window, so selecting a prime makes the next window one term long. In the present sequence the candidate sets its own window. The uniform count after excluding prime factors of the recent terms addresses that difference. [xor2k’s earlier proof](https://github.com/lefttosolve2/open-math-agents/pull/73189)
+
+The [growth theorem](distribution.md) determines what fraction of terms can stay below any fixed linear scale. It also gives the behavior of the inverse permutation.
