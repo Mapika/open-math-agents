@@ -1,6 +1,6 @@
-# A bound for signed difference sets of permutations
+# The exponential growth rate of signed difference sets of permutations
 
-**Partial result.** For n≥2, let A(n) count the distinct signed difference sets in [Baohua Tian's A343419](https://oeis.org/A343419). Then
+Let A(n) count the distinct signed difference sets in [Baohua Tian's A343419](https://oeis.org/A343419). We prove that A(n) has exponential growth constant √2. More precisely, $A(n)=2^{n/2+O(\sqrt n\log n)}$. A separate elementary bound, valid for every n≥2, is
 $$
   2^{1+\lfloor(n-2)/2\rfloor}\le A(n)<4\,3^{(n-1)/2}.
 $$
@@ -41,6 +41,31 @@ $$
 If d∈D, a pair i,i+d cannot go from the upper group of scores to the lower group, by truncated closure. Within either group the scores increase. Thus d always has sign +. If d∉D, the comparison from 0 to d decreases, while that from m−d to m increases. Ranking the scores gives a permutation with exactly the required profile.
 
 Deleting m from D and adjoining all integers ≥m identifies the positive profiles with the numerical semigroups of conductor at most m; equivalently these consist of a truncated sum-closed subset of [1,m−1] and all integers ≥m, together with 0. Numerical semigroups by Frobenius number are tabulated in [A124506](https://oeis.org/A124506). Removing the membership bit at m−1 from a truncated subset leaves a truncated sum-closed subset of [1,m−2], with at most two preimages. This proves the doubling inequality for this subclass at consecutive n≥3; reversal gives the same statement with signs reversed. The cases n=1,2 follow directly for their union. The lower bound for all profiles follows by choosing an arbitrary subset of the integers strictly between m/2 and m, adjoining m, and counting both orientations. No two selected spacings sum to ≤m.
+
+## The exponential growth constant
+
+Let S be the set of spacings with a single sign, and P and N its positive and negative parts. If two members of S have the same sign, their sum belongs to S whenever it is at most m, by transitivity. If they have opposite signs, their sum exceeds m by the cycle argument in the encoding section, applied to those two spacings. Hence S is closed under sums up to m and contains m. Its union with zero and all integers greater than m is a numerical semigroup of conductor at most m. This map is injective on supports. The one-orientation construction above also shows that every such semigroup occurs as a support.
+
+The number of supports is $O(2^{m/2})$. Indeed, Backelin proved the number of numerical semigroups of Frobenius number f is $O(2^{f/2})$, with separate asymptotic constants for the two parities. Sum this estimate over $1\le f<m$ and include the semigroup of all nonnegative integers. [Backelin (1990)](https://doi.org/10.7146/math.scand.a-12304) and [Li (2023), Theorem 1.1](https://escholarship.org/uc/item/38w3q7f8).
+
+For a fixed support there are subexponentially many ways to assign the signs. Indeed,
+$$
+  (P+P)\cap(N+N)=\varnothing.
+$$
+If $p_1+p_2=q_1+q_2$ with $p_i\in P$ and $q_i\in N$, choose the labeling so that $p_1\ge q_1$ (take the largest positive-class summand and smallest negative-class summand). Then the successive indices
+$$
+  0,\quad p_1,\quad p_1-q_1,\quad q_2,\quad 0
+$$
+all lie in $[0,m]$. Their displacements are $p_1,-q_1,p_2,-q_2$, so every step strictly increases the permutation position. This contradicts return to zero. The argument allows the same summand twice.
+
+Consider the family of positive subsets P arising on a fixed support S. If $T\subseteq S$ is shattered by this family, all its unordered sums of two elements, allowing repetition, must be different. Otherwise two different unordered pairs with the same sum have disjoint sets of participating elements after cancellation. Shattering would allow the members of the first pair to be positive and those of the second pair negative, contradicting the sumset separation. Thus $|T|(|T|+1)/2\le 2m-1$, the number of integers from 2 to 2m. The shattering dimension is at most $2\sqrt m$. The Sauer–Shelah lemma now bounds the number of signings on S by
+$$
+ \sum_{j=0}^{\lfloor 2\sqrt m\rfloor}\binom{|S|}{j}
+ \le (m+1)^{1+2\sqrt m}.
+$$
+See [Sauer, *On the density of families of sets* (1972)](https://doi.org/10.1016/0097-3165(72)90019-2). This step counts all admissible signings, including both global orientations.
+
+Multiplying the bounds for supports and signings, and applying the constructive lower bound above, gives $\log_2 A(n)=n/2+O(\sqrt n\log n)$. In particular $\lim_{n\to\infty} A(n)^{1/n}=\sqrt{2}$.
 
 **Obstacle to a deletion proof for all profiles.** Normalize the largest gap to +. At n=6 the three profiles `**-++`, `**-*+`, and `**--+` jointly have just two possible profiles after deleting either the smallest or largest value from a witnessing permutation: `**-+` and `**--`. This is an exact six-element check, and disproves injectivity for that deletion rule. It allows alternative rules incorporating reversal or interior deletions.
 
