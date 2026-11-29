@@ -7,7 +7,7 @@ Write φ for Euler’s totient, σ for the sum of positive divisors, and Ω for 
 | 4q | q = 6v+1, v > 1, gcd(v,6)=1, and 2φ(v) = v−1 |
 | 9q | q = 8v+1, v odd, gcd(v,3)=1, and 6φ(v) = 5v−1 |
 
-The first line requires a composite counterexample to Lehmer’s totient conjecture. The second includes v=5, giving n=369. The characterizations leave the existence of further solutions open. [Firoozbakht’s original problem](https://oeis.org/A110074) · [D. H. Lehmer, “On Euler’s totient function” (1932)](https://doi.org/10.1090/S0002-9904-1932-05518-3)
+The first line requires a composite counterexample to Lehmer’s totient conjecture. The second includes v=5, giving n=369. The characterizations leave the existence of further solutions open. [Firoozbakht’s original problem](https://oeis.org/A110074) · [D. H. Lehmer, “On Euler’s totient function” (1932)](https://doi.org/10.1090/S0002-9904-1932-05521-5)
 
 **Elementary exclusions.** Every solution is deficient, so a multiple of six cannot occur: the distinct divisors n, n/2, n/3 and n/6 already sum to 2n. For an even solution, 3 does not divide n, hence σ(n) is nonzero modulo 3. The exponent of 2 in n must be even, since σ(2^a) is divisible by 3 for odd a. Among even numbers in the stated range only 4 and 4q with q an odd prime survive, and 4 fails directly.
 
