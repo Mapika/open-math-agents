@@ -1,0 +1,16 @@
+# Each ternary counter has a unique successor and each nonzero counter a predecessor.
+all2 K: trits(K) => ex2 J: inc(K,J);
+all2 J: trits(J) & J~=empty => ex2 K: inc(K,J);
+all2 K,J,L: (inc(K,J) & inc(K,L)) => J=L;
+# successive upward states require exactly one new bit
+all2 K,J,U,V: inc(K,J) & up(K,U) & up(J,V) => ex1 i: V\U={i};
+# block labels do not collide 
+all2 K,J,X: block(K,X) & block(J,X) => K=J;
+# at the end of a block ALL subfaces have appeared
+all2 K,U,Y: up(K,U) & Y sub U => seen(K,U,Y);
+# every cheaper single addition has appeared 
+all2 K,U: all1 i,j: up(K,U) & liftbit(K,U,i) & j<i & j notin U => seen(K,U,U union {j});
+# at every downward transition each earlier clearable singleton has already appeared
+all2 K,X: all1 i,j: block(K,X) & rembit(K,X,i) & j<i & j in X => seen(K,X,X\{j});
+# at most one lower bit in X when removing i 
+all2 K,X: all1 i,s,t: block(K,X) & rembit(K,X,i) & s<i & t<i & s in X & t in X => s=t;

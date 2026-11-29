@@ -1,0 +1,19 @@
+ws1s;
+pred even(var1 p) = ex2 E: 0 in E & p in E & (all1 q: q<p => (q+1 in E <=> q notin E));
+pred trits(var2 K) = all1 i: even(i) => ~(i in K & i+1 in K);
+pred lt(var2 X,Y) = ex1 j: j notin X & j in Y & (all1 i: i>j => (i in X <=> i in Y));
+pred inc(var2 K,J) = trits(K) & trits(J) & ex1 j:
+ even(j) & j+1 notin K &
+ (j in K <=> j+1 in J) & (j in K <=> j notin J) &
+ (all1 i: even(i) & i<j => i+1 in K & i notin J & i+1 notin J) &
+ (all1 i: j+1<i => (i in K <=> i in J));
+pred flag(var2 K,var1 i) = even(i) & i+1 in K &
+ (all1 t: t<i => t notin K) &
+ (ex1 j: even(j) & j>i & j in K & (all1 t: i<t & t<j & even(t) => t+1 in K));
+pred up(var2 K,U) = trits(K) & (all1 i: (i in U <=> (i in K | flag(K,i))));
+pred tip(var2 K,P) = (K=empty & P=empty) | (ex2 J,U,V: inc(J,K) & up(J,U) & up(K,V) & P=U union V);
+pred block(var2 K,X) = ex2 V,P: up(K,V) & tip(K,P) & ex1 i:
+ (all1 t: (t in X <=> (t in V | (i<=t & t in P))));
+pred seen(var2 K,X,Y) = (ex2 J: lt(J,K) & block(J,Y)) | (block(K,Y) & ~lt(Y,X));
+pred liftbit(var2 K,U,var1 i) = ex2 J,V: inc(K,J) & up(J,V) & V\U={i};
+pred rembit(var2 K,X,var1 i) = ex2 V: up(K,V) & i in X & i notin V & (all1 j: j<i & j in X => j in V);
