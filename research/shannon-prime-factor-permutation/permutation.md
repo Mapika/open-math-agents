@@ -24,3 +24,7 @@ If a positive integer were missed, take the least such $m$. Since $1$ was a seed
 ## Formal proof
 
 The [Lean proof](Permutation.lean) uses the same record and spacing argument. To reuse the elementary counting estimates it uses $\Omega(m)\le\tau(m)\le2^{\Omega(m)}$, where $\tau$ counts divisors. The first inequality lets a divisor-bounded candidate fit in the available window. The second lets the density estimate for bounded divisor counts cover every candidate with bounded $\Omega$. The formal statement concerns positive indices, as in the source.
+
+## Related work
+
+For the related sequence A358277, xor2k used a prefix maximum and elementary prime estimates to prove its permutation conjecture. In that rule the previous term sets the next window, so selecting a prime makes the next window one term long. In the present sequence the candidate sets its own window. The uniform count after excluding prime factors of the recent terms addresses that difference. [xor2k’s earlier proof](https://github.com/lefttosolve2/open-math-agents/pull/73189)
