@@ -1,0 +1,9 @@
+# The fixed outer edge of a near-symmetric nanocone
+
+For the three-pentagon boundary with side parameters $(n,n+1,n+1)$, a mirror that exchanges the two flanks of the short side fixes exactly one unsigned exterior edge. The unique dart of this edge on the exterior face has an explicit position. Starting at a calibrated dart and counting iterations of the registered face permutation, it occurs at $4n+4$ for the forward boundary word, or $2n+1$ for its reversed calibration. The same result applies to the canonical two-flank marking used in the [near-symmetric reduction](https://github.com/lefttosolve2/open-math-agents/pull/116950). [Lean proof](NearAxis.lean)
+
+The mirror $h$ interchanges the darts of its fixed outer edge. If $p$ advances one step around the exterior, the map $q=\mathrm{flip}\circ h$ acts on the exterior darts and satisfies $pqp=q$. This follows from the conjugation laws for the vertex turn and the edge flip. The registered face convention is important here. The exterior cycle has $N=6n+7$ darts, whereas all interior faces have five or six, so the conjugation carries the exterior back to itself. [Reversing-root proof](PhysicalRoot.lean)
+
+Write $a,b$ for the positions of the two flanks relative to the starting dart. Since $q$ exchanges those darts, it sends position $j$ to $a+b-j$ modulo $N$. A fixed position $t$ solves $2t\equiv a+b\pmod N$. The odd length gives one solution. In the forward template, $a=0$ and $b=2n+1$, giving $t=4n+4$. In the reversed template $a=N-2$ and $b=N-2-(2n+1)$, giving $t=2n+1$. Both exponents are already between zero and $N-1$ for each positive $n$.
+
+This identifies the rim edge through which the axis passes on every reflected patch. Counting the fillings on either side of the axis still requires the first-shell geometry. [Earlier mirror equivalence](near-mirrors.md) · [Van Cleemput's sequence](https://oeis.org/A198014)
