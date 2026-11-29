@@ -1,0 +1,16 @@
+# The threshold and parity of inverse-totient fibers
+
+Let $S(k)=\{x\ge1:\varphi(x)=k\}$. For any $k$, put $O_3(k)=\#\{x\in S(k): x\text{ odd},\ 3\mid x\}$ and $M_6(k)=\#\{x\in S(k):6\mid x\}$. Then
+$$
+ |S(k)|\equiv O_3(k)+
+ \begin{cases}M_6(k/3),&3\mid k,\\0,&3\nmid k\end{cases}\pmod 2 .
+$$
+This includes empty fibers. In [Torlach Rush’s problem](https://oeis.org/A297475) the least and greatest preimages are distinct and the former divides the latter. The previously established endpoints are $u,2u$, with $u$ the unique odd preimage. Thus $O_3(k)$ becomes the single indicator $[3\mid u]$. [Endpoint and block arguments](https://github.com/Mapika/open-math-agents/blob/bbc457af723cbd1640b908d934b3c14b28a95d2b/research/totient-fiber-endpoints/blocks.md)
+
+To prove the identity, pair every odd $x\in S(k)$ prime to 3 with $2x$, and each $4t\in S(k)$, $3\nmid t$, with $6t$. The second pair has equal totients since both are $2\varphi(2t)$. The two rules cover disjoint classes. Indeed, among the even labels not divisible by three, those of exact 2-adic valuation one are the doubles of odd labels, and the others are multiples of four. Among even labels divisible by three, those with exact 3-adic valuation one are the $6t$ in the second pairing. The only unpaired labels are consequently odd multiples of three and multiples of eighteen. The latter are precisely $3y$ with $6\mid y$, for which $\varphi(3y)=3\varphi(y)$. This proves the smaller-target formula. Finiteness follows, for example, from $x\le2\varphi(x)^2$. The argument is an elementary specialization of inversion by prime-power factors. [Alekseyev’s general inversion method](https://cs.uwaterloo.ca/journals/JIS/VOL19/Alekseyev/alek5.html)
+
+**At the threshold $2u=3k$, the entire fiber is $\{u,2u\}$ except when $k=2$, for which it is $\{3,4,6\}$.** A multiple of six in $S(k)$ has size at least $3k$, since $\varphi(6b)\le2b$; it must equal the maximum $2u$. An even preimage not divisible by four is the double of an odd one. Consider any further preimage $4b$. If $3\mid b$ it would equal $2u$, impossible since $u$ is odd. Otherwise $6b$ is in the fiber, so $6b=2u$, $u=3b$ and $k=2b$. But $\varphi(u)=2\varphi(b)$, so $\varphi(b)=b$ and $b=1$. This leaves only $k=2$, and the three stated integers all have totient two.
+
+Finally, Coleman’s Theorem 6.1 gives equal numbers of odd and even preimages when $k=2s$, $s\ge3$ odd; the unique odd preimage therefore gives a pair. The elementary reason is that for every multiple $4b$ with $4\nmid\varphi(4b)$, one must have $b=1$. For even $b$, the factor $8\mid4b$ forces $4\mid\varphi(4b)$; for odd $b>1$, $\varphi(4b)=2\varphi(b)$ is again divisible by four. The same reasoning covers $k=1$. [R. Coleman, *Some remarks on Euler’s totient function*, Theorem 6.1](https://arxiv.org/abs/1207.4446)
+
+Consequently both open Rush conjectures need only be considered for $4\mid k$ and $3k<2u$. Under those restrictions, the open parity assertion for $3\mid k$ asks whether $|S(k)|=2$ or $M_6(k/3)+[3\mid u]$ is odd. For $3\nmid k$, the case $3\mid u$ is already proved and the remaining assertion asks for exactly two inverses. The mod-four question remains only when $3\mid k$ or $5\mid k$, with $5\mid u$ and more than two inverses.
