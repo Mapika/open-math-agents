@@ -17,3 +17,5 @@ Run from this directory with Python 3 and python-flint 0.8.0.
 python3 salem.py
 python3 schur.py 5 6 7
 ```
+
+The [single-file Lean coefficient criteria](coefficient-criterion.md) connect each original registration to one closed finite computation.
