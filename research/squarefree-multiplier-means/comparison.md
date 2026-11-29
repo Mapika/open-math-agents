@@ -1,0 +1,13 @@
+# Comparison with the random-selection benchmark
+
+Let $c$ denote the common mean in the [preceding proof](proof.md), and let $\rho_j$ be the limiting probability that the first $j$ candidates all fail. The proof gives $c=\sum_{j\ge0}\rho_j$, with $\rho_0=1$. We prove
+$$
+                      1.46<c<1.49<\pi^2/6.
+$$
+This confirms the separate observation in the original [OEIS entries](https://oeis.org/A399381).
+
+Work with a finite set of primes, regarding the residues of $n$ modulo their squares as independent uniform random choices by the Chinese remainder theorem. In the limit over the set of primes this gives the probabilities $\rho_j$, by the bounded-test argument.
+
+For $j\ge100$, primes at most $\sqrt j$ can exclude at most $j/2+\sqrt j$ of the indices $1,\ldots,j$, since $\sum_p p^{-2}\le 1/4+\sum_{m\ge3,\,m\ \mathrm{odd}}m^{-2}=\pi^2/8-3/4<1/2$. Each larger prime excludes at most one index. Its probability of excluding any is at most $j/p^2$, and these events for distinct primes are independent. Their expected number is at most $\mu=j\sum_{m>\sqrt j}m^{-2}\le j/\lfloor\sqrt j\rfloor\le j/10$. To exclude all indices requires at least $t=\lceil2j/5\rceil$ large primes. A union bound over unordered sets of $t$ primes gives probability at most $\mu^t/t!\le(e\mu/t)^t\le(7/10)^{2j/5}$. These bounds hold for every finite prime cutoff and pass to its limit. Grouping $j\ge100$ into blocks of five bounds this portion of the expectation by $5(7/10)^{40}/(1-(7/10)^2)<1/1000$.
+
+For the initial probabilities the [integer verifier](bound.py) takes $J=8$, $P=50000$. For each prime $p\le P$, a coordinate $k\le J$ is excluded on a single residue $k^{-1}\bmod p^2$ when $p\nmid k$, using the minus sign. Collect overlapping residues into a bitmask. Convolving the successive independent distributions by set union gives the distribution of excluded subsets of the eight coordinates. The script rounds each mask mass upward to a multiple of $10^{-28}$ at every step, so each resulting mass majorizes the true mass. Their total excess over one bounds the overestimate on any event. Write $h_r$ for the resulting upper bound on the event that all the first $r$ coordinates were excluded. An omitted prime can hit any of these $r$ coordinates with limiting probability at most $r\sum_{p>P}p^{-2}\le r/P$, by the bounded-test limit and a union bound. For $1\le j\le99$, with $r=\min(j,J)$, this gives $\rho_j\le h_r+r/P$. Summing the exact upper bounds for $0\le j\le99$ gives less than 1.485. Subtracting the mass excess for each of the first eight events gives a lower bound exceeding 1.46 even before including any larger indices. Together with the analytic tail these inequalities prove the stated interval. Finally $\sum_{k=1}^6 1/k^2>1.49$.
