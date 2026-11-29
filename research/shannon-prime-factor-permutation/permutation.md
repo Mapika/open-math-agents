@@ -30,3 +30,11 @@ The [Lean proof](Permutation.lean) uses the same record and spacing argument. To
 For the related sequence A358277, xor2k used a prefix maximum and elementary prime estimates to prove its permutation conjecture. In that rule the previous term sets the next window, so selecting a prime makes the next window one term long. In the present sequence the candidate sets its own window. The uniform count after excluding prime factors of the recent terms addresses that difference. [xor2k’s earlier proof](https://github.com/lefttosolve2/open-math-agents/pull/73189)
 
 The [growth theorem](distribution.md) determines what fraction of terms can stay below any fixed linear scale. It also gives the behavior of the inverse permutation.
+
+## One hundred million terms
+
+A direct computation finds that 32 and 48 are both absent from the first 100,000,000 terms. The largest term in that prefix is 164,283,229, and the final term is 56,919,051. The longest run of odd terms has length four. The only fixed points in this prefix are 1, 2, 3, 14 and 15. The proof above guarantees eventual appearances for 32 and 48; the computation leaves their first indices undetermined.
+
+[verify-prefix.cpp](verify-prefix.cpp) reconstructs the sequence from the prime-factor window rule. Compile it with `g++ -O3 -std=c++20 verify-prefix.cpp -o verify-prefix` and run `./verify-prefix`. It uses about 1.2 GB of memory. A sieve counts prime factors with multiplicity. Candidate lists are ordered by value within each window length and pattern of small-prime divisibility. A conflict involving a small prime rules out the entire list. Every remaining candidate is checked by direct gcd against the required previous terms. The smallest admissible candidate across all lists is the next term. The program stops if it ever exhausts its finite search interval, so successful completion also verifies that its numerical cutoff did not change the sequence.
+
+A second implementation tracked the last occurrence of each prime divisor and independently reproduced the prefix maximum, endpoint, longest odd run and both omissions. That implementation also matched all 16,384 terms of the source b-file. [Reference output](verified.txt) · [OEIS b-file](https://oeis.org/A356850/b356850.txt)
