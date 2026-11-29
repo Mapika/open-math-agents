@@ -2,9 +2,11 @@
 
 Felix Huber’s sequence counts sorted triples of positive integers with sum $n$ and cube product. Charles Greathouse conjectured that every $n>176$ has such a triple. It suffices to settle the conjecture for primes $p>176$ congruent to 5 or 11 modulo 24. Unconditionally, the number of positive integers $n\le X$ without such a triple is $O(X/(\log X)^{3/4})$. [Source and finite data](https://oeis.org/A375580)
 
+An additional [discriminant-1272 prime family](prime-family.md) sharpens the exponent in the exceptional-count bound to 55/64.
+
 ## Prior work on the prime question
 
-The prime case was posed publicly in June 2012 by bindhervel, who attributed it to Prof. Gandhi’s notebook. David Speyer identified the Eisenstein family in the original discussion. In August 2014 Will Jagy gave both positive quadratic-form constructions below and explicitly identified 5 and 11 modulo 24 as the remaining prime classes. He also studied additional forms within those classes. The contributions here are a Lean formalization, a finite certificate and scaling argument for the all-integer statement, and a written quantitative deduction about the number of exceptions. The two prime-family constructions are due to the earlier discussion. [Original question](https://math.stackexchange.com/questions/158595) · [Speyer’s forms](https://math.stackexchange.com/a/904251) · [Jagy’s positive representations](https://math.stackexchange.com/a/904637)
+The prime case was posed publicly in June 2012 by bindhervel, who attributed it to Prof. Gandhi’s notebook. In that discussion, Zander proposed the binary-form method and the discriminant-eight form, and David Speyer identified the Eisenstein family. In August 2014 Will Jagy gave both positive quadratic-form constructions below and explicitly identified 5 and 11 modulo 24 as the remaining prime classes. He also studied additional forms within those classes. The contributions here are a Lean formalization, a finite certificate and scaling argument for the all-integer statement, and a written quantitative deduction about the number of exceptions. The two prime-family constructions are due to the earlier discussion. [Original question](https://math.stackexchange.com/questions/158595) · [Zander’s 2012 comment](https://math.stackexchange.com/questions/158595#comment368875_158595) · [Speyer’s forms](https://math.stackexchange.com/a/904251) · [Jagy’s positive representations](https://math.stackexchange.com/a/904637)
 
 ## Constructing partitions of primes
 
