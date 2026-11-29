@@ -47,3 +47,7 @@ The second calculation enumerates $a(n)$ directly for every $0\le n\le67$. It ge
 ## Lean verification
 
 The [Lean reduction](Reduction.lean) derives both formulas for every size from two hypotheses. The first identifies the count on large physical frames with a fixed sum of products of three strip counts. The second gives 45 initial counts in the two residue classes. The geometric argument and the exact enumeration above supply these inputs. Lean verifies the 343-state strip identity and the recurrence that propagates the counts to every larger frame. The file imports the [registered statement](https://github.com/lefttosolve2/open-math-agents/pull/76503).
+
+The [geometric Lean proof](SphinxContraction.lean) now establishes the first hypothesis for every frame of inner side at least 20. It gives a bijection between tilings and choices in three fixed corner catalogues together with three four-row strip fillings. Each strip filling is an unordered cover by physical sphinx placements and contributes the corresponding entry of the transition matrix. The resulting theorem requires only the 45 finite board counts to recover both of Knecht’s formulas.
+
+The [recurrence corollary](SphinxRecurrence.lean) states the order-16 recurrence directly for the registered tiling counts. For every $n\ge20$ and $k\ge0$, it proves $\sum_{i=0}^{16}[X^i]P(X)\,a(n+3(k+i))=0$, with $P$ as above.
