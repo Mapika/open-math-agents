@@ -437,3 +437,228 @@ theorem one_peak_fence (len : Bool → ℕ) (lo : 0 < len false) (hi : 0 < len t
     Balanced (IncPoint (fun _ : Bool => PUnit.unit) (fun _ : Bool => PUnit.unit) len) :=
   balanced_of_gold _ (IncPoint.branching_long (by decide : false≠true) lo hi rfl)
 end SubdividedOrders
+
+namespace SubdividedOrders.IncPoint
+variable {V E A : Type} {src : A → V} {dst : A → E} {len : A → ℕ}
+local notation "Q" => IncPoint src dst len
+/-- Each pair of incident endpoints has at most one original cover. -/
+def SimpleInc (src : A → V) (dst : A → E) := ∀ a b, src a=src b → dst a=dst b → a=b
+
+private theorem exits {v : V} {x : Q} (hx : lower v < x) : ∃ a, src a=v ∧ onUpper a x := by
+  have le := hx.le
+  cases x with
+  | lower w => exact (no_lower _ _ hx).elim
+  | upper e =>
+    obtain ⟨a,hs,hd⟩ := (show ∃ a, src a=v ∧ dst a=e from le)
+    exact ⟨a,hs,Or.inl (congrArg upper hd.symm)⟩
+  | inside a i => exact ⟨a,(show v=src a from le).symm,Or.inr ⟨i,rfl⟩⟩
+
+private theorem one_gate {v w : V} (ne : w≠v)
+    (unique : ∀ a b, src a=v → src b=v → a=b) : Gate (lower w:Q) (lower v) := by
+  refine ⟨ne,ne.symm,fun _ hx => (no_lower _ _ hx).elim,?_⟩
+  intro x y h _ h' _
+  obtain ⟨a,ha,own⟩ := exits h
+  obtain ⟨b,hb,own'⟩ := exits h'
+  obtain rfl := unique a b ha hb
+  exact onUpper_comparable own own'
+
+private theorem private_short_lower {a : A} (no_other : ∀ b, dst b=dst a → b=a)
+    (zero : len a=0) {x : Q} : x<upper (dst a) ↔ x=lower (src a) := by
+  constructor
+  · intro hx
+    have le := hx.le
+    cases x with
+    | lower v =>
+      obtain ⟨b,hs,ht⟩ := (show ∃ b, src b=v ∧ dst b=dst a from le)
+      obtain rfl := no_other b ht
+      exact congrArg lower hs.symm
+    | upper _ => exact (no_upper _ _ hx).elim
+    | inside b i =>
+      obtain rfl := no_other b (show dst b=dst a from le)
+      have hh := i.isLt
+      omega
+  · rintro rfl
+    exact lower_lt_upper a
+
+private theorem lost_short [Fintype A] [Fintype V] [Fintype E]
+    {a c : A} (ne : a≠c) (hs : src a=src c) (simple : SimpleInc src dst)
+    (zero : len a=0) (positive : 0<len c) (priv : ∀ b, dst b=dst a → b=a) : Gold Q := by
+  have diff : dst a≠dst c := fun ht => ne (simple a c hs ht)
+  have noLE : ¬(upper (dst a):Q) ≤ first c positive := fun h => (show False from h)
+  have noLE' : ¬(first c positive:Q) ≤ upper (dst a) := fun h => diff (show dst c=dst a from h).symm
+  apply gold_of_two_gates (x:=(upper (dst a):Q)) (y:=first c positive)
+  · refine ⟨noLE,noLE',?_,?_⟩
+    · intro x hx
+      apply first_lower.mpr
+      rw [(private_short_lower priv zero).mp hx,hs]
+    · intro x y hx _ hy _
+      exact upper_cone hx hy
+  · refine ⟨noLE',noLE,?_,?_⟩
+    · intro x hx
+      apply (private_short_lower priv zero).mpr
+      rw [first_lower.mp hx,hs]
+    · intro x y hx _ _ _
+      exact (no_upper _ _ hx).elim
+
+private theorem mixed_arm [Fintype A] [Fintype V] [Fintype E] {a c : A}
+    (ne : a≠c) (hs : src a=src c) (simple : SimpleInc src dst)
+    (zero : len a=0) (positive : 0<len c) (all : ∀ d, src d=src a → d=a ∨ d=c) :
+    Gold Q ∨ ∃ u, Gate (lower u:Q) (lower (src a)) := by
+  classical
+  by_cases share : ∃ b, dst b=dst a ∧ src b≠src a
+  · obtain ⟨b,ht,hn⟩ := share
+    exact Or.inr ⟨src b,shared_gate hn ht.symm all zero⟩
+  · left
+    apply lost_short ne hs simple zero positive
+    intro b h
+    apply simple b a _ h
+    by_contra ne
+    exact share ⟨b,h,ne⟩
+
+private theorem station [Fintype A] [Fintype V] [Fintype E] (v : V)
+    (simple : SimpleInc src dst) (thin : ∀ a, Thin dst a)
+    (alternatives : Nontrivial V ∨ Nontrivial A) : Gold Q ∨ ∃ u, Gate (lower u:Q) (lower v) := by
+  classical
+  by_cases two : ∃ a c, src a=v ∧ src c=v ∧ a≠c
+  · obtain ⟨a,c,ha,hc,ne⟩ := two
+    have hs := ha.trans hc.symm
+    have ds : dst a≠dst c := fun ht => ne (simple a c hs ht)
+    by_cases third : ∃ d, src d=v ∧ d≠a ∧ d≠c
+    · obtain ⟨d,hd,hod,hcd⟩ := third
+      have hda := hd.trans ha.symm
+      have hdc := hd.trans hc.symm
+      exact Or.inl (branching_gold hda hdc (fun ht => hod (simple d a hda ht))
+        (fun ht => hcd (simple d c hdc ht)) ds (thin _) (thin _) (thin _))
+    have all (d : A) (hd : src d=v) : d=a ∨ d=c := by
+      by_contra! bad
+      exact third ⟨d,hd,bad⟩
+    rcases Nat.eq_zero_or_pos (len a) with za|pa <;> rcases Nat.eq_zero_or_pos (len c) with zc|pc
+    · exact Or.inl (branching_short ds za zc hs (thin _) (thin _))
+    · exact ha ▸ mixed_arm ne hs simple za pc (fun d hd => all d (hd.trans ha))
+    · exact hc ▸ mixed_arm ne.symm hs.symm simple zc pa (fun d hd => (all d (hd.trans hc)).symm)
+    · exact Or.inl (branching_long ne pa pc hs)
+  · have unique (a b : A) (ha : src a=v) (hb : src b=v) : a=b := by
+      by_contra n
+      exact two ⟨a,b,ha,hb,n⟩
+    have hn : Nontrivial V := by
+      rcases alternatives with h|h
+      · exact h
+      · by_contra! s
+        have : Subsingleton V := by simpa using s
+        obtain ⟨a,b,hn⟩ := h.exists_pair_ne
+        exact hn (unique a b (Subsingleton.elim _ _) (Subsingleton.elim _ _))
+    obtain ⟨w,hw⟩ := exists_ne v
+    exact Or.inr ⟨w,one_gate hw unique⟩
+
+/-- Full subdivision theorem in the incidence model, with a Gold certificate. -/
+theorem subdivision_gold [Fintype A] [Fintype V] [Fintype E] [Nonempty V]
+    (len : A → ℕ) (simple : SimpleInc src dst) (thin : ∀ a, Thin dst a)
+    (alternatives : Nontrivial V ∨ Nontrivial A) : Gold (IncPoint src dst len) := by
+  classical
+  by_contra ng
+  apply ng (incoming_gold (fun v => (lower v:IncPoint src dst len)) ?_)
+  intro v
+  rcases station v simple thin alternatives with gold|edge
+  · exact (ng gold).elim
+  · exact edge
+end SubdividedOrders.IncPoint
+
+namespace SubdividedOrders.IncPoint
+variable {V E A : Type} {src : A → V} {dst : A → E} {len : A → ℕ}
+local notation "Q" => IncPoint src dst len
+
+private theorem comparable_if_single [Subsingleton V] [Subsingleton A]
+    (onto : Function.Surjective dst) (x y : Q) : x≤y ∨ y≤x := by
+  have : Subsingleton E := onto.subsingleton
+  have low (v : V) (e : E) : (lower v:Q)≤upper e := by
+    obtain ⟨a,ha⟩ := onto e
+    exact (show rel _ _ from ⟨a,Subsingleton.elim _ _,ha⟩)
+  cases x with
+  | lower v =>
+    cases y with
+    | lower w => exact Or.inl (show rel _ _ from Subsingleton.elim _ _)
+    | upper e => exact Or.inl (low v e)
+    | inside a j => exact Or.inl (show rel _ _ from Subsingleton.elim _ _)
+  | upper e =>
+    cases y with
+    | lower v => exact Or.inr (low v e)
+    | upper f => exact Or.inl (show rel _ _ from Subsingleton.elim _ _)
+    | inside a j => exact Or.inr (show rel _ _ from Subsingleton.elim _ _)
+  | inside a i =>
+    cases y with
+    | lower v => exact Or.inr (show rel _ _ from Subsingleton.elim _ _)
+    | upper f => exact Or.inl (show rel _ _ from Subsingleton.elim _ _)
+    | inside b j =>
+      rcases le_total i.val j.val with h|h
+      · exact Or.inl (show rel _ _ from ⟨Subsingleton.elim _ _,h⟩)
+      · exact Or.inr (show rel _ _ from ⟨Subsingleton.elim _ _,h⟩)
+
+/-- A finite height-two incidence poset has arbitrary finite vertex sets V and E,
+and one incidence a for each original strict comparison from src a to dst a.
+Place isolated original points in V, so every e in E is incident (onto). Each
+maximum covers at most two minima (thin). Replace each incidence by a fresh
+chain with len a interior points. Every such nonchain has a balanced pair. -/
+theorem subdivision_balanced [Fintype V] [Fintype E] [Fintype A]
+    (len : A → ℕ) (simple : SimpleInc src dst) (thin : ∀ a, Thin dst a)
+    (onto : Function.Surjective dst)
+    (nonchain : ∃ x y : IncPoint src dst len, ¬ x≤y ∧ ¬ y≤x) : Balanced (IncPoint src dst len) := by
+  classical
+  obtain ⟨x,y,xy,yx⟩ := nonchain
+  have : Nonempty V := by
+    cases x with
+    | lower v => exact ⟨v⟩
+    | inside a i => exact ⟨src a⟩
+    | upper e => obtain ⟨a,_⟩ := onto e; exact ⟨src a⟩
+  apply balanced_of_gold _ (subdivision_gold len simple thin ?_)
+  by_contra! small
+  obtain ⟨(v : Subsingleton V),(a : Subsingleton A)⟩ := small
+  rcases comparable_if_single onto x y with c|c
+  · exact xy c
+  · exact yx c
+end SubdividedOrders.IncPoint
+
+namespace SubdividedOrders
+open Classical
+/-- Original lower points, with isolated points assigned to this side. -/
+abbrev MinSide (P : Type) [PartialOrder P] := {x : P // ∀ y, ¬ y < x}
+abbrev TopSide (P : Type) [PartialOrder P] := {x : P // ∃ y, y < x}
+abbrev OriginalEdge (P : Type) [PartialOrder P] := {a : P × P // a.1 < a.2}
+
+def HeightTwo (P : Type) [PartialOrder P] := ∀ ⦃x y z : P⦄, x < y → y < z → False
+
+def lowerEnd {P : Type} [PartialOrder P] (h : HeightTwo P) (a : OriginalEdge P) : MinSide P :=
+  ⟨a.1.1,fun _ hy => h hy a.2⟩
+def upperEnd {P : Type} [PartialOrder P] (a : OriginalEdge P) : TopSide P :=
+  ⟨a.1.2,⟨a.1.1,a.2⟩⟩
+
+/-- Replace each strict comparison (necessarily a cover) of the original
+height-at-most-two poset by a chain having the indicated number of interior points. -/
+abbrev CoverSubdivision {P : Type} [PartialOrder P] (h : HeightTwo P) (len : OriginalEdge P → ℕ) :=
+  IncPoint (lowerEnd h) upperEnd len
+
+/-- The balanced-pair conclusion for subdivisions of an arbitrary finite poset
+of height at most two when each element covers at most two elements. -/
+theorem balanced_cover_subdivision (P : Type) [PartialOrder P] [Fintype P] (h : HeightTwo P)
+    (maxTwo : ∀ u x y z : P, x ⋖ u → y ⋖ u → z ⋖ u → x=y ∨ x=z ∨ y=z)
+    (len : OriginalEdge P → ℕ)
+    (nonchain : ∃ x y : CoverSubdivision h len, ¬ x≤y ∧ ¬ y≤x) :
+    Balanced (CoverSubdivision h len) := by
+  classical
+  have simple : IncPoint.SimpleInc (lowerEnd h) (@upperEnd P _) := by
+    intro a b lo hi
+    exact Subtype.ext (Prod.ext (congrArg Subtype.val lo) (congrArg Subtype.val hi))
+  have cover (a : OriginalEdge P) : a.val.1 ⋖ a.val.2 := ⟨a.2, fun _ hx hy => h hx hy⟩
+  have thin (a : OriginalEdge P) : IncPoint.Thin upperEnd a := by
+    intro t u ht hu nt nu
+    have et : t.1.2=a.1.2 := congrArg Subtype.val ht
+    have eu : u.1.2=a.1.2 := congrArg Subtype.val hu
+    have three := maxTwo a.1.2 t.1.1 u.1.1 a.1.1 (et ▸ cover t) (eu ▸ cover u) (cover a)
+    rcases three with tu|ta|ua
+    · exact Subtype.ext (Prod.ext tu (et.trans eu.symm))
+    · exact (nt (Subtype.ext (Prod.ext ta et))).elim
+    · exact (nu (Subtype.ext (Prod.ext ua eu))).elim
+  have onto : Function.Surjective (@upperEnd P _) := by
+    rintro ⟨e,v,hv⟩
+    exact ⟨⟨(v,e),hv⟩,rfl⟩
+  exact IncPoint.subdivision_balanced len simple thin onto nonchain
+end SubdividedOrders
