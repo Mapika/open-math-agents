@@ -13,7 +13,9 @@ $$
 $$
 The rational term counts the admitted singletons. His classes are exactly the ones counted by selecting one lexicographically least rotation of each eligible list, including periodic lists whose least rotation occurs at several positions. The formula and its totient weights are due to Hadjicostas. [Hadjicostas (2017), Theorem 6, equations (16)–(17)](https://cs.uwaterloo.ca/journals/JIS/VOL20/Hadjicostas/hadji5.pdf) · [OEIS A106369, generating function](https://oeis.org/A106369)
 
-**The leading term without computation.** The series defining $D$ converges locally uniformly in $|z|<1$. The real sum $1-D(r)$ increases strictly from zero to infinity as $r$ increases to one, and its derivative at its unique positive root of $D$ is strictly positive. Thus $D$ has a simple zero at $\rho$. For $|w|=t<1$,
+**The leading term without computation.** Knopfmacher and Prodinger established that $1/D(z)$ has a unique dominant simple pole at $\rho$ in their analysis of ordinary linear Carlitz compositions. We give a short proof of that input to make the circular limit self-contained. [Knopfmacher and Prodinger (1998), p. 580](https://mathweb.ucsd.edu/~ebender/comp.papers/119-Carlitz_plus.pdf)
+
+The series defining $D$ converges locally uniformly in $|z|<1$. The real sum $1-D(r)$ increases strictly from zero to infinity as $r$ increases to one, and its derivative at its unique positive root of $D$ is strictly positive. Thus $D$ has a simple zero at $\rho$. For $|w|=t<1$,
 $$
  \Re\frac{w}{1+w}=\frac{\Re w+t^2}{1+2\Re w+t^2}\le\frac t{1+t},
 $$
