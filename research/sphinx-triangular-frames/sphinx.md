@@ -2,7 +2,7 @@
 
 Let $a(n)$ count unordered tilings of the side-$n+12$ equilateral triangle, with its concentric side-$n$ triangle removed, by congruent sphinx hexiamonds, allowing reflection. Craig Knecht conjectured that for every $k\ge0$,
 $$a(3k+1)=180k+216,\qquad a(3k+2)=144.$$
-Both identities hold. The remaining subsequence has generating function
+Both identities hold. [The complete Lean proof and reproducible source bundle](#complete-lean-proof) establish both formulas on the original tiling definition. The remaining subsequence has generating function
 $$\sum_{k\ge0}a(3k)z^k =
 \frac{830-6990z-37472z^2+286400z^3-624638z^4+657266z^5-364404z^6+102636z^7-12524z^8+432z^9}{(1-z)^4(1-3z+z^2)(1-18z+z^2)}.$$
 
@@ -51,3 +51,11 @@ The [Lean reduction](Reduction.lean) derives both formulas for every size from t
 The [geometric Lean proof](SphinxContraction.lean) now establishes the first hypothesis for every frame of inner side at least 20. It gives a bijection between tilings and choices in three fixed corner catalogues together with three four-row strip fillings. Each strip filling is an unordered cover by physical sphinx placements and contributes the corresponding entry of the transition matrix. The resulting theorem requires only the 45 finite board counts to recover both of Knecht’s formulas.
 
 The [recurrence corollary](SphinxRecurrence.lean) states the order-16 recurrence directly for the registered tiling counts. For every $n\ge20$ and $k\ge0$, it proves $\sum_{i=0}^{16}[X^i]P(X)\,a(n+3(k+i))=0$, with $P$ as above.
+
+## Complete Lean proof
+
+[Complete.lean](Complete.lean) proves the registered statement for every nonnegative index. It applies the geometric recurrence to 23 counts on sides 1, 4, …, 67 and 22 counts on sides 2, 5, …, 65. Each ground proof counts unordered, disjoint covers of the actual frame by the physical tile copies from the registration. An independent reviewer rebuilt and kernel-replayed all 45 named result modules, the aggregate theorem, and a guard with the original tile and frame definitions expanded. The final theorem depends on propext, Classical.choice and Quot.sound. The generating function above for sides divisible by three is a separate result of the written argument.
+
+[Download the complete Lean sources](sphinx-lean-sources.tar.zst). The archive contains the 3,443 Lean modules in the transitive import graph, including the original statement, plus a source manifest, a build order and the verification script. Extract with `tar --zstd -xf sphinx-lean-sources.tar.zst`. From a built Mathlib checkout at `0df444a360eaa60ab8c11dca51a86af692955474` using Lean 4.33.1, run `lake env python3 /absolute/path/to/verify.py --jobs 4`. The SHA-256 digest of the archive is `447ee196fa4468052a1fc0136431d375a7513dc92701bdb02e35b937506d7bad`.
+
+The independently checked [one-file recurrence proof](RecurrenceStep.lean) establishes H1 of [the upstream reduction](https://github.com/lefttosolve2/open-math-agents/pull/111552). The archive contains the complete two-formula proof in modular form.
