@@ -62,16 +62,18 @@ for endpoint in range(J+1):
     rho += sum(w * t for w, t in zip(by_length[endpoint], tails)) / den
     partial += rho
 print("last failure probability", rho)
-# For j=J+1,...,99, use monotonicity. From j=100 onward, use the consensus
+# For j=J+1,...,114, use monotonicity. From j=115 onward, use the common-mean
 # proof's factorial bound, summing only odd integers above floor(sqrt(j)).
 # Sum over odd m>=11 of 1/m² < sum 1/((m-1)(m+1)) = 1/20.
 # Hence e*mu/t < 0.35, yielding the following five-index blocks.
 r = arb(35)/100
-tail100 = 5*r**40/(1-r*r)
+tail115 = 5*r**46/(1-r*r)
 print("partial expectation", partial)
-upper = partial + (99-J)*rho + tail100
+upper = partial + (114-J)*rho + tail115
 print("bounds", partial.lower(), upper.upper())
 
 scale = 10**18
 assert partial * scale > 1469481887614294654
 assert upper * scale < 1469481887614294659
+assert partial * (10**19) > 14694818876142946549
+assert upper * (10**19) < 14694818876142946554
