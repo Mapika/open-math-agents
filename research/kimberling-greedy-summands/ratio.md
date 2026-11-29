@@ -5,7 +5,7 @@ Let U(N) be the total greedy summand count for integers 0 through N−1 using al
  U(N)=\tfrac15 N\log_\varphi N+O(N),\qquad
  \lim_{N\to\infty}\frac{Z(N)}{U(N)}=\frac{5-\sqrt5}{2}=1.381966\ldots .
 \]
-Replacing N by N+1 gives Kimberling’s inclusive sum. This value lies strictly between 1.2 and 1.4 and answers his combined-basis conjecture. [Kimberling, §6](https://cs.uwaterloo.ca/journals/JIS/VOL23/Kimberling/kimber12.pdf) · [A214981](https://oeis.org/A214981).
+Replacing N by N+1 gives Kimberling’s inclusive sum. Deep Bhattacharjee and Ushashi Bhattacharya previously proved this exact limit in October 2026. The argument below gives an independent derivation of their result. [Bhattacharjee and Bhattacharya, *The Number of Terms in Greedy Fibonacci–Lucas Representations*](https://hexagonmath.org/2610.00478v1). This value lies strictly between 1.2 and 1.4. [Kimberling, §6](https://cs.uwaterloo.ca/journals/JIS/VOL23/Kimberling/kimber12.pdf) · [A214981](https://oeis.org/A214981).
 
 Write F₀=0, F₁=1, L₀=2, L₁=1. For k≥6 there is exactly one basis number strictly between Fₖ₋₁ and Fₖ, namely Lₖ₋₂. Indeed Lₖ₋₂=Fₖ₋₁+Fₖ₋₃ and Fₖ−Lₖ₋₂=Fₖ₋₄. These identities and monotonicity of the two sequences give the asserted interleaving (the previous Lucas number is at most Fₖ₋₁ and the next is greater than Fₖ). Thus the ordered interval [0,Fₖ) splits into three blocks of lengths Fₖ₋₁, Fₖ₋₃ and Fₖ₋₄. The first block uses its original representations; in the other two the greedy rule takes the corresponding left endpoint once and then uses the ordinary combined-basis greedy representation of the remainder. Consequently, with Sₖ=U(Fₖ),
 \[
