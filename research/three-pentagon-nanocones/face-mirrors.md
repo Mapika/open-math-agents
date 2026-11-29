@@ -1,0 +1,11 @@
+# The rim and interior faces of a mirrored three-pentagon nanocone
+
+The near-symmetric boundary has two long sides and one short side. An exterior edge whose two endpoints both have degree two is a *break*. There are exactly three such edges in the registered patch. A mirror exchanging the two breaks that flank the short side interchanges the darts of the remaining break. This characterizes the fixed edge without choosing a start or direction around the boundary. [Physical break-edge proof](NearBreaks.lean) · [Calibrated edge positions](mirror-axis.md)
+
+The mirror fixes either **one or all three interior pentagonal faces** as sets. On each fixed pentagon, it interchanges the darts of exactly one edge of that face. Both alternatives occur already at side size two in the CaGe enumeration. Three of the four mirrored maps at that size have one invariant pentagon and the fourth has three. [Interior face proof](InsideMirrors.lean)
+
+To see why the distinction between darts matters, let $h$ be the mirror and $p$ the permutation advancing one step around an oriented face. The operation carrying one oriented face to its reflected oriented face is $q=\mathrm{flip}\circ h$. It obeys $q p q^{-1}=p^{-1}$. The exterior is the unique face having more than six darts, so $q$ preserves it. It permutes the three interior pentagons as an involution, either fixing all three or exchanging two of them.
+
+On a fixed five-dart face the involution has a fixed dart because the face size is odd. Starting from that dart, index the boundary by the integers modulo five. The reversal sends index $i$ to $-i$, whose only fixed index is zero. Translating $q(d)=d$ back to the mirror gives $h(d)=\mathrm{flip}(d)$, the asserted edge reversal.
+
+These conclusions apply to the mirror in the exact [two-flank reduction](https://github.com/lefttosolve2/open-math-agents/pull/116950) at every positive size. The general break-edge count for nanocones belongs to the work of Brinkmann and Van Cleemput. The source-specific Lean results identify each break by its dart indices, fix the reversed-word convention, and link the remaining break and the invariant pentagons to the actual mirror on the registered map. [Classification and generation of nanocones](https://doi.org/10.1016/j.dam.2011.06.014)
