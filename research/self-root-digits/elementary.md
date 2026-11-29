@@ -6,7 +6,7 @@ $$
 $$
 Consequently $|n\log 10-p|>9n^2/10^n$ throughout this range. Combined with the independently verified finite separation, this proves the estimate used in the two formulas of [A334168](https://oeis.org/A334168).
 
-The linear forms below are classical type-I Hermite–Padé approximants for the three functions $1,e^x,e^{2x}$, with degree patterns $(m,m-1,m-1)$ and its permutations. We give a Newton divided-difference construction and explicit bounds tailored to this decimal problem. Much stronger general transcendence measures are known. [Driver, nondiagonal approximants (1995)](https://doi.org/10.1016/0377-0427(95)00106-9) · [Wielonsky, diagonal approximants (1997)](https://www.i2m.univ-amu.fr/perso/franck.wielonsky/8.pdf) · [Waldschmidt, 2000, equation (2)](https://publi.math.unideb.hu/paper/613/download/10_5486_PMD_2000_2324.pdf).
+The linear forms below are classical type-I Hermite–Padé approximants for the three functions $1,e^x,e^{2x}$, with degree patterns $(m,m-1,m-1)$ and its permutations. Paul Sablonnière developed the divided-difference construction at repeated integer nodes. We use that construction with explicit bounds tailored to this decimal problem. Much stronger general transcendence measures are known. [Sablonnière, divided differences (2003)](https://doi.org/10.1023/A:1025557231329) · [Driver, nondiagonal approximants (1995)](https://doi.org/10.1016/0377-0427(95)00106-9) · [Wielonsky, diagonal approximants (1997)](https://www.i2m.univ-amu.fr/perso/franck.wielonsky/8.pdf) · [Waldschmidt, 2000, equation (2)](https://publi.math.unideb.hu/paper/613/download/10_5486_PMD_2000_2324.pdf).
 
 ## Divided differences
 
