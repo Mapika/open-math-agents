@@ -24,3 +24,16 @@ $$
 Write z_j=binom(n,j) binom(n+j−1,j). Cancellation of factorials gives u_j/z_j=(n²−j²)/n² and u_{j−1}/z_j=j²/n², including j=0 and j=n with the stated zero conventions. Thus u_{j−1}+u_j=z_j. Substitution proves Bala’s binomial sum for every positive n. At n=0 the unique empty word contributes one, as does the sole term of the registered sum (natural-number subtraction).
 
 The split by endpoints explains the cross term in the square. [Bala’s companion entry](https://oeis.org/A352653) and [Straub’s multivariate Apéry numbers](https://doi.org/10.2140/ant.2014.8.1985) give the context for the connection with Apéry numbers.
+
+## The neighboring Apéry numbers
+
+The same decomposition also proves the other form of Bala’s conjecture. Write
+$A_n=\sum_{j=0}^n\binom{n}{j}^2\binom{n+j}{j}^2$ for the Apéry numbers. For n ≥ 1 the jth summands of $A_n$ and $A_{n-1}$ are respectively $((n+j)z_j/n)^2$ and $((n-j)z_j/n)^2$, with the second understood as zero at j=n. After subtracting $3z_j^2$, their sum is
+
+$$
+\left(\frac{2j^2}{n^2}-1\right)z_j^2
+=(u_{j-1}-u_j)(u_{j-1}+u_j)
+=u_{j-1}^2-u_j^2.
+$$
+
+The right-hand side telescopes to zero because $u_{-1}=u_n=0$. Thus $3W(n)=A_n+A_{n-1}$ for every n ≥ 1.
