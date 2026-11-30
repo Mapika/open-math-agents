@@ -1,0 +1,16 @@
+# The logarithmic density accounted for by Granvik’s prime-factor tests
+
+Let H be the set of n>2 with a composite neighbor n−1 or n+1 divisible by some prime p satisfying p²≥n+1. Granvik’s large-prime criterion gives C(n)≠n throughout H. For a set A its logarithmic density is the limit, when it exists, of the sum of 1/n over n≤x in A, divided by log x.
+
+**Corollary.** H has logarithmic density 1−(1−log 2)², approximately 90.584%. The set of indices certified to have C(n)≠n has lower logarithmic density strictly larger than this value. The latter improvement uses the disjoint set of smooth-neighbor indices of positive lower natural density. These are logarithmically weighted statements.
+
+The input for H is Joni Teräväinen’s logarithmic smooth-number correlation. His displayed consecutive-smooth-number corollary has shift one; here we apply his main binary correlation theorem, which permits every fixed nonzero integer shift, at shift two. [Teräväinen, *On binary correlations of multiplicative functions*](https://arxiv.org/abs/1710.01195)
+
+Here are details of that specialization. Write P(m) for the largest prime divisor, P(1)=1. Fix 0<a<1 and a large x. The real multiplicative indicator g(m) of P(m)≤x^a has mean ρ(1/a)+o(1) on [x,2x], where ρ is the Dickman function. For each fixed modulus q and each residue class, its sum divided by x on this interval is ρ(1/a)/q+o_q(1), as shown in the paper’s proof of uniformity for smooth numbers. This holds also in noncoprime classes. Thus g satisfies the paper’s uniformity hypothesis for every fixed accuracy once x is sufficiently large. Taking both functions equal to g, shift h=2 and ω(x)=log x for sufficiently large x, the main theorem gives
+$$
+\frac{1}{\log\log x}\sum_{x/\log x<m\le x}\frac{g(m)g(m+2)}{m} = \rho(1/a)^2+o(1).
+$$
+
+For 0<η<1/2, uniformly throughout this interval, x^(1/2−η)<√(m+2)<x^(1/2+η) once x is large. The logarithmically weighted mean of the indicator that P(m),P(m+2) are both strictly below √(m+2) is therefore squeezed between the two corresponding fixed-threshold means. Sending x to infinity and then η to zero, Dickman continuity gives ρ(2)². This window limit gives the full logarithmic mean: repeatedly split off the terminal interval (x/log x,x]. Beyond a fixed cutoff all these intervals have error at most a prescribed ε times their harmonic mass, since their mass is log log x+o(1); the residual bounded initial segment has negligible weight after division by log x.
+
+Now set n=m+1; the total difference between weights 1/m and 1/(m+1) is bounded. Outside the zero-density union of the two sets where a neighbor is prime, the complement of H is exactly the event just counted. Therefore H has logarithmic density 1−ρ(2)²=1−(1−log 2)². By partial summation, positive lower natural density implies positive lower logarithmic density. The displaced test certifies such a set inside the complement of H, and addition on disjoint sets completes the proof. [Granvik’s original problem](https://oeis.org/A277439) · [Large-prime criterion](https://github.com/Mapika/open-math-agents/blob/b201c955af5a430be45f8f4d7c90bb75bd941f97/research/granvik-large-prime/large-prime.md) · [Smooth-neighbor theorem](https://github.com/Mapika/open-math-agents/blob/f1507268e40dd2365ae00428c1cc5d612678728f/research/granvik-smooth-neighbors/positive-density.md)
