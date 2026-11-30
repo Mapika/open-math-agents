@@ -1,0 +1,28 @@
+# Diameter-circle intersections at five times a power of three
+
+For every $a\ge0$, every intersection away from the vertices of distinct chord-diameter circles of a regular $5\cdot3^a$-gon lies on exactly two circles. This is a case of [Scott R. Shannon’s problem](https://oeis.org/A358746). The [prime-power proof](small-prime-powers.md) and the [shared-endpoint theorem](mixed-five-endpoints.md) handle all pure orders and every configuration using fewer than six endpoints at these orders. We treat six distinct endpoints. The [reverse cofactor theorem](three-times-five.md) treats $3\cdot5^b$.
+
+## Finite tests over the field of fifth roots
+
+Use the integral determinant residual $F=\sum_m c_m X^m$ of the [geometric reduction](circles.md). A concurrence on three chords forces $F=0$, even when the determinant of their centers vanishes. Its 657 support exponents have coordinate sum zero. After rotating the first endpoint to 1, write the endpoint phases as $\omega^{y_i}\xi^{x_i}$, with $\omega$ a primitive fifth root and $\xi$ a primitive root of order $3^r$. Take each primary component at its effective order. A trivial component is already covered. Translate, independently rescale each component by a unit so its first unit coordinate equals one, and use the chord permutations and endpoint swaps. Rescaling preserves zeros by a cyclotomic automorphism, since the conductors are coprime. The verifier checks all 48 chord symmetries, first reduces the fifth labels $y$ under that group, then the first ternary digits under the stabilizer of the normalized $y$. This gives 2,593 joint classes. At each later digit there are $3^4$ lifts of a normalized ternary tuple.
+
+At modulus $Q=3^k$ with projected ternary tuple $z$, let $C_{i,j}$ be the sum of the coefficients with $m\cdot z=i\bmod Q$ and $m\cdot y=j\bmod 5$. Write $W_i=\sum_j C_{i,j}\omega^j$ in the integral basis $\omega,\omega^2,\omega^3,\omega^4$, so its coordinates are $C_{i,j}-C_{i,0}$ for $1\le j\le4$. At exact order $Q$, vanishing is equivalent to equality of the three $W_i$ above each residue modulo $Q/3$. Indeed $\Phi_Q$ stays irreducible over $\mathbb Q(\omega)$ by multiplicativity of the totient, and the reduced polynomial has degree less than $Q$. For a solution at a larger order, each exact triple at that order has equal weights. Summing such triples over one $Q$-residue shows that the four coordinates of $W_i$ are all divisible by three. Further, each group of terms in one $Q$-residue vanishes separately at the actual character, by summing the separately vanishing top-digit triples.
+
+Within a projected residue $i$, separate its terms according to $m\cdot y\bmod5$. The five Laurent sums in the **actual ternary component** must have equal values, because $\Phi_5$ is irreducible over every ternary cyclotomic field. Choose a shortest one, and subtract it from the others to form rational integer Laurent equations. Keep a comparison between endpoints precisely when their fifth labels and projected ternary labels both coincide. Apply the [one-prime lattice test](small-prime-powers.md) to these equations and comparisons. Any actual lift supplies a character for that test. It may leave extra candidates. The following counts are obtained by the [verifier](five_times_three.py), with all comparisons made exactly.
+
+| Ternary order | Normalized tuples tested | Exact zeros | Exact zeros with six distinct endpoints | Candidates from divisibility |
+|---|---:|---:|---:|---:|
+| 3 | 2,593 | 188 | 0 | 277 |
+| 9 | 22,437 | 2,020 | 0 | 2,628 |
+| 27 | 648 | 60 | 0 | 162 |
+| 81 | 648 | 60 | 0 | 162 |
+
+The precalculation lifts all 277 candidates from 3 to 9. At each of orders 9, 27 and 81 the lattice test leaves eight tuples. At orders 27 and 81 only lifts of the eight tuples retained at the preceding level need testing.
+
+## Induction in the ternary exponent
+
+Put $Q=3^k$, $h=Q/3$. At $Q=27$, each remaining pair has the form $(y,b+h t)$ with $y=b$ a binary vector and $t$ ternary. For all eight triples $(y,b,t)$ the width of the integer values $m\cdot b$ on the support of $F$ is at most six. At $Q=81$ the same eight triples recur. To prove this persists, consider a normalized lift $x=b+h(t+3s)$, with the zero and unit positions fixed. Set $w=t+3s$. For two monomials to have equal exponents modulo $Q$ or $3Q$, their ordinary $m\cdot b$ values must agree: their difference has magnitude less than $h$ for $h\ge9$. Given that agreement, it suffices that the $m\cdot w$ values agree modulo 3 or 9 respectively. Thus the fine and coarse ternary partitions, their incidence including empty bins, and the endpoint coincidence tests are independent of $h$. The fifth labels remain fixed, so the four coefficient coordinates, the integral Laurent equations passed to the lattice test (up to the order of presentation) and the live comparisons also remain the same. In particular none of these lifts can be an exact zero with six distinct endpoints.
+
+Finally if $b+9w=b'+27t'$ for one of the eight templates at the tested step, the binary coordinates imply $b=b'$ and then $w=3t'$. This identity gives $b+hw=b'+3ht'$ at every larger $h$. Consequently every unresolved lift is again one of the eight templates, and by induction every finite ternary order has been excluded for six distinct endpoints. This completes the geometric assertion.
+
+Run `python3 five_times_three.py` beside `small_powers.py` and `support_bound.py` with python-flint installed and assertions enabled. The argument for repeating templates follows the earlier prime-power proof; the computations here keep the fifth-root coefficients and both components of every endpoint comparison.
