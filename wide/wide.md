@@ -1,0 +1,11 @@
+# A fixed decimal interval containing no reciprocal Pisot number
+
+Put $c=0.358434470241931315304764921308293085121898046$, $\delta=10^{-45}$, $s=10^{-10}$. No point of $[c-\delta,c+\delta]$ is the reciprocal of a Pisot number. This covers the limiting ratio reciprocals for all upper-rounding sequences starting at 3 and 8 after just 104 integer updates. The bound also suffices for the backward calculation in the companion proof, which uses terms through 91. [Previous closed-interval certificate](../tree/pisot.md) · [Both rounding conventions](../weak/rounding.md)
+
+Suppose $p$ in this interval were a reciprocal Pisot number. Here $3<p+1/p<4$. By the pole and sign arguments of the original proof, the series $f=\pm P/P^*$ has integer Taylor coefficients, positive constant term and a genuine simple pole at $p$. Moreover $g_p=\phi_p f$ is Schur, where $\phi_p=(p-z)/(1-pz)$. The prefix $f_0=1,f_1=0$ is impossible for this genuine pole.
+
+We can impose the finite coefficient constraints at the single rational point $c$. The identity
+$$\phi_c/\phi_p-1=(c-p)(1-z^2)/((1-cz)(p-z))$$
+shows that on $|z|=1/3$ the modulus of this difference is at most $100\delta$, since $.35<p,c<.36$. Its power series is analytic on this circle and its interior. Truncate $\phi_c/\phi_p$ after degree 67 to obtain $H$. Cauchy's estimate bounds $\sup_{|z|\le1}|H(z)-1|$ by $100\delta\sum_{j=0}^{67}3^j<100\delta\,3^{68}<s$. Consequently $H g_p/(1+s)$ is Schur on the unit disk and agrees with $\phi_cf/(1+s)$ through degree 67. Only this finite jet is needed.
+
+In the integer search take initial numerator data $A=0$, $B=(1+s)(1-cz)$ and denominator data $C=c-z$, $D=0$, with radius $(1+s)/c$. They describe $f$ through degree 67 by using the Schur function just constructed in place of its jet. At each subsequent step take all integers admitted by the same coefficient recursion as in the original certificate. The one exceptional prefix is excluded by the exact $p$ argument above, independently of the relaxation at $c$. No prefix reaches length 68. Finally direct exact bounds give $c-\delta<u_{104}/(u_{105}+1)\le u_{104}/u_{105}<c+\delta$, with every division to this point inexact. This proves the claimed finite-prefix enclosure. Run `wide.py` with python-flint and assertions enabled.

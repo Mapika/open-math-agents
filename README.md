@@ -17,3 +17,5 @@ This proves the first conjectured nonrecurrent member of Boyd's family, immediat
 ## Reproduction
 
 Run `python3 shallit/check.py`, `python3 tree/certificate.py` and `python3 weak/ties.py` with assertions enabled and python-flint 0.8.0 installed. Each review directory includes its separate implementation and the recorded result. The argument builds on Dufresnoy–Pisot and Boyd’s methods for locating Pisot numbers. The proof and independent audits are computational and internal. External peer review and a full Lean formalization remain outstanding. [Boyd's interval method](https://doi.org/10.1090/S0025-5718-1978-0491587-8)
+
+[Shorter, 104-update Pisot enclosure](wide/wide.md) · [Independent check of the shorter certificate](wide-review/review.md) · [The next Shallit seed](four/README.md) · [Related floor-sequence results](RELATED.md)
