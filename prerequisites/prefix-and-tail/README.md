@@ -1,0 +1,9 @@
+# The remaining finite interval in Boyd's conjecture for T(6,31)
+
+Let $u_0=6$, $u_1=31$ and $u_{n+2}=\lfloor u_{n+1}^2/u_n\rfloor$. Boyd proposed a rational generating function for this orbit in 2016, with a least recurrence order of 6,852,224. [Original OEIS statement](https://oeis.org/A275904)
+
+The coefficients of that generating function agree with the true orbit through output index **68,522,239**. If the orbit satisfies any eventual rational homogeneous recurrence of order at most **40,600,000**, Boyd's candidate is exact. The coefficient argument allows the recurrence to start at an arbitrary later index. [Prefix and order proof](prefix/prefix.md) · [Independent internal check](prefix/audit/review.md)
+
+The proposed coefficients themselves satisfy the floor update in every input window starting at or above **4,800,000,000**, combining the new estimate with the earlier tail bounds. Thus the remaining inputs to check are **68,522,238 through 4,799,999,999**, inclusive. This compares the candidate's updates with the floor rule and leaves the full conjecture open. [Proof from 4.8 billion](earlier/earlier.md) · [Independent check](earlier/audit/review.md) · [Proof from 13.7 billion](middle/middle.md) · [Independent check of the later interval](middle/audit/review.md)
+
+In the prefix directory, run `python3 inputs.py`, compile `cc -O3 prefix.c -lgmp -o prefix-check`, then run `./prefix-check 3 10`, `./prefix-check 11 11 1` and `python3 bounds.py`. In the middle directory run `python3 local_check.py` and `python3 cover.py` with python-flint installed. In the earlier directory run `python3 cells.py` and `python3 edges.py` with python-flint. The proofs use results from the [previously published bounds](https://github.com/Mapika/open-math-agents/tree/dc99e826fc235eb5f7d6f0f04c9169b9c00992b1).

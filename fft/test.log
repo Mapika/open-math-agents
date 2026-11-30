@@ -1,0 +1,29 @@
+log2N= 0  max error / mean L1 = 0
+log2N= 1  max error / mean L1 = 3.098e-20
+log2N= 2  max error / mean L1 = 6.308e-20
+log2N= 3  max error / mean L1 = 4.466e-17
+log2N= 4  max error / mean L1 = 4.898e-17
+log2N= 5  max error / mean L1 = 3.95e-17
+log2N= 6  max error / mean L1 = 3.091e-17
+log2N= 7  max error / mean L1 = 3.741e-17
+log2N= 8  max error / mean L1 = 5.3e-17
+log2N= 9  max error / mean L1 = 3.297e-17
+log2N=10  max error / mean L1 = 1.816e-16
+log2N=11  max error / mean L1 = 1.21e-16
+log2N=12  max error / mean L1 = 1.21e-16
+log2N=13  max error / mean L1 = 1.285e-16
+log2N=14  max error / mean L1 = 7.313e-17
+log2N=15  max error / mean L1 = 1.557e-16
+log2N=16  max error / mean L1 = 1.243e-16
+log2N=17  max error / mean L1 = 1.378e-16
+log2N=18  max error / mean L1 = 1.504e-16
+log2N=19  max error / mean L1 = 1.595e-16
+log2N=20  max error / mean L1 = 1.907e-16
+log2N=21  max error / mean L1 = 1.817e-16
+log2N=22  max error / mean L1 = 1.13e-16
+log2N=23  max error / mean L1 = 1.348e-16
+log2N=24  max error / mean L1 = 1.626e-16
+log2N=25  max error / mean L1 = 2.268e-16
+log2N=26  max error / mean L1 = 1.685e-16
+log2N=27  max error / mean L1 = 1.182e-16
+log2N=28  max error / mean L1 = 2.027e-16
