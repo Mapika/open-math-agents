@@ -1,0 +1,2 @@
+Exact translated polynomial tests passed for all a>=4.
+a=3 backward terms [1, 0, -1, -3, -9] then empty at index -6

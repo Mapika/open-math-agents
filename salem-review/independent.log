@@ -1,0 +1,18 @@
+uniform step 1: polynomial signs passed, numerator degrees 88 178
+uniform step 2: polynomial signs passed, numerator degrees 98 197
+uniform step 3: polynomial signs passed, numerator degrees 99 198
+uniform step 4: polynomial signs passed, numerator degrees 116 224
+uniform step 5: polynomial signs passed, numerator degrees 124 240
+a=3 step 1, enclosure in units of 1e-9: 866832878 1682470650
+a=3 step 2, enclosure in units of 1e-9: -340246748 475391024
+a=3 step 3, enclosure in units of 1e-9: -1562815938 -747178166
+a=3 step 4, enclosure in units of 1e-9: -3790937121 -2975299348
+a=3 step 5, enclosure in units of 1e-9: -9169393043 -8353755270
+a=3 step 6, enclosure in units of 1e-9: -25836678500 -25021040728
+a=4 step 1, enclosure in units of 1e-9: 915803695 1409378547
+a=4 step 2, enclosure in units of 1e-9: -261302456 232105867
+a=4 step 3, enclosure in units of 1e-9: -1381688646 -888331152
+a=4 step 4, enclosure in units of 1e-9: -4487201571 -3993849046
+a=4 step 5, enclosure in units of 1e-9: -15736667194 -15243295086
+Independent literal checks passed through 500 and at three larger seeds.
+The Salem argument uses the limiting ratio inside the closed interval of the separate Pisot certificate.
