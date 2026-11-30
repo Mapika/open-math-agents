@@ -1,0 +1,9 @@
+# Two families of Boyd floor sequences
+
+Start with two positive integers and repeatedly take the floor of the square of the current term divided by its predecessor. Two sets of initial conditions from page 338 of Boyd's 1993 chapter give markedly different recurrence orders. [Original paper](https://doi.org/10.1093/oso/9780198536680.003.0025) · [Author's annotated edition](https://www.researchgate.net/publication/262181133_Linear_recurrence_relations_for_some_generalized_Pisot_sequences_-_annotated_with_corrections_and_additions)
+
+**Start at $a,a^2+1$.** Boyd proposed equation (13) for all sufficiently large $a$. The formula holds at every index precisely for positive integers $a\ge4$. For each of these parameters the minimal eventual homogeneous rational recurrence has order seven. The proof reduces the infinitely many floor inequalities to a recurrence with nonnegative weights. [Proof](family/degree-seven.md) · [Independent internal review](family/audit/review.md)
+
+**Start at $a,a^2-a+1$.** For all sufficiently large $a$, every eventual homogeneous rational recurrence has order at least $c a^{7/9}$ for some absolute $c>0$. An arbitrarily long initial transient is allowed. A degree-19 formula captures a growing initial segment and must eventually fail. The distance between its dominant root and the true limiting ratio forces the order bound. [Order theorem and fixed-index analysis](order/order.md) · [Quantitative bound](order/quantified.md) · [Independent internal review](order/audit/review.md)
+
+From this directory run `python3 family/check.py` for the degree-seven certificate. Run `python3 order/quantified.py` with python-flint for both the fixed-index and the quantitative certificates. The signed release includes the independent review calculations. The written proofs and exact computations have been reviewed internally.
