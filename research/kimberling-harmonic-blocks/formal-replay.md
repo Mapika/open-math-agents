@@ -1,12 +1,15 @@
-# Kernel-checked disproofs of Kimberling’s harmonic recurrence conjectures
+# Lean disproofs of Kimberling’s three harmonic recurrence conjectures
 
-For shifts six and seven, Lean proves that the respective harmonic block sequences satisfy no homogeneous linear recurrence of any finite order with constant rational coefficients, even if the recurrence is required only after an arbitrary starting index. Each disproof combines the analytic argument with a complete finite search checked inside Lean’s kernel.
+Clark Kimberling asked whether the endpoints of successive harmonic blocks form linearly recurrent sequences. For each of the three shifts 5, 6 and 7, Lean proves that no homogeneous linear recurrence with constant rational coefficients can hold on any infinite tail. The order and the starting index can be chosen arbitrarily.
 
-| Sequence | Shift | Search depth | Live vertices | Source theorem | Reproducible sources |
+| Sequence | Shift | Search depth | Live vertices | Closed theorem | Reproducible sources |
 | --- | ---: | ---: | ---: | --- | --- |
-| A225921 | 6 | 53 | 60,583 | [Closed theorem](formal/DisproofSix.lean) | [Archive](formal/kimberling-six.tar.xz) · [Manifest](formal/Six.sha256) |
-| A225922 | 7 | 56 | 77,274 | [Closed theorem](formal/DisproofSeven.lean) | [Archive](formal/kimberling-seven.tar.xz) · [Manifest](formal/Seven.sha256) |
+| A225920 | 5 | 61 | 209,506 | [Lean statement](formal/DisproofFive.lean) | [Archive](formal/kimberling-five.tar.xz) · [Manifest](formal/Five.sha256) |
+| A225921 | 6 | 53 | 60,583 | [Lean statement](formal/DisproofSix.lean) | [Archive](formal/kimberling-six.tar.xz) · [Manifest](formal/Six.sha256) |
+| A225922 | 7 | 56 | 77,274 | [Lean statement](formal/DisproofSeven.lean) | [Archive](formal/kimberling-seven.tar.xz) · [Manifest](formal/Seven.sha256) |
 
-A calculation at depth 53 or 56 rules out recurrences of every order because any recurrence would supply an admissible coefficient path at *every* depth. The order of the original recurrence never sets a search cutoff. An independent arithmetic implementation matched each visited vertex, including its parent, offset and integer digit. Independent Lean guards checked the literal conjecture in each registration and the expanded conclusion for an arbitrary starting index. The closed theorems use the three standard Lean axioms.
+A recurrence of any order would supply an admissible coefficient path at every depth. The finite calculation proves that none reaches the depth indicated in the table. Independent arithmetic replay matched each visited vertex, including its parent, offset and integer digit. Separate Lean guards test the literal registrations and the conclusion for an arbitrary starting index. The closed theorems use the three standard Lean axioms.
 
-Each archive contains the original source statements, all proof modules, their checksums and a Python rebuild driver. Unpack it in the pinned Lean and Mathlib environment, then follow the included README to rebuild from source and independently run the named kernels. The [written proof](README.md) explains the two algebraic cases and the Dufresnoy–Pisot–Boyd coefficient method. The [conditional single-file criteria](coefficient-criterion.md) allow the analytic argument to be checked separately.
+Each archive includes the pinned source statements, all proof modules, their checksums and a rebuild driver. The enclosed README describes how to rebuild and run the named kernels. The [written proof](README.md) explains the analytic reduction and its use of the Dufresnoy–Pisot–Boyd method. The [single-file coefficient criteria](coefficient-criterion.md) give the analytic reduction for each separate registration.
+
+The [combined archive](formal/kimberling-all.tar.xz) provides a single build of all three proofs. Its [joint theorem](formal/KimberlingComplete.lean) quantifies over the three original sequences, and the [source manifest](formal/All.sha256) fixes every build input.
