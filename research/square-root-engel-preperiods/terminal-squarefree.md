@@ -1,0 +1,13 @@
+# The full two-digit conclusion for three quarters of terminal digits
+
+Suppose the square-root Engel expansion of a positive nonsquare integer $k$ eventually has constant digit $q$. **If $(q+4)/\gcd(q,4)$ is squarefree, then $q$ is even and the expansion already has the form $M,q/2,q,q,\ldots$.** This proves Sykora's conclusion for a set of terminal digits of natural density $15/(2\pi^2)$, or about 76%, with no upper bound on the preperiod, radicand or terminal digit. In particular no odd $q$ with $q+4$ squarefree occurs. These excluded odd values have density $4/\pi^2$ among all positive integers. Every positive even digit $q=2j$ actually occurs, for example at $k=j^2+2j$. The expansion may still be unclassified at other terminal digits. [Sykora’s question](https://oeis.org/A233592) · [Two-index classification](two.md)
+
+More generally, the same conclusion holds whenever $kq/(q+4)$ is an integer square $M^2$. To see why squarefreeness suffices, the terminal quotient is $T=(q+\sqrt{q(q+4)})/2$. Forward and backward steps are invertible rational fractional linear maps, hence $\mathbf Q(\sqrt{k})=\mathbf Q(\sqrt{q(q+4)})$. It follows that $kq(q+4)=W^2$ for an integer $W>0$. If $(q+4)/\gcd(q,4)$ is squarefree, $q+4\mid W$, so $M=W/(q+4)$ works. [Integer discriminant proof](TerminalField.lean)
+
+Put $z=\sqrt{k}$. Since the digits never decrease, $z<q+1$; because $q(q+4)>(q+1)^2$, the ratio condition $kq=M^2(q+4)$ implies $0<M<q$. Let $U=T+1$, so $U+1/U=q+2$, $U>q+1$. Then
+$$z=M+\frac{2M}{q}\left(1-\frac1U\right).$$
+If $2M>q$, the second term lies between one and two. For the lower inequality, $(2M-q)U>2M$ follows from $2M-q\ge1$ and $U>q+1$. Thus the first digit is $M+1$, and the first complete quotient exceeds $(M+1)q/(2M-q)>q+1$, using $M<q$. That contradicts monotonicity.
+
+For $2M\le q$ the first digit is $M$ and the next quotient is $x=(U-1)/2=(q+1-1/U)/2$. For odd $q$, its floor is $w=(q-1)/2>0$. The next quotient is $w+w/(2U-1)$, again of floor $w$, so the third is $2U-1>q+1$. This excludes odd $q$. For even $q=2j$, set $d=k-M^2$. The ratio condition gives $dj=2M^2$, and $M=\lfloor z\rfloor$ gives $1\le d\le2M$. The two-digit classification now gives exactly $M,j,q,q,\ldots$.
+
+The density statements follow from the ordinary squarefree sieve. The qualifying odd $q$ have density $(1/2)\prod_{p>2}(1-p^{-2})=4/\pi^2$. For $q=4a+2$, the test asks that $2a+3$ be squarefree, giving density $2/\pi^2$ among all integers. For $q=4a$, the test asks that $a+1$ be squarefree, giving density $3/(2\pi^2)$. Adding these three disjoint contributions gives $15/(2\pi^2)$. [Kernel-checked two-digit conclusion](OddTerminal.lean)
