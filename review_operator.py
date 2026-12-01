@@ -9,12 +9,12 @@ from flint import fmpz_poly
 from modular import coefficients
 
 
-def verify(statement, certificate):
+def verify(statement, certificate, order=33, degree=10):
     if sha256(statement.read_bytes()).hexdigest() != "446273dab05bd3f0894a17d71dc89af101144e58b3685c59ebb4cb06dc019ace":
         raise ValueError("unexpected registered statement")
     p = [fmpz_poly(row[::-1]) for row in coefficients(statement)]
     q = [fmpz_poly(row) for row in json.loads(certificate.read_text())]
-    assert len(p) == 25 and len(q) == 34 and max(row.degree() for row in q) == 10
+    assert len(p) == 25 and len(q) == order+1 and max(row.degree() for row in q) == degree
     for lead in (p[-1], q[-1]):
         shifted_lead = lead(fmpz_poly([1, 1]))
         assert shifted_lead[0] and (all(c >= 0 for c in shifted_lead) or all(c <= 0 for c in shifted_lead))

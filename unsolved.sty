@@ -1,0 +1,87 @@
+% unsolved.sty -- shared look for the proof papers of the `unsolved` project.
+% Modelled on the OpenAI "math" preprints: plain `article` at 11pt, Latin Modern,
+% centred title / author / date, "Abstract" block, numbered sections,
+% bold-run-in theorem headings with italic bodies, numeric [n] references.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{unsolved}[2026/11/25 house style for unsolved papers]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern}
+\RequirePackage[tracking=false]{microtype}
+\RequirePackage[a4paper,margin=1in]{geometry}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{enumitem}
+\RequirePackage{url}
+\RequirePackage{xcolor}
+\RequirePackage{booktabs}
+\RequirePackage{etoolbox}
+\RequirePackage[pdfusetitle,hidelinks,pdfdisplaydoctitle,
+  bookmarksnumbered,unicode]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,
+  urlcolor=blue!50!black}
+\urlstyle{same}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{2em}
+
+% ---- Unicode symbols that occur in Lean code shown in verbatim blocks ----
+% (papers may re-declare these; re-declaring is harmless)
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb{Z}}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2205}{\ensuremath{\emptyset}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2228}{\ensuremath{\vee}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+
+% ---- theorem environments (numbered within sections, one shared counter) ----
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---- title block: title, author, date, then the status box ----
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\LARGE \@title\par}\vskip 1.1em
+    {\large \@author\par}\vskip 0.9em
+    {\large \@date\par}
+  \end{center}\vskip 0.8em}
+\makeatother
+\newcommand{\projectauthor}{The \texttt{unsolved} project}
+
+% \status{NEW|KNOWN|PARTIAL|DEFECT}{one or two sentences}
+% A framed box, placed right after \maketitle and before the abstract.
+\newcommand{\status}[2]{%
+  \begin{center}
+  \fbox{\parbox{0.92\textwidth}{\small\vspace{2pt}%
+    \textbf{Status: #1.}\ #2\vspace{2pt}}}
+  \end{center}\vspace{-0.4em}}
+
+% \leanref{File.lean}{theoremName}: where the machine-checked statement lives.
+\newcommand{\leanref}[2]{\texttt{\path{#1}}, theorem \texttt{\path{#2}}}
+\newcommand{\leanfile}[1]{\texttt{\path{#1}}}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\standardaxioms}{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}}
+
+% abstract: indented block, small type, as in the references
+\renewenvironment{abstract}{%
+  \begin{center}\textbf{Abstract}\end{center}\vspace{-0.6em}%
+  \begin{quotation}\small\noindent\ignorespaces}%
+  {\end{quotation}\vspace{0.4em}}
+
+% bibliography: hand-written thebibliography, numeric [n] (no biber/bibtex run)
+\renewcommand{\refname}{References}
+\endinput

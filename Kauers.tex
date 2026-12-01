@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage{unsolved}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\I}{\mathcal I}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\title{Kauers's recurrence for the rectangular dinner-table permutations}
+\author{\projectauthor}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\status{NEW}{Computer-assisted mathematical proof. The search described in Section~1 found no earlier proof of this exact recurrence. Lean checks a conditional reduction and two combinatorial lemmas.}
+\begin{abstract}
+Let $a(n)$ count permutations in which entries two positions apart never differ by two. We prove the order-24, degree-64 recurrence that Manuel Kauers conjectured from Rintaro Matsuo's enumeration. Inclusion--exclusion on two pairs of parity paths gives an ordinary generating function as a constant term with two factorial moments. After integration by parts, eleven functions suffice to differentiate the integrand. Exact rational certificates eliminate three two-variable moments; residues of the remaining one-variable moments cancel. The resulting fifth-order differential identity yields an auxiliary order-82 recurrence. Polynomial right division and 58 initial equations then recover Kauers's specified operator at every positive index.
+\end{abstract}
+
+\section{Problem statement}
+For $n\ge0$, let $a(n)$ be the number of permutations $\pi$ of $[n]=\{1,\dots,n\}$ such that
+\[
+  |\pi(i+2)-\pi(i)|\ne2 \qquad(1\le i\le n-2).
+\]
+In particular $a(0)=1$. This is OEIS A110128 \cite{oeis}. For even $n$ it counts rearrangements at a rectangular dinner table in which former neighbors cease to be neighbors \cite{tauraso}. Let $T$ denote the forward shift. Define $P=\sum_{j=0}^{24}P_j(n)T^j$ by Kauers's published integer polynomials \cite{kauers}. Their maximum degree is 64.
+
+\begin{theorem}\label{main}
+At every integer $n\ge1$, $\sum_{j=0}^{24}P_j(n)a(n+j)=0$.
+\end{theorem}
+
+\paragraph{Prior work.} Tauraso gave a counting formula \cite{tauraso}. Spahn and Zeilberger developed permutation enumeration by forbidden differences, and documented Matsuo's computation of 600 terms and Kauers's ensuing conjecture \cite{spahn}. Padhi's work addresses general holonomicity \cite{padhi}. The OEIS operator and its transcription into the registered problem agree coefficient by coefficient \cite{registered}. Searches of the OEIS material, authors' software, journal and preprint indexes, and public proof submissions through the date above identified no proof of the precise undirected recurrence. A proof for the directed A189281 recurrence treats a different avoidance condition \cite{davis}.
+
+\section{Two factorial moments for the sequence}
+The parity paths on positions have vertex counts $h+e,h$, where $n=2h+e$ and $e\in\{0,1\}$. The same holds for the parity paths on values. Apply inclusion--exclusion to the position edges whose endpoint images are required to be adjacent on a value path. A component on $\ell$ vertices occupies an interval of $\ell$ consecutive vertices on a single value path. For $\ell>1$ it has two orientations and sign $(-1)^{\ell-1}$. A singleton has weight one. Thus its signed length series is
+\[
+ F(z)=z+\sum_{\ell\ge2}2(-1)^{\ell-1}z^\ell=\frac{z(1-z)}{1+z}.
+\]
+Order the components on each value path. Mark a component from the first position path by $u$, one from the second by $v$, and every vertex from the first by $x$. The list on a value path of length $k$ has generating polynomial
+\[
+ H_k=[z^k]\frac{1}{1-uF(xz)-vF(z)}.
+\]
+If there are $i,j$ components from the two position paths, assigning their orders on those paths gives $i!j!$ possibilities. Their distinct positions in the ordered value lists distinguish even components of the same length. An edge between two consecutive components was left unselected in inclusion--exclusion. This description reconstructs a permutation and its chosen subset of edges.
+
+Write $\I(u^iv^j)=i!j!$, extended linearly and applied coefficientwise. Put $G_e(t)=\sum_{h\ge0}H_{h+e}H_h t^h$. Then
+\begin{align}
+ a(2h+e)&=\I([x^{h+e}]H_{h+e}H_h),\nonumber\\
+ A(s):=\sum_{n\ge0}a(n)s^n
+ &=\CT_q\,\I\big(G_0(w^2)+s q^{-2}G_1(w^2)\big),
+ \qquad x=q^2,\quad w=s/q .\label{eq:ct}
+\end{align}
+All series are formal. Expand first in $s$, so the original coefficients in \eqref{eq:ct} are Laurent polynomials in $q$. Rational coefficients appearing during elimination are expanded at $q=0$ after taking each $s$ coefficient.
+
+\section{Rational integrands and their derivatives}
+Set
+\[
+ m=xu+v,\quad b=(x-1)m-2x(x-1)u-x,\quad
+ a=m-x-1,\quad c=-xm,\quad p=w^{-2}.
+\]
+The column series $\sum H_k z^k$ is $(1+xz)(1+z)/(1-az-bz^2-cz^3)$. For $r=\pm1/w$ define
+\[
+ g_r=r^2+(x+1)r+m(x/r-r),\qquad \gamma_r=\frac{x+1+2r}{1+xw^2}.
+\]
+The third graph is $g_*=-p+xm(m-x-1)w^2+x^2m^2w^4$. With $S=(1+xw^2)m-x-1$, rational partial fractions give
+\begin{align}
+ G_e(w^2)&=\sum_{r=\pm1/w}\frac{R_{r,e}}{b-g_r}+\frac{R_{*,e}}{b-g_*},\label{eq:pf}\\
+ R_{r,e}&=-\frac{r^e(r+x)^2(r+1)^2}{2(2r^2+(x+1)r-m(r+x/r))},\nonumber\\
+ R_{*,e}&=-\frac{U_e(p+xS+x^2)(p+S+1)}{S^2-4p},\qquad U_0=2,\quad U_1=S.\nonumber
+\end{align}
+For a finite verification, the three characteristic roots of the column series have six pair products; these give the following denominator of $G_e(t)$:
+\[
+ [1-(a^2+2b)t+(b^2-2ac)t^2-c^2t^3]\,[1+bt+ac t^2-c^2t^3].
+\]
+The first six column products determine its numerator of degree at most five. Substitution and clearing denominators verifies \eqref{eq:pf}. The two finite poles $\gamma_r$ in $R_{*,e}$ match the line poles; the residues cancel in their sum at $\gamma_r$, where $g_r=g_*$. These identities can all be checked in polynomial arithmetic.
+
+Put $H_g=b-g$ and $t_g=((x+1)m+x+g)/(2x)$. Use the three two-variable moments
+\[
+ B_r=\I\!\left(\frac{1/H_{g_r}-1/H_{g_*}}{m-\gamma_r}\right),\qquad
+ B_*=\I(1/H_{g_*}).
+\]
+On a coordinate edge use $W(d)=\I_y(1/(y-d))=-\sum_{k\ge0}k!d^{-k-1}$. If $R(z)=z(z+1)/(z-1)$ and $d_*=(s^2-1)/(s^2(1+s^2))$, the seven arguments in order are
+\[
+ R(q/s),\ R(-q/s),\ q^2/s^2,\ d_*,\
+ R(1/(qs)),\ R(-1/(qs)),\ 1/(q^2s^2).
+\]
+They arise by solving $g=(x-1)m-x$ and $g=-(x-1)m-x$ on the two edges, with $m=y$ and $m=xy$ respectively. One argument occurs on both edges. Each inverse argument has positive order in $s$ over $\Q(q)$. Let $Y$ be the column consisting of $B_+,B_-,B_*$, these seven functions and $1$, in that order. Here signs on $B$ specify $r=\pm1/w$.
+
+\paragraph{Construction of the derivative matrices.}
+For each parameter derivative $\partial=\partial_q,\partial_s$ the following rules compute $M_\partial$ with $\partial Y=M_\partial Y$. The two twisted derivatives
+\[
+ D_b=\partial_b-1/(2x),\qquad D_m=\partial_m-(x+1)/(2x)
+\]
+integrate to edges. This follows from $\I((\partial_u-1)f)=-\I_v(f(0,v))$ and its analogue for $v$, verified on monomials. The boundary multipliers of $(D_m,D_b)$ are $(-1/(2x),1/(2x(x-1)))$ on $u=0$ and $(-1/2,-1/(2(x-1)))$ on $v=0$.
+
+A dot denotes parameter differentiation at fixed $m,b$. At fixed $u,v$ the frame velocities are $U=\dot x u$, $V=\dot x(m-1+(1-3x)u)$, and put $\ell=-\dot x(1/x+1/(x-1))$. Differentiating a summand $f/H_g$ gives
+\[
+ \frac{\dot f+(\ell-\dot t_g)f}{H_g}
+ +D_m(Uf/H_g)+D_b((V-\dot g)f/H_g-\dot x f/x).
+\]
+For any $C(m)$,
+\[
+ D_m(C/H_g)+D_b(g'C/H_g)=(C'-t_g'C)/H_g,
+\]
+where the prime is the $m$ derivative. For $f=(m-\gamma)^{-1}$ take $C_1=-\dot\gamma f$ to cancel the double pole. The remaining simple-pole coefficient is $\ell-\partial(t_g(\gamma))$, the same on the two graphs meeting at $\gamma$. Polynomial remainders reduce by subtracting $C_2'-t_g'C_2$ in descending degree. The twist $t_g'$ is constant on a line and linear on the parabola. The only possible remainder is therefore a scalar times $B_*$. This calculation also applies directly to the derivative with $f=1$.
+
+The signed boundary primitives at $m=\gamma$ have canceling residues, since the total derivatives $\dot g(\gamma)+g'(\gamma)\dot\gamma$ agree on the two graphs. Each boundary primitive is bounded at $m=\infty$ after restriction. Its remaining poles are simple graph intersections. Its residues and its value at $y=0$ thus determine its expansion into the edge functions and $1$. Finally $\partial W(d)=-(\partial d)(W(d)+1/d)$. These formulas determine both matrices and the input rows of $\I(G_e)$ from \eqref{eq:pf}. They involve rational functions over $\Q(q,s)$, with the factorial functional acting on polynomial coefficients of the formal Laurent expansions. In particular $b-g$ has leading term $\pm w^{-2}$ independent of $m,b$, and each mark $\gamma$ escapes as $w\to0$. This gives the same coefficientwise meaning to the intermediate primitives and their edge restrictions.
+
+\section{Elimination of the three two-variable moments}
+The auxiliary operator $Q=\sum_{j=0}^{82}Q_j(n)T^j$ is specified by the 83 rows of \file{operator82.json} in the certificate \cite{cert}, in increasing powers of $n$. Its coefficient degrees are at most five, and $Q_{82}=-576$. Let $\theta=s\partial_s$ and
+\[
+ L=\sum_{j=0}^{82}s^{82-j}Q_j(\theta-j).
+\]
+For $n\ge1$ the coefficient of $s^{82+n}$ in $LA$ is $(Qa)(n)$. To compute $LA$ differentiate the row in \eqref{eq:ct} five times with the matrix $M_s$; the Euler derivative sends a row $v$ to $s(\partial_s v+v M_s)$. Divide the resulting row by $q$ to use the residue in $q$.
+
+The variable change $q\mapsto1/q$ accompanied by interchange of $u,v$ sends $m,b,g,\gamma$ to $m/x,b/x^2,g/x^2,\gamma/x$. Thus the bulk entries scale by $x^3,x^3,x^2$ and the two edges exchange. Average the full one-form coefficient $H(q)$ with its pullback $q^{-2}H(1/q)$ after this basis change. The two coefficients at $q^{-1}$ agree by the Laurent-polynomial property of the original full integrand. The averaging is applied to the full expression before elimination.
+
+Write $D=M_q$. Subtract $\partial_q(c_+B_++c_-B_-+c_*B_*)$ from this one-form coefficient. For each of the three columns, in succession, the needed equation for the multiplier is $c'+D_{jj}c=r_j$, where $r_j$ already includes the corrections from earlier columns and the prime now denotes $\partial_q$. Direct substitution gives
+\[
+ D_{jj}=J'/J-h',\qquad
+ J=\frac{1}{x(x-1)}\ \text{on the lines},\qquad
+ J=\frac{q}{x(x-1)}\ \text{on the parabola}.
+\]
+Use $h=t_j(\gamma_j)$ on a line and $h=t_*(m_0)$ at the zero $m_0$ of $t_*'$ in the $m$ coordinate on the parabola. For the supplied operator, $Jr_j$ and $h'$ are Laurent polynomials in $q$ over $\Q(s)$. Cancel the highest powers in $z'-h'z=Jr_j$ successively. Exact arithmetic gives zero remainder in all three divisions; \file{bulk.py} reconstructs all three multipliers $c=z/J$ and substitutes them in the original differential equations. Since a coefficientwise $q$ derivative has zero residue, there remain seven edge weights $E_j$, $3\le j\le9$, and a scalar weight $E_{10}$:
+\begin{equation}\label{eq:boundary}
+ LA=\Res_q\left(E_{10}+\sum_{j=3}^9 E_jW(d_j)\right).
+\end{equation}
+
+\section{Calculation of the boundary residue}
+In the notation of \eqref{eq:boundary}, $E_3,E_4,E_5$ have reciprocal partners $E_7,E_8,E_9$ with $E_j(q)=q^{-2}E_{j+4}(1/q)$. All final denominators have monomial initial coefficient in $s$ up to a nonzero constant, so the two contributions in each pair agree separately. Write
+\[
+ C_\sigma=q^2-2\sigma sq-s^2,\quad M_\sigma=\sigma s q^2+(s^2-1)q+\sigma s,\quad
+ V_\sigma=q^2s^2-2\sigma qs-1,
+\]
+where $\sigma=\pm1$. The following list exhausts the $q$-dependent denominator factors, up to coefficients in $\Q(s)$; each row is checked by exact division. In the first row $\sigma=1$ for $j=3$ and $\sigma=-1$ for $j=4$.
+\[
+\begin{array}{c|l}
+j&\text{denominator factors}\\ \hline
+3,4&q^9(q-\sigma s)^9 C_\sigma^5 M_\sigma^5(1+\sigma qs)^3\\
+5&q^9 C_+^5 C_-^5\\
+6&q^9\prod_\sigma(q-\sigma s)^3(qs-\sigma)^3\\
+10&q^9\prod_\sigma(q-\sigma s)^8(qs-\sigma)^8C_\sigma^4 M_\sigma^4 V_\sigma^4 .
+\end{array}
+\]
+
+Put $D_0=1-6s^2+s^4$ and choose $\sqrt{D_0}$ with constant coefficient $1$. The roots of $C_\sigma$ have positive $s$-valuation, those of $V_\sigma$ negative valuation. For $M_\sigma$ the roots are $\sigma(1-s^2\pm\sqrt{D_0})/(2s)$; the plus sign gives the large root, of valuation $-1$. Expanding a rational function first in $s$ and taking $[q^{-1}]$ sums its ordinary residues at all small poles, including $0$. Equivalently take the negative sum at large poles and infinity. This follows by expanding the elementary fractions in $z/q$ or $q/z$ according to the valuation of the pole $z$.
+
+Use the inside residues for $E_{10}$ and $E_6$. The factor $W(d_*)$ is independent of $q$. For $E_3,E_4,E_5$ use the outside residues. To justify this operation in the presence of the factorial series, first truncate $W(d)$ after the term $k=N$. Its new finite poles are zeros of $d$, all small for these three functions. At each finite large pole of an edge weight, $d^{-1}$ has $s$-valuation $2$. A fixed $q$-jet of $d^{-k-1}$ there has $s$-valuation at least $2k-O(1)$: the jet is a sum of powers $d^{-k-1-i}$ times products of at most the jet order many derivatives of $d$. Thus the finite jets needed in a residue converge coefficientwise. At infinity $1/d$ has positive order in $1/q$, so the residue uses only finitely many terms even before the $s$ expansion.
+
+For $E_3,E_4$ the two finite large poles are $-\sigma/s$ and the large root of $M_\sigma$. The associated arguments of $W$ are $d_*$ and $1/s^2$. There are no finite large poles for $E_5$. All residues in \eqref{eq:boundary} are computed over $\Q(s,\sqrt{D_0})$ or $\Q(s,\sqrt2)$. At a pole $z$ of order $b$, expand the weight in $q-z$ through the term $(q-z)^{-1}$. The jet of $W(d)$ needed to multiply this principal part is obtained from $W'(d)=-W(d)-1/d$. Explicitly,
+\[
+ W(d_0+t)=\sum_{k\ge0}(\alpha_k W(d_0)+\beta_k)t^k,\quad
+ \alpha_0=1,\quad\beta_0=0,
+\]
+with $(k+1)\alpha_{k+1}=-\alpha_k$ and
+$(k+1)\beta_{k+1}=-\beta_k+(-1)^{k+1}d_0^{-k-1}$.
+Apply these formulas with $d_0=d(z)$ and $t=d(q)-d_0$.
+
+\begin{lemma}[Exact certificate calculation]\label{lem:forcing}
+The right side of \eqref{eq:boundary} is a polynomial $B(s)\in\mathbb Z[s]$ of degree $80$.
+\end{lemma}
+\begin{proof}
+The finite Taylor arithmetic above is implemented in \file{edges.py}. At each of the two mixed large poles the computed coefficient of $W(1/s^2)$ is zero. The coefficient of $W(d_*)$ from the doubled large residues and the inside residues at $0,\pm s$ of $E_6$ sums to zero. The scalar sum contains no $\sqrt{D_0}$ term; conjugate roots of each $C_\sigma$ contribute via their sum in $\Q(s)$. Including the three doubled residues at infinity gives a scalar rational function. Exact polynomial division gives zero remainder and quotient of degree $80$, with constant coefficient $-576$ and value $-824633720832$ at $s=1$. The certificate regenerates all weights from $Q$ and tests these cancellations symbolically.
+\end{proof}
+
+\section{Transfer to Kauers's operator}
+Lemma~\ref{lem:forcing} gives $(Qa)(n)=0$ for every $n\ge1$. In $\Q(n)[T]$ use the shift rule $T f(n)=f(n+1)T$. Descending polynomial right division gives $Q=UP$ for some $U\in\Q(n)[T]$. To verify the division, at degree $24+k$ clear the leading row by subtracting a multiple of $T^kP$. Its leading coefficient is $P_{24}(n+k)$; equalities of polynomials are tested exactly. The remainder is zero. In ordinary right division the only possible denominator factors come from these shifted leading coefficients. All coefficients of $P_{24}(1+n)$ are nonpositive and its constant coefficient is negative, so the division identities specialize for every positive integer $n$.
+
+Let $\tilde a$ agree with $a$ on $1,\ldots,24$ and continue it over $\Q$ by $P$. It also satisfies $Q$. Independently evaluating \eqref{eq:ct} through index $82$ gives $(Pa)(1)=\cdots=(Pa)(58)=0$. These 58 initial equations imply agreement with $\tilde a$ up to index $82$. For an explicit finite computation of the initial values, for each parity compute $H_k$ by power-series inversion or use the equivalent four-interval convolution implemented in \file{exact.py}. Since $Q_{82}=-576$, forward uniqueness for $Q$ now gives $a=\tilde a$ at every positive index. This proves Theorem~\ref{main}.
+
+\section{How this was found and checked}
+\paragraph{Provenance.} An AI-agent project developed the proof from the interval enumeration and the published conjecture. Modular interpolation suggested the auxiliary operator. Further agents independently reviewed the combinatorial model, the moment connection, the residue argument and the transfer to $P$. This is an internal review. No human line-by-line verification or external peer review is claimed.
+
+\paragraph{What the certificate checks.} The coefficient file \file{operator82.json} contains each $Q_j$ in ascending powers of $n$. Its SHA-256 digest is
+\begin{center}\small\texttt{ef64682cc7293b8725ec3a73accc98474747f657f53d25fbd22573e4339e17d5}.\end{center}
+For reproduction, use the code directory supplied with this paper \cite{cert}, in normal Python mode, with SymPy, NumPy and python-flint. Download the original operator from \cite{kauers} as \file{kauers.txt} and the registered file from \cite{registered} as \file{statement.lean}. Run
+\begin{verbatim}
+python fibers.py
+python verify_full.py statement.lean kauers.txt
+\end{verbatim}
+The first program verifies \eqref{eq:pf} and all graph-edge factorizations. The second compares the original and registered integer operators, verifies Ore right division and the 58 initial equations, constructs the moment matrices, eliminates the bulk terms, and checks that the projected polynomial is exactly the forcing polynomial computed independently from the first 83 counts $a(0),\ldots,a(82)$. The proof of the all-index vanishing uses its degree bound. All polynomial and residue equalities in this procedure use characteristic zero.
+
+\paragraph{Formal verification and scope.} A separate three-hypothesis reduction for the registered statement has been checked with Lean 4.33.1 and Mathlib:
+\leanref{reductions/oeis-a110128.R1.lean}{OMA.R_oeis_a110128_R1.main} \cite{reduction}. Its axiom report lists \standardaxioms. It proves an implication from a recurrence-existence hypothesis, a propagation hypothesis, and initial equations. Supplementary Lean proofs in \file{InclusionExclusion.lean} establish the alternating-sum count (\lean{count_eq_alternating_sum}) and the orientation of a realized run (\lean{realizing_run_orientation}) for arbitrary sizes, using only the same standard axioms. The all-index recurrence proof in this paper uses symbolic algebra outside Lean. Reproducing the computation requires trusting its arithmetic implementation and the mathematical translation from the permutation condition.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation, \emph{A110128}, entry with a table of counts by R.\ Matsuo, \url{https://oeis.org/A110128}.
+\bibitem{kauers} M.\ Kauers, \emph{Guessed recurrence operator of order 24 and degree 64}, OEIS A110128, \url{https://oeis.org/A110128/a110128_1.txt}.
+\bibitem{tauraso} R.\ Tauraso, \emph{The dinner table problem: the rectangular case}, Integers \textbf{6} (2006), A11. \url{https://arxiv.org/abs/math/0507293}.
+\bibitem{spahn} G.\ Spahn and D.\ Zeilberger, \emph{Counting permutations where the difference between entries located $r$ places apart can never be $s$ (for any given positive integers $r$ and $s$)}, Enumerative Combinatorics and Applications \textbf{3} (2023), S2R10. \url{https://arxiv.org/abs/2211.02550}.
+\bibitem{padhi} J.\ S.\ Padhi, \emph{Holonomicity of the restricted permutation counts $a_{r,s}$ and $b_{r,s}$}, note and software, \url{https://github.com/jaideepsaipadhi/restricted-permutations-holonomicity}.
+\bibitem{davis} C.\ Davis, \emph{Kauers--Koutschan recurrence conjecture}, directed variant, \url{https://itsdavis.com/solved-conjectures/results/kauers-koutschan-recurrence/proof/}.
+\bibitem{registered} Left to Solve, \emph{Registration of A110128}, submission 117346, \url{https://github.com/lefttosolve2/open-math-agents/pull/117346}.
+\bibitem{reduction} Left to Solve, \emph{A110128 recurrence reduction}, submission 166465, \url{https://github.com/lefttosolve2/open-math-agents/pull/166465}.
+\bibitem{cert} The \texttt{unsolved} project, \emph{A110128 proof, operator data and exact certificates}, December 2026, \url{https://github.com/Mapika/open-math-agents/tree/research/a110128-modular}.
+\end{thebibliography}
+\end{document}
