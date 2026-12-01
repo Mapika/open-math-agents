@@ -1,6 +1,8 @@
 import OMAStatements.S_oeis_a110128
 
 /-!
+STATUS: PARTIAL. The two lemmas prove the counting setup for the registered recurrence.
+
 # Inclusion–exclusion for distance-two permutation counts
 
 This formalizes the first counting step in the rectangular dinner-table
